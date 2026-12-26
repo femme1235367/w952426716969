@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>Копилка — баланс баллов</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCI+CjxyZWN0IHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjE0IiBmaWxsPSIjNjQ0OGU1Ii8+CjxnIHRyYW5zZm9ybT0icm90YXRlKC0xNCAyMiAyMikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8ZWxsaXBzZSBjeD0iMjIiIGN5PSIxNSIgcng9IjEyIiByeT0iNSIgZmlsbD0iI2Q2ZDBmZiIvPgo8cGF0aCBkPSJNMTAgMTV2N2ExMiA1IDAgMCAwIDI0IDB2LTdNMTAgMjEuNXY3YTEyIDUgMCAwIDAgMjQgMHYtNyIvPgo8L2c+PC9zdmc+Cg==">
+<style>*{box-sizing:border-box}
+:root{--bg:#f7f8fc;--ink:#201e36;--muted:#69697f;--line:#e5e5ef;--accent:#6246df;--light:#efedff;--lilac:#e3defe;--red:#c63349;--green:#128156;--blue:#2a62cc;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:16px;font-synthesis:none;-webkit-text-size-adjust:100%}
+body,p,h1,h2,h3,form{margin:0}
+body{line-height:1.45}
+button,a,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button,a{cursor:pointer;transition:background .18s,color .18s,transform .18s,border-color .18s;text-decoration:none}
+button{border:none;background:none;padding:0}
+button:disabled{opacity:.65;cursor:wait}
+button:active:not(:disabled),a.primary:active{transform:scale(.985)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #a498ff;outline-offset:3px}
+svg{width:20px;height:20px;display:inline-block;flex-shrink:0;vertical-align:middle}
+h1,h2,h3,.brand,.value{letter-spacing:-.035em;line-height:1.2}
+h1{font-size:2rem}h2{font-size:1.4rem}h3{font-size:1.23rem}
+strong,b{font-weight:650}
+.muted,.empty p{color:var(--muted);line-height:1.5}
+h1+.muted,h2+.muted{margin-top:10px}
+.primary,.secondary,.icon-btn,.segments button,.profile,.brand,nav a,.chip,.balance-chip,.check,.type-icon{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600}
+.primary,.secondary{padding:0 21px;min-height:46px;border-radius:12px;font-size:.97rem}
+.primary{background:var(--accent);color:white}
+.primary:hover{background:#5137c9}
+.secondary{background:#f1f1f8;color:#3d3b55}
+.secondary:hover{background:#e8e7f4}
+.primary.danger{background:#c83449}.primary.danger:hover{background:#aa2336}
+.icon-btn{width:40px;height:40px;border-radius:10px;color:var(--muted);flex-shrink:0}
+.icon-btn:hover{color:var(--accent);background:var(--light)}
+.icon-btn.delete:hover{color:var(--red);background:#fff0f1}
+.wide{width:100%;min-height:52px;margin-top:30px}
+.brand{font-size:1.7rem;font-weight:750;letter-spacing:-.05em;gap:11px}
+.brand img{height:38px;width:38px}
+.loading,.gate{min-height:100vh;min-height:100dvh;display:grid;place-items:center}
+.loading{color:var(--muted)}
+.gate{padding:40px 25px;background:#f6f6fb}
+.login-card{display:grid;grid-template-columns:43% 57%;background:white;border-radius:30px;overflow:hidden;max-width:938px;width:100%;min-height:520px;border:1px solid #e4e3f0;animation:appear .28s ease}
+.illustration{background:#e2ddff;position:relative;display:flex;align-items:center;justify-content:center;padding:50px 12px 0}
+.illustration .brand{position:absolute;left:35px;top:33px}
+.pig{width:100%;max-width:365px;display:block}
+.login-body{display:flex;flex-direction:column;justify-content:center;padding:55px clamp(34px,5vw,72px);min-width:0}
+.login-body h1{font-size:2.05rem}
+.login-body>.muted{margin:16px 0}
+.pin-block{margin-top:26px}
+.pin-block label,.field{display:flex;gap:9px;font-weight:600;font-size:.95rem}
+.pin-block label{align-items:center;margin-bottom:11px}
+.pin-block label svg{color:#6e6792;width:18px;height:18px}
+.pin-wrap{display:flex;align-items:center;gap:14px}
+.pin-group{position:relative;width:100%;max-width:345px}
+.pin-group input{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;padding:0;margin:0;cursor:text;letter-spacing:3ch;font-size:20px}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;pointer-events:none}
+.cells span{display:grid;place-items:center;height:62px;border-radius:13px;background:#fbfbfd;border:1.5px solid #d9d9e7;font-size:1.35rem;font-weight:600;transition:background .18s,border-color .18s}
+.cells span:empty:after{content:"";border-radius:50%;width:7px;height:7px;background:#c9c8d9}
+.pin-group:focus-within .current{border:2px solid var(--accent);background:#f7f6ff}
+.segments{display:inline-flex;border-radius:13px;background:#eeeff6;padding:4px;gap:3px;max-width:100%}
+.segments button{flex:1 0 auto;font-size:.92rem;padding:10px 16px;line-height:1.25;color:var(--muted);border-radius:10px;gap:7px;font-weight:550}
+.segments button:hover{color:var(--ink);background:#ffffff7d}
+.segments [aria-pressed=true]{background:white;color:var(--accent)}
+.roles,.kind{width:100%;margin-top:28px}
+.roles button,.kind button{padding:12px 6px}
+.roles svg{width:17px}
+.error{font-size:.93rem;color:var(--red);font-weight:500}
+.error:not(:empty){margin-top:18px}
+.error:not(:empty)+.wide{margin-top:16px}
+.notice,.panel{background:white;border:1px solid var(--line);border-radius:21px}
+.notice{padding:42px;display:grid;gap:22px;max-width:450px;text-align:center}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.container{width:min(1050px,91%);margin:auto}
+.top,.heading,.row,.actions,.entry,.record,.choices,.purchase,nav{display:flex;align-items:center}
+.top,.heading,.row{justify-content:space-between;gap:16px}
+.top{min-height:84px}
+.top>a{display:flex}
+.top .brand{font-size:1.5rem}
+.top .brand img{width:34px;height:34px}
+nav{gap:5px}
+nav a{padding:12px 17px;border-radius:12px;font-size:.96rem;color:var(--muted)}
+nav a:hover{color:var(--ink);background:var(--bg)}
+nav a[aria-current=page]{background:var(--light);color:var(--accent)}
+.profile{font-weight:500;font-size:.91rem;gap:8px}
+.profile>svg{color:var(--accent)}
+.profile button{margin-left:6px}
+.content{padding:40px 0 80px;animation:appear .28s ease}
+.summary{background:var(--lilac);border-radius:24px;display:flex;justify-content:space-between;align-items:center;min-height:250px;overflow:hidden;padding:28px 5% 28px 4%}
+.summary p{font-size:1.12rem;font-weight:550;color:#514b70}
+.summary img{display:block;width:min(33%,275px);margin:-21px 15px -17px 0}
+.summary>div{min-width:0}
+.value{font-size:clamp(2.7rem,5vw,3.7rem);font-weight:700;line-height:1.1;margin:9px 0 25px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.value span{font-size:.5em;font-weight:550;letter-spacing:-.025em}
+.history{margin-top:38px}
+.heading{margin:0 0 23px}
+.filter button{font-size:.9rem;padding:9px 15px}
+.entry,.record{gap:17px;padding:20px 0}
+.entries{padding:0 26px}
+.entry:not(:last-child),.record:not(:last-child){border-bottom:1px solid #eeeef4}
+.add{--tone:var(--green);--pale:#e5f8ef}
+.remove{--tone:var(--red);--pale:#ffeded}
+.buy{--tone:var(--blue);--pale:#e8f1ff}
+.type-icon{width:46px;height:46px;border-radius:14px;background:var(--pale);color:var(--tone);flex-shrink:0}
+.type-icon svg{width:23px;height:23px}
+.entry-info{flex:1;min-width:0;overflow-wrap:anywhere}
+.entry-info strong{font-size:1.03rem}
+.entry-info div{margin-top:4px;font-size:.9rem;color:var(--muted)}
+.entry-info span{margin:0 4px}
+.entry b{font-size:1.18rem;color:var(--tone);white-space:nowrap;font-variant-numeric:tabular-nums}
+.more{display:flex;margin:20px auto}
+.empty{display:flex;flex-direction:column;align-items:center;padding:48px 16px;text-align:center;gap:7px}
+.empty>svg{width:34px;height:34px;color:#8274c1;margin-bottom:9px}
+.empty strong{font-size:1.12rem}
+.balance-chip{background:var(--light);color:#5138c6;padding:10px 16px;border-radius:14px;font-size:1rem}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.item{padding:16px 16px 20px;display:flex;flex-direction:column}
+.product-art{display:grid;place-items:center;border-radius:15px;height:184px;background:var(--pale);color:var(--tone)}
+.product-art svg{width:85px;height:85px;stroke-width:1.35;fill:#ffffff6b;transform:rotate(-9deg);transition:transform .25s}
+.item:hover .product-art svg{transform:rotate(-3deg) scale(1.04)}
+.item h3{margin:18px 6px 20px;flex:1;overflow-wrap:anywhere}
+.item .row{padding:0 6px;flex-wrap:wrap;gap:10px}
+.item button{min-height:42px;padding:0 17px}
+.film,.book{--pale:#e8e3ff;--tone:#5942b3}
+.pizza,.coffee{--pale:#ffebce;--tone:#a35921}
+.gift,.music{--pale:#ffdee7;--tone:#b33e6b}
+.game,.ticket{--pale:#d8f5ed;--tone:#167566}
+.star{--pale:#fff1bd;--tone:#976019}
+.section{margin-bottom:22px}
+.edit-panel,.catalog{padding:30px}
+.edit-panel{max-width:630px}
+.kind{margin-top:22px}
+.kind [aria-pressed=true][data-value=add]{color:var(--green)}
+.kind [aria-pressed=true][data-value=remove]{color:var(--red)}
+.field{flex-direction:column;margin-top:22px}
+.field input{border:1px solid #dadae6;border-radius:12px;padding:13px 15px;font-size:1rem;font-weight:400;width:100%;background:#fdfdff}
+.field input::placeholder{color:#84839a}
+.field input:focus{outline:none;border-color:var(--accent)}
+.choices{gap:10px;flex-wrap:wrap}
+.chip{padding:10px 14px;border-radius:11px;border:1px solid #e0dfee;background:#fbfbff;font-size:.91rem;word-break:break-word;text-align:left;font-weight:500}
+.chip b{color:var(--accent);white-space:nowrap}
+.chip:hover,.chip.selected{background:var(--light);border-color:#b4a7ff}
+.catalog>.row{margin-bottom:10px}
+.catalog .muted{margin:20px 0 8px}
+.record:last-child{padding-bottom:0}
+.record{gap:12px}
+dialog{border:none;padding:0;border-radius:22px;width:min(480px,94vw);max-height:93dvh;color:var(--ink);background:white;overscroll-behavior:contain}
+dialog[open]{animation:appear .18s ease}
+dialog form{padding:26px}
+dialog .row:first-child{margin-bottom:16px}
+dialog::backdrop{background:rgba(26,23,56,.32)}
+dialog p,dialog strong{overflow-wrap:anywhere}
+.actions{gap:12px;justify-content:flex-end;margin-top:26px}
+.art-choices{display:flex;gap:12px;flex-wrap:wrap;padding:4px}
+.art-choices label{cursor:pointer;position:relative}
+.art-choices input{position:absolute;opacity:0}
+.art-choices input:checked+span,.art-choices input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.check,.radio-choice label{display:flex;justify-content:flex-start;gap:9px;align-items:center;cursor:pointer;font-weight:500}
+.check{margin-top:20px}
+.radio-choice{gap:20px}
+input[type=checkbox],input[type=radio]{width:18px;height:18px;accent-color:var(--accent);margin:0}
+.purchase{gap:16px;margin:22px 0}
+.line{margin:14px 0}
+.line span{color:var(--muted)}
+.line b{text-align:right}
+.warning{color:#8d5008;background:#fff4d9;padding:13px 16px;font-size:.94rem;border-radius:12px;margin-top:20px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,14px);max-width:90%;width:max-content;border-radius:14px;padding:13px 20px;background:var(--ink);color:white;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center;z-index:10}
+.toast.shown{opacity:1;transform:translate(-50%,0)}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:940px){
+  .profile span{display:none}.top{gap:10px}.profile>svg{display:none}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .history .heading{align-items:flex-start;flex-direction:column}
+  .login-body{padding:38px 32px}
+  .login-card{min-height:475px}
+}
+@media(max-width:760px){
+  .gate{padding:24px 16px}
+  .login-card{display:flex;flex-direction:column;max-width:455px;border-radius:22px}
+  .illustration{display:flex;align-items:center;justify-content:space-between;padding:10px 18px 10px 24px;min-height:136px}
+  .illustration .brand{position:static;font-size:1.6rem;gap:8px}
+  .illustration .brand img{width:34px;height:34px}
+  .pig{width:44%;max-width:170px}
+  .login-body{padding:29px 24px 32px}
+  .login-body h1{font-size:1.75rem}
+  .pin-block,.wide,.roles{margin-top:22px}
+  .cells{gap:9px}.cells span{height:55px}
+  .roles button,.segments button{font-size:.88rem}
+  .roles svg{display:none}
+  .top{flex-wrap:wrap;padding:13px 0;row-gap:10px}
+  .profile span,.profile>svg{display:block}.profile{gap:5px;font-size:.86rem}
+  nav{order:3;width:100%;gap:3px}
+  nav a{flex:1;padding:10px 5px;font-size:.88rem;gap:6px}
+  nav svg{width:17px}
+  .content{padding:24px 0 54px}
+  .summary{padding:24px 21px;min-height:0;border-radius:19px;position:relative}
+  .summary>div{z-index:1;width:68%}
+  .summary img{position:absolute;right:0;width:36%;margin:0;top:14%}
+  .summary p{font-size:1rem}
+  .summary .primary{padding:0 14px;font-size:.9rem;min-height:42px}
+  .value{font-size:2.5rem}
+  .history{margin-top:28px}
+  h1{font-size:1.65rem}h2{font-size:1.25rem}
+  .entries{padding:0 15px}
+  .entry,.record{gap:10px;padding:16px 0}
+  .entry b{font-size:1.04rem}
+  .type-icon{width:40px;height:40px;border-radius:12px}
+  .entry-info div{font-size:.82rem}.entry-info span{margin:0}
+  .entry-info strong{font-size:.97rem}
+  .heading{margin-bottom:18px;flex-wrap:wrap;gap:13px}
+  .filter,.section{width:100%}
+  .filter button,.section button{padding:10px 5px;font-size:.85rem}
+  .edit-panel,.catalog,dialog form{padding:20px}
+  .balance-chip{padding:8px 11px;font-size:.91rem}
+  .catalog .primary{padding:0 13px;min-height:42px}
+  .record .icon-btn{width:31px}
+  .grid{gap:15px}
+  .product-art{height:140px}
+  .product-art svg{width:70px;height:70px}
+}
+@media(max-width:530px){
+  .grid{grid-template-columns:1fr}
+  .item{padding:14px}
+  .item .row{padding:0 4px 3px}
+  .item h3{margin:16px 4px 12px}
+  .product-art{height:146px}
+  .pin-wrap{gap:9px}
+  .top .brand{font-size:1.32rem;gap:7px}
+  .top .brand img{width:30px;height:30px}
+  .profile button{margin:0}
+  .balance-chip{font-size:.87rem}
+  .filter button,.section button{padding:10px 3px;font-size:.81rem}
+  .section,.filter{gap:1px}
+  .panel{border-radius:16px}
+  .chip{max-width:100%}
+  .row{gap:9px}
+}
+@media(max-width:390px){
+  .profile>svg,nav svg{display:none}
+  .illustration{padding:12px 12px 12px 18px;min-height:115px}
+  .illustration .brand{font-size:1.35rem}
+  .login-body{padding:23px 17px 26px}
+  .login-body h1{font-size:1.55rem}
+  .roles button,.segments button{font-size:.81rem;padding-left:4px;padding-right:4px}
+  .filter,.section{display:grid;grid-template-columns:1fr 1fr}
+  .entry .type-icon,.record .type-icon{width:33px;height:33px}
+  .entry .type-icon svg,.record .type-icon svg{width:19px;height:19px}
+  .entry,.record{gap:7px}
+  .summary>div{width:85%}
+  .summary img{width:32%;top:12%;right:1%}
+  .summary p{font-size:.9rem}
+  .catalog{padding:16px}
+  .balance-chip svg{display:none}
+  h1{font-size:1.45rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.data-note{display:flex;align-items:center;justify-content:center;gap:5px 10px;color:var(--muted);font-size:.88rem;flex-wrap:wrap;margin-top:20px}
+.data-note button,.link-button{font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#c0b9ee}
+.data-note button:hover,.link-button:hover{color:#462eac}
+.data-note svg{width:17px;height:17px}
+.setup-guide{font-size:.94rem}
+.setup-guide li{margin:10px 0;padding-left:2px}
+.setup-guide ol{padding-left:21px;margin:10px 0}
+.setup-guide details{margin:16px 0;padding:12px 15px;border-radius:12px;background:#f5f4fc}
+.setup-guide summary{font-weight:600;cursor:pointer;color:var(--accent)}
+.setup-guide .secondary{min-height:40px;padding:8px 12px;font-size:.92rem}
+.setup-guide .field{margin:14px 0 8px}
+.setup-guide .share{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.setup-guide textarea{font-size:.88rem;display:block;width:100%;height:90px;margin-top:10px;border-radius:8px}
+.setup-guide .copy-status{font-size:.88rem;color:var(--green);margin-top:8px}
+.setup-guide .muted{font-size:.91rem}
+.setup-guide .actions{flex-wrap:wrap}
+.setup-guide .actions button{font-size:.92rem;flex:1;padding:0 11px}
+.data-settings{margin:24px auto 0;max-width:600px}
+</style></head>
+<body><div id="root"><div class="loading" role="status">Загрузка…<noscript>Включите JavaScript, чтобы открыть Копилку.</noscript></div></div>
+<!--
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+—-
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<script type="module">// Lucide icons, see lucide-LICENSE.txt
+const glyphs={"UserRound":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-user-round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"5\"></circle><path d=\"M20 21a8 8 0 0 0-16 0\"></path></svg>","ShieldCheck":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-shield-check\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>","LockKeyhole":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-lock-keyhole\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"16\" r=\"1\"></circle><rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"></rect><path d=\"M7 10V7a5 5 0 0 1 10 0v3\"></path></svg>","Wallet":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-wallet\" aria-hidden=\"true\"><path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"></path><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"></path></svg>","ShoppingBag":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-shopping-bag\" aria-hidden=\"true\"><path d=\"M16 10a4 4 0 0 1-8 0\"></path><path d=\"M3.103 6.034h17.794\"></path><path d=\"M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z\"></path></svg>","SlidersHorizontal":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-sliders-horizontal\" aria-hidden=\"true\"><path d=\"M10 5H3\"></path><path d=\"M12 19H3\"></path><path d=\"M14 3v4\"></path><path d=\"M16 17v4\"></path><path d=\"M21 12h-9\"></path><path d=\"M21 19h-5\"></path><path d=\"M21 5h-7\"></path><path d=\"M8 10v4\"></path><path d=\"M8 12H3\"></path></svg>","LogOut":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-log-out\" aria-hidden=\"true\"><path d=\"m16 17 5-5-5-5\"></path><path d=\"M21 12H9\"></path><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"></path></svg>","Plus":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-plus\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg>","Minus":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-minus\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path></svg>","Settings2":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-settings2 lucide-settings-2\" aria-hidden=\"true\"><path d=\"M14 17H5\"></path><path d=\"M19 7h-9\"></path><circle cx=\"17\" cy=\"17\" r=\"3\"></circle><circle cx=\"7\" cy=\"7\" r=\"3\"></circle></svg>","X":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>","Check":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg>","Eye":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-eye\" aria-hidden=\"true\"><path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"></path><circle cx=\"12\" cy=\"12\" r=\"3\"></circle></svg>","EyeOff":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-eye-off\" aria-hidden=\"true\"><path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"></path><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"></path><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"></path><path d=\"m2 2 20 20\"></path></svg>","CircleCheck":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle-check\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"m9 12 2 2 4-4\"></path></svg>","CircleAlert":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle-alert\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"></line><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"></line></svg>","Trash2":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-trash2 lucide-trash-2\" aria-hidden=\"true\"><path d=\"M10 11v6\"></path><path d=\"M14 11v6\"></path><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"></path><path d=\"M3 6h18\"></path><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"></path></svg>","Pencil":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pencil\" aria-hidden=\"true\"><path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"></path><path d=\"m15 5 4 4\"></path></svg>","History":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-rotate-ccw-clock\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"></path><path d=\"M3 3v5h5\"></path><path d=\"M12 7v5l4 2\"></path></svg>","BadgeCheck":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-badge-check\" aria-hidden=\"true\"><path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg>","Clapperboard":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-clapperboard\" aria-hidden=\"true\"><path d=\"m12.296 3.464 3.02 3.956\"></path><path d=\"M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z\"></path><path d=\"M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"></path><path d=\"m6.18 5.276 3.1 3.899\"></path></svg>","Gamepad2":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-gamepad2 lucide-gamepad-2\" aria-hidden=\"true\"><line x1=\"6\" x2=\"10\" y1=\"11\" y2=\"11\"></line><line x1=\"8\" x2=\"8\" y1=\"9\" y2=\"13\"></line><line x1=\"15\" x2=\"15.01\" y1=\"12\" y2=\"12\"></line><line x1=\"18\" x2=\"18.01\" y1=\"10\" y2=\"10\"></line><path d=\"M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z\"></path></svg>","Pizza":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-pizza\" aria-hidden=\"true\"><path d=\"m12 14-1 1\"></path><path d=\"m13.75 18.25-1.25 1.42\"></path><path d=\"M17.775 5.654a15.68 15.68 0 0 0-12.121 12.12\"></path><path d=\"M18.8 9.3a1 1 0 0 0 2.1 7.7\"></path><path d=\"M21.964 20.732a1 1 0 0 1-1.232 1.232l-18-5a1 1 0 0 1-.695-1.232A19.68 19.68 0 0 1 15.732 2.037a1 1 0 0 1 1.232.695z\"></path></svg>","Gift":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-gift\" aria-hidden=\"true\"><path d=\"M12 7v14\"></path><path d=\"M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"></path><path d=\"M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5\"></path><rect x=\"3\" y=\"7\" width=\"18\" height=\"4\" rx=\"1\"></rect></svg>","Headphones":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-headphones\" aria-hidden=\"true\"><path d=\"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3\"></path></svg>","BookOpen":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-book-open\" aria-hidden=\"true\"><path d=\"M12 5v16\"></path><path d=\"M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z\"></path></svg>","Coffee":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-coffee\" aria-hidden=\"true\"><path d=\"M10 2v2\"></path><path d=\"M14 2v2\"></path><path d=\"M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1\"></path><path d=\"M6 2v2\"></path></svg>","Ticket":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-ticket\" aria-hidden=\"true\"><path d=\"M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z\"></path><path d=\"M13 5v2\"></path><path d=\"M13 17v2\"></path><path d=\"M13 11v2\"></path></svg>","Star":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-star\" aria-hidden=\"true\"><path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"></path></svg>","Coins":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-coins\" aria-hidden=\"true\"><path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\"></path><path d=\"M15 6h1v4\"></path><path d=\"m6.134 14.768.866-.5 2 3.464\"></path><circle cx=\"16\" cy=\"8\" r=\"6\"></circle></svg>","Store":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-store\" aria-hidden=\"true\"><path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\"></path><path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\"></path><path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\"></path></svg>","ListFilter":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-list-filter\" aria-hidden=\"true\"><path d=\"M2 5h20\"></path><path d=\"M6 12h12\"></path><path d=\"M9 19h6\"></path></svg>","KeyRound":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-key-round\" aria-hidden=\"true\"><path d=\"M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z\"></path><circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"></circle></svg>","Package":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-package\" aria-hidden=\"true\"><path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"></path><path d=\"M12 22V12\"></path><polyline points=\"3.29 7 12 12 20.71 7\"></polyline><path d=\"m7.5 4.27 9 5.15\"></path></svg>","PackageOpen":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-package-open\" aria-hidden=\"true\"><path d=\"M12 22v-9\"></path><path d=\"M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.655 1.655 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z\"></path><path d=\"M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13\"></path><path d=\"M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.636 1.636 0 0 0 1.63 0z\"></path></svg>","ReceiptText":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-receipt-text\" aria-hidden=\"true\"><path d=\"M13 16H8\"></path><path d=\"M14 8H8\"></path><path d=\"M16 12H8\"></path><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"></path></svg>","CirclePlus":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle-plus\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M8 12h8\"></path><path d=\"M12 8v8\"></path></svg>","CircleMinus":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle-minus\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M8 12h8\"></path></svg>","Bookmark":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-bookmark\" aria-hidden=\"true\"><path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\"></path></svg>","Clock3":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-clock3 lucide-clock-3\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M12 6v6h4\"></path></svg>","RefreshCw":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.85\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-refresh-cw\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"></path><path d=\"M21 3v5h-5\"></path><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"></path><path d=\"M8 16H3v5\"></path></svg>"};
+
+const favicon="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCI+CjxyZWN0IHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjE0IiBmaWxsPSIjNjQ0OGU1Ii8+CjxnIHRyYW5zZm9ybT0icm90YXRlKC0xNCAyMiAyMikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8ZWxsaXBzZSBjeD0iMjIiIGN5PSIxNSIgcng9IjEyIiByeT0iNSIgZmlsbD0iI2Q2ZDBmZiIvPgo8cGF0aCBkPSJNMTAgMTV2N2ExMiA1IDAgMCAwIDI0IDB2LTdNMTAgMjEuNXY3YTEyIDUgMCAwIDAgMjQgMHYtNyIvPgo8L2c+PC9zdmc+Cg==";
+const pigArt="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MjAgMzU3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyOTIyNDciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzLjgiPgo8ZWxsaXBzZSBjeD0iMjEzIiBjeT0iMzA5IiByeD0iMTYyIiByeT0iMTUuNSIgc3Ryb2tlPSJub25lIiBmaWxsPSIjYzZiY2ZmIi8+CjwhLS0gQ3VybGVkIHRhaWwgLS0+CjxwYXRoIGQ9Ik0yOTUgMTg5YzM1IDE2IDY3LTEzIDQ5LTI2LTE5LTE0LTI3IDI1IDIgMjIgMTQtMSAyMS0xMyAxOS0yMSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxwYXRoIGQ9Ik0xOTEgMjUybC02IDQ1cS0yIDktMTEgOWgtMTZxLTktMS0xMC05bC02LTQ1bTE1OS04IDIgNDRxMSAxMC05IDEwaC0xN3EtOCAwLTExLTdsLTEyLTM0IiBmaWxsPSIjOTQ4M2U5Ii8+CjxwYXRoIGQ9Ik0xNDMgMTQ4Yy05LTgtMTMtMjItMTEtMzkgMS00IDQtNiA4LTUgMjQgNSA0MCAxNCA0OCAyOCIgZmlsbD0iI2I1YTdmZiIvPgo8cGF0aCBkPSJNOTMgMTcxcTktMjQgNDAtNDBjNTctMzIgMTU3LTIxIDE4MiAzN2E3NCA3NCAwIDAgMS0zIDY5cS05IDE2LTMwIDI4bC0xMCAzNHEtMiA5LTExIDloLTE5cS05IDAtMTAtOWwtMy0xN3EtNDEgOS03NS0xbC02IDIwcS0yIDctMTAgN2gtMjFxLTcgMC05LThsLTQtMzZRNzIgMjQ5IDY5IDIxOGwtMi0zMHEtMS05IDgtMTJ6IiBmaWxsPSIjZmFmOGZmIi8+CjxwYXRoIGQ9Ik0zMDAgMTUwYzI4IDI3IDMyIDYyIDEzIDg4cS0xMCAxNi0zMSAyN2wtMTAgMzRxLTIgOS0xMSA5aC0xOXEtOSAwLTEwLTlsLTMtMTdxLTQxIDktNzUtMWwtNiAyMHEtMiA3LTEwIDdoLTIxcS03IDAtOS04bC00LTM2cS0xNy04LTI1LTIxYzY4IDQzIDI1NCAxMyAyMjEtOTN6IiBmaWxsPSIjY2FiZmZmIiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTkzIDE3MXE5LTI0IDQwLTQwYzU3LTMyIDE1Ny0yMSAxODIgMzdhNzQgNzQgMCAwIDEtMyA2OXEtOSAxNi0zMCAyOGwtMTAgMzRxLTIgOS0xMSA5aC0xOXEtOSAwLTEwLTlsLTMtMTdxLTQxIDktNzUtMWwtNiAyMHEtMiA3LTEwIDdoLTIxcS03IDAtOS04bC00LTM2UTcyIDI0OSA2OSAyMThsLTItMzBxLTEtOSA4LTEyeiIvPgo8cGF0aCBkPSJNMTQ1IDE1MnEtMS0zNCAzOC00NiAxMC00IDEwIDUgMSAyMy0xMSA0NSIgZmlsbD0iI2ZhZjhmZiIvPgo8cGF0aCBkPSJNMTU1IDE0NHE0LTE2IDI2LTI1LTEgMTYtNyAyNCIgZmlsbD0iI2ZmYThiOCIgc3Ryb2tlPSJub25lIi8+CjxwYXRoIGQ9Ik0yMTIgMTMzcTI2LTIgNDkgMTAiIHN0cm9rZS13aWR0aD0iNyIvPgo8cGF0aCBkPSJNODMgMTczbC0yMyAzcS0xNCAyLTE0IDM0dDE3IDMybDI0LTJxMTQtMSAxMy0zNHQtMTctMzN6IiBmaWxsPSIjZmZiMWJmIi8+CjxlbGxpcHNlIGN4PSI2NCIgY3k9IjIwOSIgcng9IjE4IiByeT0iMzMiIGZpbGw9IiNmZmNlZDciLz4KPHBhdGggZD0iTTU4IDIwNXYxMG0xMi0xMXYxMCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxlbGxpcHNlIGZpbGw9IiMyOTIyNDciIGN4PSIxMjEiIGN5PSIxOTAiIHJ4PSI2IiByeT0iOSIgc3Ryb2tlPSJub25lIi8+CjxlbGxpcHNlIGZpbGw9IiNmZmJkY2UiIGN4PSIxMzkiIGN5PSIyMTMiIHJ4PSIxNiIgcnk9IjgiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNMTEzIDIxOXE1IDEyIDE2IDciLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQyIDY4KSByb3RhdGUoMTgpIj4KPHJlY3QgeD0iLTQyIiB5PSItNDMiIHdpZHRoPSI5MSIgaGVpZ2h0PSI4NiIgcng9IjQzIiBmaWxsPSIjZTVhODM3Ii8+CjxjaXJjbGUgcj0iNDMiIGN4PSItMyIgZmlsbD0iI2ZmZGE2NSIvPgo8Y2lyY2xlIHI9IjMyIiBjeD0iLTMiIHN0cm9rZT0iI2RjOWEzMCIgc3Ryb2tlLXdpZHRoPSIyLjciLz4KPHBhdGggZD0iTS0zLTIzcTYgMTkgMjEgMjNRNCA0LTMgMjJxLTUtMTctMjEtMjIgMTYtNSAyMS0yMyIgZmlsbD0iI2ZmZjllNSIgc3Ryb2tlLXdpZHRoPSIzIi8+CjwvZz4KPGcgZmlsbD0iI2ZmZGE2NSIgc3Ryb2tlLXdpZHRoPSIzLjMiPgo8cGF0aCBkPSJNNzggNzhRODEgOTkgOTggMTAyUTgxIDEwNSA3OCAxMjZRNzUgMTA1IDU4IDEwMlE3NSA5OSA3OCA3OFoiLz4KPHBhdGggZD0iTTMzOSA3NlEzNDIgOTEgMzU0IDk0UTM0MiA5NyAzMzkgMTEyUTMzNiA5NyAzMjQgOTRRMzM2IDkxIDMzOSA3NloiIGZpbGw9IiNmZmYiLz4KPHBhdGggZD0iTTM1NSAyMTFRMzU3IDIyNSAzNjkgMjI3UTM1NyAyMjkgMzU1IDI0M1EzNTMgMjI5IDM0MSAyMjdRMzUzIDIyNSAzNTUgMjExWiIgZmlsbD0iI2ZmZiIvPgo8L2c+CjxwYXRoIGQ9Ik0xNTcgNzBsLTE1LTExbTM3IDEtNi0yMm0xMzUgNjkgNi0xNG0zIDMwIDE4LTVNNDMgMTUwbC0xMy00bTE5LTktNy0xMCIgc3Ryb2tlLXdpZHRoPSI0Ii8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMzNyAyODYpIiBzdHJva2Utd2lkdGg9IjMuMyI+CjxwYXRoIGQ9Ik0tMzktMTJWNGEzOSAxMyAwIDAgMCA3OCAwdi0xNiIgZmlsbD0iI2ViYTkzNiIvPgo8ZWxsaXBzZSBjeT0iLTEyIiByeD0iMzkiIHJ5PSIxMyIgZmlsbD0iI2ZmZGM3MCIvPgo8cGF0aCBkPSJNLTQzLTI5djE2YTM5IDEzIDAgMCAwIDc4IDB2LTE2IiBmaWxsPSIjZmZjNTRmIi8+CjxlbGxpcHNlIGN4PSItNCIgY3k9Ii0yOSIgcng9IjM5IiByeT0iMTMiIGZpbGw9IiNmZmUxODciLz4KPGVsbGlwc2UgY3g9Ii00IiBjeT0iLTI5IiByeD0iMjYiIHJ5PSI3IiBzdHJva2U9IiNkNTk5MzMiIHN0cm9rZS13aWR0aD0iMi41Ii8+CjxwYXRoIGQ9Ik0tMjItMTh2MTJtMTItOXYxMW0xMS0xMXYxMU0tOSAydjExTTQgM3YxMG0xMy0xMXYxMCIgc3Ryb2tlLXdpZHRoPSIyLjQiLz4KPC9nPgo8L3N2Zz4K";
+// Local mode uses one IndexedDB record. Mutations run in a single read-write transaction.
+const enc=new TextEncoder();
+const toHex=bytes=>Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,"0")).join("");
+const randomHex=()=>toHex(crypto.getRandomValues(new Uint8Array(32)));
+const localHash=async value=>toHex(await crypto.subtle.digest("SHA-256",enc.encode(value)));
+async function localPin(value,salt,role){
+  const material=await crypto.subtle.importKey("raw",enc.encode(value),"PBKDF2",false,["deriveBits"]);
+  return toHex(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode(salt+role),iterations:150000},material,256));
+}
+const appKey="kopilka.v1:"+location.pathname.replace(/index\.html$/,"");
+let database;
+async function openDB(){
+  if(database)return database;
+  database=await new Promise((resolve,reject)=>{
+    const req=indexedDB.open(appKey,1);
+    req.onupgradeneeded=()=>req.result.createObjectStore("account");
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(Error("Хранилище недоступно. Откройте файл в обычном браузере."));
+  });
+  return database;
+}
+async function transact(fn,write=false){
+  const db=await openDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction("account",write?"readwrite":"readonly");
+    const store=tx.objectStore("account"), req=store.get("main");
+    let value;
+    req.onsuccess=()=>{
+      try{
+        const record=req.result||{};
+        value=fn(record);
+        if(write)store.put(record,"main");
+      }catch(e){reject(e);tx.abort()}
+    };
+    tx.oncomplete=()=>resolve(value);
+    tx.onabort=()=>reject(Error("Не удалось сохранить данные. Проверьте свободное место."));
+  });
+}
+function must(test,msg="Проверьте данные.",status=400){
+  if(!test){const err=Error(msg);err.status=status;throw err}
+}
+async function localAPI(action,b){
+  const now=Date.now();
+  const num=n=>{must(Number.isSafeInteger(n)&&n>0&&n<=1000000,"Введите целое число от 1 до 1 000 000.");return n};
+  const text=(s,n)=>{must(typeof s==="string"&&s.trim()&&s.trim().length<=n);return s.trim()};
+  const valid=p=>typeof p==="string"&&/^[0-9]{4}$/.test(p);
+  if(action==="status")return transact(d=>({initialized:!!d.credentials,canSetup:!d.credentials}));
+  let next,login,current,prior;
+  if(action==="login"||action==="pins"){
+    prior=await transact(d=>d.credentials);
+    must(prior,"Сначала настройте PIN-коды.");
+    if(action==="login"){
+      must(["admin","member"].includes(b.role)&&valid(b.pin),"Введите четыре цифры.");
+      const sig=await localPin(b.pin,prior.salt,b.role);
+      must(sig===prior[b.role],"Неверный PIN-код. Попробуйте ещё раз.",401);
+      const ticket=randomHex();
+      login={ticket,hash:await localHash(ticket)};
+    }else{
+      must(valid(b.current),"Укажите текущий PIN-код.");
+      current=await localPin(b.current,prior.salt,"admin")
+    }
+  }
+  if(action==="setup"||action==="pins"){
+    must(valid(b.admin)&&valid(b.member)&&b.admin!==b.member,"Нужны два разных четырёхзначных PIN-кода.");
+    const salt=randomHex();
+    next={salt,admin:await localPin(b.admin,salt,"admin"),member:await localPin(b.member,salt,"member")};
+  }
+  const hash=await localHash(token||"");
+  return transact(d=>{
+    if(action==="setup"){
+      must(!d.credentials,"PIN-коды уже заданы.");
+      Object.assign(d,{credentials:next,sessions:{},products:[
+        {id:1,title:"Выбор фильма",price:100,icon:"film",active:1},
+        {id:2,title:"Пицца",price:250,icon:"pizza",active:1},
+        {id:3,title:"Время для игры",price:150,icon:"game",active:1}],
+        presets:[{id:1,reason:"Помощь по дому",amount:50},{id:2,reason:"Выполненное задание",amount:100},{id:3,reason:"Нарушение правила",amount:-25}],
+        entries:[],counter:3});
+      return {ok:true}
+    }
+    if(action==="login"){
+      must(d.credentials.salt===prior.salt,"Войдите заново.",401);
+      for(const [key,s] of Object.entries(d.sessions))if(s.expires<=now)delete d.sessions[key];
+      d.sessions[login.hash]={role:b.role,expires:now+43200000};
+      return {role:b.role,token:login.ticket}
+    }
+    const s=d.sessions?.[hash];
+    must(s&&s.expires>now,"Сеанс завершён. Войдите заново.",401);
+    const admin=s.role==="admin";
+    if(action==="state"){
+      const entries=d.entries.filter(e=>(!b.cursor||e.id<b.cursor)&&(!b.kind||b.kind==="all"||e.kind===b.kind));
+      return {role:s.role,balance:d.entries.reduce((sum,e)=>sum+e.amount,0),products:d.products.filter(p=>admin||p.active),presets:admin?d.presets:[],entries:entries.slice(0,30),more:entries.length>30}
+    }
+    if(action==="logout"){delete d.sessions[hash];return {ok:true}}
+    const addEntry=(kind,amount,reason)=>{
+      must(b.nonce);
+      if(!d.entries.some(e=>e.nonce===b.nonce))d.entries.unshift({id:++d.counter,nonce:b.nonce,created:now,kind,amount,reason});
+    };
+    if(action==="buy"){
+      must(!admin,"Покупки доступны пользователю.",403);
+      const p=d.products.find(p=>p.id===b.id);
+      must(p?.active&&p.price===b.price&&p.title===b.title,"Товар или цена изменились. Повторите покупку.",409);
+      addEntry("buy",-p.price,p.title);return {ok:true};
+    }
+    must(admin,"Доступ только для администратора.",403);
+    const save=(list,item)=>{
+      if(!b.id)list.push({id:++d.counter,...item});
+      else{const old=list.find(i=>i.id===b.id);must(old,"Запись уже удалена.");Object.assign(old,item)}
+    };
+    if(action==="pins"){
+      must(current===d.credentials.admin,"Неверный текущий PIN-код.");d.credentials=next;d.sessions={};
+    }else if(action==="adjust"||action==="preset"){
+      must(["add","remove"].includes(b.kind));
+      const amount=num(b.amount)*(b.kind==="add"?1:-1),reason=text(b.reason,140);
+      if(action==="adjust")addEntry(b.kind,amount,reason);else save(d.presets,{amount,reason});
+    }else if(action==="product"){
+      must(Object.hasOwn(art,b.icon));
+      save(d.products,{title:text(b.title,70),icon:b.icon,price:num(b.price),active:Number(!!b.active)})
+    }else if(action==="deleteProduct")d.products=d.products.filter(p=>p.id!==b.id);
+    else if(action==="deletePreset")d.presets=d.presets.filter(p=>p.id!==b.id);
+    else throw Error("Неизвестное действие.");
+    return {ok:true};
+  },action!=="state");
+}
+
+const bundledServer="";
+const backupHTML="<!doctype html>\n"+document.documentElement.outerHTML;
+const serverCode="const encoder = new TextEncoder();\nconst hex = bytes => Array.from(new Uint8Array(bytes), n=>n.toString(16).padStart(2,\"0\")).join(\"\");\nconst random = () => hex(crypto.getRandomValues(new Uint8Array(32)));\nconst digest = async token => hex(await crypto.subtle.digest(\"SHA-256\",encoder.encode(token)));\nasync function derive(pin, salt, role, pepper){\n  const key=await crypto.subtle.importKey(\"raw\",encoder.encode(pin+\"|\"+pepper),\"PBKDF2\",false,[\"deriveBits\"]);\n  return hex(await crypto.subtle.deriveBits({name:\"PBKDF2\",hash:\"SHA-256\",salt:encoder.encode(salt+role),iterations:100000},key,256));\n}\nclass Problem extends Error {\n  constructor(message,status=400){super(message);this.status=status}\n}\nfunction requireValue(test,message=\"Проверьте введённые данные.\",code=400){\n  if(!test)throw new Problem(message,code)\n}\nfunction string(value,max){\n  requireValue(typeof value===\"string\" && value.trim().length && value.trim().length<=max);\n  return value.trim()\n}\nfunction number(n,max=1_000_000){\n  requireValue(Number.isSafeInteger(n)&&n>0&&n<=max,\"Введите целое число от 1 до \"+max.toLocaleString(\"ru-RU\")+\".\");\n  return n\n}\nfunction validPin(s){return typeof s===\"string\"&&/^[0-9]{4}$/.test(s)}\nfunction compare(a,b){\n  if(a.length!==b.length)return false;\n  let diff=0;\n  for(let i=0;i<a.length;i++)diff|=a.charCodeAt(i)^b.charCodeAt(i);\n  return diff===0;\n}\nasync function run(db,b,token,options){\n  const q=(sql,...args)=>args.length?db.prepare(sql).bind(...args):db.prepare(sql);\n  const action=b.action;\n  const now=Date.now();\n  const creds=await q(\"SELECT * FROM credentials WHERE id=1\").first();\n  const canSetup=options.owner || !!(options.setupKey && typeof b.key===\"string\" && compare(b.key,options.setupKey));\n  const pepper=options.pepper||\"\";\n  const id=()=>number(b.id,Number.MAX_SAFE_INTEGER);\n  const nonce=()=>{requireValue(typeof b.nonce===\"string\"&&/^[a-f\\d-]{36}$/.test(b.nonce));return b.nonce};\n  async function changePins(initial){\n    requireValue(validPin(b.admin)&&validPin(b.member),\"Каждый PIN должен состоять из четырёх цифр.\");\n    requireValue(b.admin!==b.member,\"Для двух ролей нужны разные PIN-коды.\");\n    const salt=random();\n    const admin=await derive(b.admin,salt,\"admin\",pepper);\n    const member=await derive(b.member,salt,\"member\",pepper);\n    if(initial){\n      await db.batch([\n        q(\"INSERT INTO credentials(id,admin,member,salt) VALUES (1,?,?,?)\",admin,member,salt),\n        q(\"INSERT INTO products(title,icon,price) VALUES ('Выбор фильма','film',100),('Пицца','pizza',250),('Время для игры','game',150)\"),\n        q(\"INSERT INTO presets(reason,amount) VALUES ('Помощь по дому',50),('Выполненное задание',100),('Нарушение правила',-25)\")\n      ]);\n    }else{\n      await db.batch([q(\"UPDATE credentials SET admin=?,member=?,salt=? WHERE id=1\",admin,member,salt),q(\"DELETE FROM sessions\")]);\n    }\n    return {ok:true}\n  }\n  if(action===\"status\")return {initialized:!!creds,canSetup:!creds&&canSetup};\n  if(action===\"setup\"){\n    requireValue(!creds&&canSetup,\"Первичная настройка недоступна.\",403);\n    return changePins(true)\n  }\n  requireValue(creds,\"Сначала задайте PIN-коды.\",409);\n  if(action===\"login\"){\n    const role=b.role;\n    requireValue((role===\"member\"||role===\"admin\")&&validPin(b.pin),\"Введите четыре цифры.\");\n    const check=await derive(b.pin,creds.salt,role,pepper);\n    requireValue(compare(creds[role],check),\"Неверный PIN-код. Попробуйте ещё раз.\",401);\n    const ticket=random();\n    const result=await db.batch([q(\"DELETE FROM sessions WHERE expires<=?\",now),\n      q(\"INSERT INTO sessions(digest,role,expires) SELECT ?,?,? FROM credentials WHERE id=1 AND salt=?\",await digest(ticket),role,now+12*3600000,creds.salt)]);\n    requireValue(result[1].meta.changes,\"Войдите заново.\",401);\n    return {token:ticket,role}\n  }\n  requireValue(token&&token.length===64,\"Войдите заново.\",401);\n  const hash=await digest(token);\n  const session=await q(\"SELECT role FROM sessions WHERE digest=? AND expires>?\",hash,now).first();\n  requireValue(session,\"Сеанс завершён. Войдите заново.\",401);\n  const role=session.role;\n  if(action===\"logout\"){\n    await q(\"DELETE FROM sessions WHERE digest=?\",hash).run();\n    return {ok:true}\n  }\n  if(action===\"state\"){\n    const filter=[\"add\",\"remove\",\"buy\"].includes(b.kind)?b.kind:\"all\";\n    const cursor=b.cursor?number(b.cursor,Number.MAX_SAFE_INTEGER):Number.MAX_SAFE_INTEGER;\n    const [total,products,presets,entries]=await db.batch([\n      q(\"SELECT coalesce(sum(amount),0) AS balance FROM entries\"),\n      q(\"SELECT * FROM products WHERE active=1 OR ?='admin' ORDER BY id\",role),\n      q(\"SELECT * FROM presets WHERE ?='admin' ORDER BY id\",role),\n      q(\"SELECT id,kind,amount,reason,created FROM entries WHERE id<? AND (?='all' OR kind=?) ORDER BY id DESC LIMIT 31\",cursor,filter,filter)\n    ]);\n    return {role,balance:total.results[0].balance,products:products.results,presets:presets.results,entries:entries.results.slice(0,30),more:entries.results.length>30}\n  }\n  if(action===\"buy\"){\n    requireValue(role===\"member\",\"Покупки доступны пользователю.\",403);\n    const key=nonce();\n    const r=await q(\"INSERT OR IGNORE INTO entries(nonce,kind,amount,reason,product,created) SELECT ?,'buy',-price,title,id,? FROM products WHERE id=? AND active=1 AND price=? AND title=?\",key,now,id(),number(b.price),string(b.title,70)).run();\n    if(!r.meta.changes){\n      const exists=await q(\"SELECT id FROM entries WHERE nonce=? AND kind='buy' AND product=?\",key,id()).first();\n      requireValue(exists,\"Товар или цена изменились. Обновите магазин.\",409);\n    }\n    return {ok:true}\n  }\n  requireValue(role===\"admin\",\"Доступ только для администратора.\",403);\n  if(action===\"pins\"){\n    requireValue(validPin(b.current)&&compare(creds.admin,await derive(b.current,creds.salt,\"admin\",pepper)),\"Неверный текущий PIN-код.\");\n    return changePins(false)\n  }\n  if(action===\"adjust\"||action===\"preset\"){\n    const amount=number(b.amount)*(b.kind===\"remove\"?-1:1);\n    requireValue(b.kind===\"add\"||b.kind===\"remove\");\n    const reason=string(b.reason,140);\n    if(action===\"adjust\")await q(\"INSERT OR IGNORE INTO entries(nonce,kind,amount,reason,created) VALUES (?,?,?,?,?)\",nonce(),b.kind,amount,reason,now).run();\n    else if(b.id)await q(\"UPDATE presets SET amount=?,reason=? WHERE id=?\",amount,reason,id()).run();\n    else await q(\"INSERT INTO presets(amount,reason) VALUES (?,?)\",amount,reason).run();\n  }else if(action===\"product\"){\n    const title=string(b.title,70),price=number(b.price),icon=string(b.icon,15),active=b.active?1:0;\n    requireValue([\"film\",\"pizza\",\"game\",\"gift\",\"music\",\"book\",\"coffee\",\"ticket\",\"star\"].includes(icon));\n    if(b.id)await q(\"UPDATE products SET title=?,price=?,icon=?,active=? WHERE id=?\",title,price,icon,active,id()).run();\n    else await q(\"INSERT INTO products(title,price,icon,active) VALUES (?,?,?,?)\",title,price,icon,active).run();\n  }else if(action===\"deleteProduct\"){\n    await q(\"DELETE FROM products WHERE id=?\",id()).run();\n  }else if(action===\"deletePreset\"){\n    await q(\"DELETE FROM presets WHERE id=?\",id()).run();\n  }else throw new Problem(\"Действие не найдено.\",404);\n  return {ok:true}\n}\nasync function api(request,db,options){\n  const json=(data,status=200)=>Response.json(data,{status,headers:{\"Cache-Control\":\"no-store\",\"X-Content-Type-Options\":\"nosniff\"}});\n  try{\n    requireValue(request.method===\"POST\"&&request.headers.get(\"Content-Type\")?.split(\";\")[0]===\"application/json\",\"Ожидается JSON.\",415);\n    const raw=await request.text();\n    requireValue(raw.length<=4096);\n    const body=JSON.parse(raw);\n    requireValue(body&&typeof body===\"object\"&&!Array.isArray(body));\n    const token=request.headers.get(\"X-Kopilka-Session\")?.match(/^Bearer ([0-9a-f]{64})$/)?.[1];\n    return json(await run(db,body,token,options))\n  }catch(error){\n    if(error instanceof Problem)return json({error:error.message},error.status);\n    if(error instanceof SyntaxError)return json({error:\"Некорректные данные.\"},400);\n    return json({error:\"Не удалось выполнить запрос. Обновите страницу и повторите попытку.\"},500);\n  }\n}\n\n// Only paste this generated script in the private Worker editor.\n// The key is used once by the setup assistant. No PINs in this file.\nconst setupKey=\"__SETUP_KEY__\";\nconst pepper=\"__PEPPER__\";\nconst schema=[\"CREATE TABLE IF NOT EXISTS `credentials` (\\n\\t`id` integer PRIMARY KEY NOT NULL,\\n\\t`admin` text NOT NULL,\\n\\t`member` text NOT NULL,\\n\\t`salt` text NOT NULL\\n)\", \"CREATE TABLE IF NOT EXISTS `entries` (\\n\\t`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,\\n\\t`nonce` text NOT NULL,\\n\\t`kind` text NOT NULL,\\n\\t`amount` integer NOT NULL,\\n\\t`reason` text NOT NULL,\\n\\t`product` integer,\\n\\t`created` integer NOT NULL\\n)\", \"CREATE UNIQUE INDEX IF NOT EXISTS `entries_nonce_unique` ON `entries` (`nonce`)\", \"CREATE INDEX IF NOT EXISTS `by_kind` ON `entries` (`kind`,`id`)\", \"CREATE TABLE IF NOT EXISTS `presets` (\\n\\t`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,\\n\\t`reason` text NOT NULL,\\n\\t`amount` integer NOT NULL\\n)\", \"CREATE TABLE IF NOT EXISTS `products` (\\n\\t`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,\\n\\t`title` text NOT NULL,\\n\\t`icon` text NOT NULL,\\n\\t`price` integer NOT NULL,\\n\\t`active` integer DEFAULT 1 NOT NULL\\n)\", \"CREATE TABLE IF NOT EXISTS `sessions` (\\n\\t`digest` text PRIMARY KEY NOT NULL,\\n\\t`role` text NOT NULL,\\n\\t`expires` integer NOT NULL\\n)\"];\nexport default {\n  async fetch(request,env){\n    const headers={\n      \"Access-Control-Allow-Origin\":\"*\",\n      \"Access-Control-Allow-Methods\":\"POST, OPTIONS\",\n      \"Access-Control-Allow-Headers\":\"Content-Type, X-Kopilka-Session, X-Kopilka-Init\",\n      \"Cache-Control\":\"no-store\"\n    };\n    const issue=(error,status=400)=>Response.json({error},{status,headers});\n    if(request.method===\"OPTIONS\")return new Response(null,{status:204,headers});\n    if(request.method!==\"POST\"||new URL(request.url).pathname!==\"/api\")return issue(\"Копилка. Используйте страницу входа.\",404);\n    if(!env.DB)return issue(\"Подключите D1 к Worker под именем DB.\",503);\n    try{\n      if(request.headers.has(\"X-Kopilka-Init\")){\n        if(!compare(request.headers.get(\"X-Kopilka-Init\"),setupKey))return issue(\"Для настройки используйте вкладку, где вы скопировали код Worker.\",403);\n        await env.DB.batch(schema.map(sql=>env.DB.prepare(sql)));\n      }\n      const response=await api(request,env.DB,{owner:false,setupKey,pepper});\n      for(const [key,value] of Object.entries(headers))response.headers.set(key,value);\n      return response\n    }catch{return issue(\"Не удалось подключить D1. Проверьте привязку DB.\",500)}\n  }\n};\n";
+function workerUrl(value){
+  const raw=String(value||"").trim();
+  if(!raw)return "";
+  try{
+    const url=new URL(raw.startsWith("https://")?raw:"https://"+raw);
+    if(url.protocol==="https:"&&/^[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/.test(url.hostname)&&!url.username&&!url.password&&!url.port&&["","/","/api"].includes(url.pathname)&&!url.search&&!url.hash)return url.origin+"/api";
+  }catch{}
+  throw Error("Нужен адрес Worker вида https://имя.аккаунт.workers.dev");
+}
+const remoteStore=appKey+".remote";
+const secretStore=appKey+".setup";
+let endpoint=localStorage.getItem(remoteStore)??(bundledServer.startsWith("https://")?bundledServer:"");
+let provision;
+const keyFor=server=>server&&sessionStorage.getItem(secretStore+"."+server)||"";
+const dataNote=()=>`<div class="data-note"><span>${endpoint?"Общая база":"Только в этом браузере"}</span><span>·</span><button type="button" data-action="connect">${endpoint?"Настройки":"Подключить базу"}</button></div>`;
+function connection(){
+  modal("connection","Общая база",`<section class="setup-guide">
+    <p class="muted">${endpoint?"На двух устройствах используйте один адрес сервера. В файл для публикации попадёт только адрес, без PIN-кодов.":"Для двух устройств подключите Cloudflare D1. Локальные записи останутся в этом браузере. Локальный PIN защищает только вход через интерфейс."}</p>
+    ${endpoint?`<div class="share"><button type="button" class="secondary" data-action="download">${icon("Package")}Скачать index.html</button><button type="button" class="link-button" data-action="offline">Открыть локальную базу</button></div>`:""}
+    <details><summary>Как создать базу с нуля</summary>
+    <ol>
+      <li>В <a class="link-button" href="https://dash.cloudflare.com/" rel="noreferrer noopener" target="_blank">Cloudflare</a> откройте D1 SQL Database и создайте пустую базу.</li>
+      <li>В Workers &amp; Pages создайте Worker с шаблоном Hello World. В Bindings выберите Add binding → D1 database, укажите имя <b>DB</b> и выберите созданную базу. Сохраните.</li>
+      <li>Скопируйте код и замените им содержимое Worker в Edit code. Нажмите Deploy. Код содержит ключ первой настройки, не размещайте его на GitHub.</li>
+    </ol>
+    <button type="button" class="secondary" data-action="copy-code">Скопировать код Worker</button>
+    <div class="copy-status" role="status"></div>
+    <p class="muted">Оставьте эту вкладку открытой. Введите ниже адрес Worker, подключитесь и задайте оба PIN-кода. В разделе «Управление» → «PIN-коды» → «Настройки» скачайте настроенный index.html для GitHub Pages.</p>
+    </details>
+    <label class="field">Адрес Worker<input name="server" type="text" inputmode="url" autocomplete="off" placeholder="https://имя.аккаунт.workers.dev" value="${esc(endpoint.replace(/\/api$/,""))}" required></label>
+    <p class="muted">Используйте только доверенный сервер. Он будет проверять оба PIN-кода. У четырёхзначного PIN нет ограничения попыток.</p>
+    </section>`,"Подключить");
+}
+async function copyWorker(){
+  provision ||= {key:randomHex(),pepper:randomHex()};
+  const content=serverCode.replace("__SETUP_KEY__",provision.key).replace("__PEPPER__",provision.pepper);
+  const label=$(".copy-status",dialog);
+  try{await navigator.clipboard.writeText(content);label.textContent="Код скопирован. Теперь вставьте его в Worker."}
+  catch{label.innerHTML='<span>Выделите текст и скопируйте его вручную.</span><textarea readonly aria-label="Код Worker"></textarea>';const area=$("textarea",label);area.value=content;area.select()}
+}
+function exportPage(){
+  if(!endpoint)return;
+  const target=workerUrl(endpoint);
+  const html=backupHTML.replace(/const bundledServer="[^"]*";/,"const bundledServer="+JSON.stringify(target)+";");
+  const link=document.createElement("a");
+  link.download="index.html";link.href=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}));
+  document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+}
+async function changeServer(next){
+  if(next){
+    const target=workerUrl(next);
+    const secret=provision?.key||keyFor(target);
+    const headers={"Content-Type":"application/json"};
+    const query=async init=>{
+      if(init)headers["X-Kopilka-Init"]=secret;
+      else delete headers["X-Kopilka-Init"];
+      let res,data;
+      try{
+        res=await fetch(target,{method:"POST",headers,body:JSON.stringify({action:"status",key:secret}),cache:"no-store",referrerPolicy:"no-referrer",credentials:"omit"});
+        data=await res.json();
+      }catch{throw Error("Worker не отвечает. Проверьте адрес, код и привязку DB.")}
+      return {res,data};
+    };
+    let reply=await query(false);
+    if(!reply.res.ok&&secret)reply=await query(true);
+    if(!reply.res.ok||typeof reply.data.initialized!=="boolean")throw Error(reply.data.error||"Сначала настройте Worker и базу данных.");
+    if(!reply.data.initialized&&!reply.data.canSetup)throw Error("Завершите первую настройку в той вкладке, где был создан код Worker.");
+    if(reply.data.canSetup)sessionStorage.setItem(secretStore+"."+target,secret);
+    next=target;
+  }
+  if(token)try{await api("logout")}catch{}
+  reset();localStorage.setItem(remoteStore,next);
+  location.replace("?page=home");
+}
+
+
+const $=(sel,base=document)=>base.querySelector(sel);
+const $$=(sel,base=document)=>[...base.querySelectorAll(sel)];
+const root=$("#root");
+const icon=name=>glyphs[name]||"";
+const esc=v=>String(v??"").replace(/[&<>"']/g,s=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[s]));
+const fmt=n=>n.toLocaleString("ru-RU").replace("-","−");
+const signed=n=>(n>0?"+":"")+fmt(n);
+const points=n=>new Intl.PluralRules("ru").select(Math.abs(n))==="one"?"балл":new Intl.PluralRules("ru").select(Math.abs(n))==="few"?"балла":"баллов";
+const cost=n=>fmt(n)+" "+points(n);
+const tab=new URLSearchParams(location.search).get("page");
+const page=["shop","admin"].includes(tab)?tab:"home";
+document.title=({home:"Баланс",shop:"Магазин",admin:"Управление"})[page]+" — Копилка";
+const logo=`<span class="brand"><img src="${favicon}" width="39" height="39" alt="">Копилка</span>`;
+const labels={add:"Начисление",remove:"Списание",buy:"Покупка"};
+const signs={add:"Plus",remove:"Minus",buy:"ShoppingBag"};
+const names={admin:"Администратор",member:"Пользователь"};
+const art={film:["Clapperboard","Кино"],pizza:["Pizza","Пицца"],game:["Gamepad2","Игра"],gift:["Gift","Подарок"],music:["Headphones","Музыка"],book:["BookOpen","Книга"],coffee:["Coffee","Напиток"],ticket:["Ticket","Билет"],star:["Star","Звезда"]};
+const artIcon=k=>icon((art[k]||art.gift)[0]);
+const sessionKey=appKey+".token."+(endpoint||"local");
+let key=keyFor(endpoint);
+if(key)history.replaceState(null,"",location.pathname);
+let token=sessionStorage.getItem(sessionKey)||"";
+let role="member",state=null,filter="all",section="balance",kind="add",working=false,seq=0,toastTimer;
+let dialog=document.createElement("dialog");
+document.body.append(dialog);
+let toast=document.createElement("div");
+toast.className="toast";toast.setAttribute("role","status");document.body.append(toast);
+function notify(message){
+  toast.textContent=message;toast.classList.add("shown");
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("shown"),3500);
+}
+function saveToken(t){
+  token=t||"";seq++;
+  if(t)sessionStorage.setItem(sessionKey,t);else sessionStorage.removeItem(sessionKey);
+}
+function reset(){
+  saveToken("");state=null;filter="all";kind="add";section="balance";dialog.close();dialog.innerHTML="";
+}
+async function api(action,params={}){
+  if(!endpoint){
+    try{return await localAPI(action,params)}catch(err){if(err.status===401&&action!=="login"){reset();loginScreen(false)}throw err}
+  }
+  const headers={"Content-Type":"application/json"};
+  if(token)headers["X-Kopilka-Session"]="Bearer "+token;
+  let r,data;
+  try{
+    r=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({...params,action}),cache:"no-store",credentials:"same-origin",referrerPolicy:"no-referrer"});
+    data=await r.json();
+  }catch{throw Error("Нет связи с сервером. Проверьте подключение и обновите страницу.")}
+  if(!r.ok){
+    if(r.status===401&&action!=="login"){reset();loginScreen(false)}
+    const err=Error(data.error||"Не удалось сохранить изменения.");
+    err.status=r.status;throw err;
+  }
+  return data;
+}
+const button=(action,ico,label,cls="icon-btn",id="")=>`<button type="button" class="${cls}" data-action="${action}" data-id="${id}" title="${label}" aria-label="${label}">${icon(ico)}</button>`;
+const errorBox=`<div class="error" role="alert"></div>`;
+function pinField(id,title,ico){
+  return `<div class="pin-block"><label for="${id}">${icon(ico)}${title}</label>
+  <div class="pin-wrap"><div class="pin-group">
+  <input aria-label="${title}" name="${id}" id="${id}" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]{4}" maxlength="4" required>
+  <div class="cells" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
+  ${button("reveal","Eye","Показать PIN-код")}</div></div>`;
+}
+function drawPin(input){
+  input.value=input.value.replace(/\D/g,"").slice(0,4);
+  $$(".cells span",input.parentElement).forEach((span,i)=>{
+    span.textContent=input.value[i]?(input.type==="password"?"●":input.value[i]):"";
+    span.classList.toggle("current",i===Math.min(input.value.length,3));
+  });
+}
+function initPins(base){$$(".pin-group input",base).forEach(drawPin)}
+function loginScreen(setup=false,locked=false){
+  const pick=`<div class="segments roles">${["member","admin"].map(r=>`<button type="button" data-action="role" data-role="${r}" aria-pressed="${r===role}">${icon(r==="admin"?"ShieldCheck":"UserRound")}${names[r]}</button>`).join("")}</div>`;
+  root.innerHTML=`<main class="gate"><div class="login-card">
+    <div class="illustration">${logo}<img class="pig" src="${pigArt}" alt=""></div>
+    <div class="login-body">${locked?`<h1>Настройка доступа</h1><p class="muted">Администратору нужно открыть ссылку для первой настройки и задать PIN-коды.</p><button class="primary" data-action="reload">Обновить</button>`:
+    `<form id="${setup?"setup":"login"}" novalidate>
+      <h1>${setup?"Первый вход":"Вход в Копилку"}</h1>
+      <p class="muted">${setup?"Задайте два разных PIN-кода по 4 цифры.":"Выберите роль и введите PIN-код."}</p>
+      ${setup?pinField("admin","Администратор","ShieldCheck")+pinField("member","Пользователь","UserRound"):pick+pinField("pin","PIN-код","LockKeyhole")}
+      ${errorBox}<button class="primary wide" type="submit">${setup?"Войти как администратор":"Войти"}</button>
+    </form>`}${dataNote()}</div></div></main>`;
+  initPins(root);
+}
+async function enter(r,pin){
+  const result=await api("login",{role:r,pin});
+  saveToken(result.token);role=result.role;
+  if(page==="admin"&&role!=="admin"){location.replace("?page=home");return}
+  await refresh();
+}
+async function start(){
+  try{
+    if(token){await refresh();return}
+    const s=await api("status",{key});
+    loginScreen(!s.initialized,!s.initialized&&!s.canSetup);
+  }catch(e){
+    if(e.status===401)return;
+    root.innerHTML=`<main class="gate"><div class="notice">${logo}<p>${esc(e.message)}</p><button class="primary" data-action="reload">Повторить</button>${dataNote()}</div></main>`
+  }
+}
+function head(){
+  const nav=[["home","?page=home","Wallet","Баланс"],["shop","?page=shop","ShoppingBag","Магазин"]];
+  if(role==="admin")nav.push(["admin","?page=admin","SlidersHorizontal","Управление"]);
+  return `<header><div class="container top"><a href="?page=home" aria-label="Копилка, главная">${logo}</a><nav>${nav.map(([id,href,i,label])=>`<a href="${href}" ${page===id?'aria-current="page"':""}>${icon(i)}${label}</a>`).join("")}</nav>
+    <div class="profile">${icon(role==="admin"?"ShieldCheck":"UserRound")}<span>${names[role]}</span>${button("exit","LogOut","Выйти")}</div></div></header>`;
+}
+function summary(){
+  return `<section class="summary"><div><p>${role==="admin"?"Баланс пользователя":"Мой баланс"}</p><div class="value">${fmt(state.balance)} <span>${points(state.balance)}</span></div>
+    ${role==="admin"?`<a href="?page=admin" class="primary">${icon("SlidersHorizontal")}Изменить баланс</a>`:`<a href="?page=shop" class="primary">${icon("ShoppingBag")}В магазин</a>`}</div>
+    <img src="${pigArt}" alt=""></section>`
+}
+function entry(e){
+  const date=new Date(e.created);
+  const d=date.toLocaleDateString("ru",{day:"numeric",month:"short",year:"numeric"});
+  const time=date.toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit"});
+  return `<article class="entry ${e.kind}"><div class="type-icon">${icon(signs[e.kind])}</div>
+   <div class="entry-info"><strong>${esc(e.reason)}</strong><div>${labels[e.kind]} <span>·</span> ${d} <span>·</span> ${time}</div></div>
+   <b>${signed(e.amount)}</b></article>`
+}
+const tabs=(items,active,action)=>`<div class="segments ${action}">${items.map(([id,title])=>`<button type="button" data-action="${action}" data-value="${id}" aria-pressed="${id===active}">${title}</button>`).join("")}</div>`;
+function home(){
+  return summary()+`<section class="history"><div class="heading"><h2>История операций</h2>
+    ${tabs([["all","Все"],["add","Начисления"],["remove","Списания"],["buy","Покупки"]],filter,"filter")}</div>
+    ${state.entries.length?`<div class="panel entries">${state.entries.map(entry).join("")}</div>`:
+    `<div class="panel empty">${icon("History")}<strong>${filter==="all"?"Операций пока нет":"Здесь пока пусто"}</strong><p>${filter==="all"?"Здесь появятся начисления, списания и покупки.":"За всё время нет операций этого типа."}</p></div>`}
+    ${state.more?'<button class="secondary more" data-action="more">Показать ещё</button>':""}</section>`;
+}
+const balanceChip=()=>`<span class="balance-chip">${icon("Coins")}${cost(state.balance)}</span>`;
+function shop(){
+  const goods=state.products.filter(p=>p.active);
+  return `<div class="heading"><h1>Магазин</h1>${balanceChip()}</div>
+    ${goods.length?`<div class="grid">${goods.map(p=>`<article class="panel item">
+      <div class="product-art ${p.icon}">${artIcon(p.icon)}</div>
+      <h3>${esc(p.title)}</h3><div class="row"><strong>${cost(p.price)}</strong>
+      <button class="${role==="admin"?"secondary":"primary"}" data-action="${role==="admin"?"product":"buy"}" data-id="${p.id}">${role==="admin"?"Изменить":"Купить"}</button></div></article>`).join("")}</div>`:
+    `<div class="panel empty">${icon("PackageOpen")}<strong>Магазин пока пуст</strong>${role==="admin"?'<button class="secondary" data-action="product">Добавить товар</button>':""}</div>`}`;
+}
+function manage(){
+  return `<div class="heading"><h1>Управление</h1>${balanceChip()}</div>${tabs([["balance","Баланс"],["products","Товары"],["presets","Шаблоны"],["pins","PIN-коды"]],section,"section")}
+    ${section==="balance"?adjust():section==="pins"?pins():catalog(section==="products")}`
+}
+function adjust(){
+  const options=state.presets.filter(p=>kind==="add"?p.amount>0:p.amount<0);
+  return `<section class="panel edit-panel"><h2>Изменить баланс</h2>${tabs([["add",icon("Plus")+"Начислить"],["remove",icon("Minus")+"Списать"]],kind,"kind")}
+    <form id="adjust">
+    ${options.length?`<div class="field"><span>Готовые суммы</span><div class="choices">${options.map(p=>`<button type="button" class="chip" data-action="use" data-id="${p.id}"><b>${signed(p.amount)}</b>${esc(p.reason)}</button>`).join("")}</div></div>`:""}
+    ${amountField("amount","Количество баллов") + textField("reason","Причина",140,"За что меняется баланс?")}
+    ${errorBox}<button class="primary wide ${kind==="remove"?"danger":""}" type="submit">${kind==="add"?"Начислить":"Списать"} баллы</button></form></section>`;
+}
+function pins(){
+  return `<section class="panel edit-panel"><form id="pins" novalidate><h2>Сменить PIN-коды</h2><p class="muted">После сохранения обеим ролям нужно будет войти заново.</p>
+    ${pinField("current","Текущий PIN администратора","LockKeyhole")+pinField("admin","Новый PIN администратора","ShieldCheck")+pinField("member","Новый PIN пользователя","UserRound")}
+    ${errorBox}<button class="primary wide">Сохранить PIN-коды</button></form>${dataNote()}</section>`
+}
+function catalog(products){
+  const list=products?state.products:state.presets;
+  const action=products?"product":"preset";
+  return `<section class="panel catalog"><div class="row"><h2>${products?"Товары":"Шаблоны операций"}</h2><button class="primary" data-action="${action}">${icon("Plus")}Добавить</button></div>
+    ${list.length?list.map(p=>`<div class="record ${products?"":p.amount>0?"add":"remove"}"><div class="type-icon ${products?p.icon:""}">${products?artIcon(p.icon):icon(p.amount>0?"Plus":"Minus")}</div><div class="entry-info"><strong>${esc(products?p.title:p.reason)}</strong><div>${products?cost(p.price)+(p.active?"":" · Скрыт"):signed(p.amount)+" "+points(p.amount)}</div></div>
+    ${button(action,"Pencil","Изменить","icon-btn",p.id)}${button(products?"deleteProduct":"deletePreset","Trash2","Удалить","icon-btn delete",p.id)}</div>`).join(""):'<p class="muted">Записей пока нет.</p>'}</section>`;
+}
+function amountField(name,label,value=""){
+  return `<label class="field">${label}<input name="${name}" type="number" min="1" max="1000000" step="1" inputmode="numeric" placeholder="0" value="${value}" required></label>`
+}
+function textField(name,label,max,placeholder,value=""){
+  return `<label class="field">${label}<input name="${name}" maxlength="${max}" required placeholder="${placeholder}" value="${esc(value)}"></label>`
+}
+function render(){
+  if(!state)return;
+  role=state.role;
+  if(page==="admin"&&role!=="admin"){location.replace("?page=home");return}
+  root.innerHTML=head()+`<main class="container content">${page==="home"?home():page==="shop"?shop():manage()}</main>`;
+  initPins(root);
+}
+async function refresh(more=false,passive=false){
+  const n=++seq;
+  const result=await api("state",{kind:filter,cursor:more?state.entries.at(-1)?.id:undefined});
+  if(seq!==n||!token)return;
+  if(more)result.entries=[...state.entries,...result.entries];
+  if(passive&&(dialog.open||working||page==="admin"||state?.entries.length>30||JSON.stringify(result)===JSON.stringify(state)))return;
+  state=result;render();
+}
+function modal(id,title,body,submit,danger=false,productId=0){
+  dialog.innerHTML=`<form id="${id}" data-id="${productId}"><div class="row"><h2 id="modalTitle">${title}</h2>${button("close","X","Закрыть")}</div>${body}${errorBox}
+    <div class="actions"><button type="button" class="secondary" data-action="close">Отмена</button><button type="submit" class="primary ${danger?"danger":""}">${submit}</button></div></form>`;
+  dialog.setAttribute("aria-labelledby","modalTitle");dialog.showModal();
+}
+function openProduct(p){
+  const artwork=Object.entries(art).map(([key,[i,name]])=>`<label title="${name}"><input type="radio" aria-label="${name}" name="icon" value="${key}" ${(p?.icon||"gift")===key?"checked":""}><span class="type-icon ${key}">${icon(i)}</span></label>`).join("");
+  modal("product",p?"Изменить товар":"Новый товар",
+    textField("title","Название",70,"Название товара",p?.title)+amountField("price","Цена в баллах",p?.price)+
+    `<div class="field">Значок<div class="art-choices">${artwork}</div></div>
+    <label class="check"><input type="checkbox" name="active" ${p&&!p.active?"":"checked"}>Показывать в магазине</label>`,"Сохранить",false,p?.id);
+}
+function openPreset(p){
+  modal("preset",p?"Изменить шаблон":"Новый шаблон",`<div class="choices radio-choice"><label><input type="radio" name="kind" value="add" ${p?.amount<0?"":"checked"}>Начисление</label>
+    <label><input type="radio" name="kind" value="remove" ${p?.amount<0?"checked":""}>Списание</label></div>`+
+    amountField("amount","Количество баллов",p?Math.abs(p.amount):"")+textField("reason","Причина",140,"Например, помощь по дому",p?.reason),"Сохранить",false,p?.id);
+}
+function purchase(p){
+  const total=state.balance-p.price;
+  modal("buy","Подтвердите покупку",`<div class="purchase"><div class="type-icon ${p.icon}">${artIcon(p.icon)}</div><strong>${esc(p.title)}</strong></div>
+    <div class="row line"><span>Цена</span><b>${cost(p.price)}</b></div><div class="row line"><span>Баланс после покупки</span><b>${cost(total)}</b></div>
+    ${total<0?'<p class="warning">После покупки баланс будет отрицательным.</p>':""}`,"Купить",false,p.id);
+}
+function failure(e,form){
+  const box=form?.isConnected?$(".error",form):$(".error",dialog.open?dialog:root);
+  if(box)box.textContent=e.message;else notify(e.message);
+}
+async function handle(buttonElement){
+  const {action,id,value}=buttonElement.dataset;
+  const p=state?.products.find(x=>x.id===+id);
+  const preset=state?.presets.find(x=>x.id===+id);
+  if(action==="connect")return connection();
+  if(action==="copy-code")return copyWorker();
+  if(action==="download")return exportPage();
+  if(action==="offline")return changeServer("");
+  if(action==="reload")return start();
+  if(action==="close"){dialog.close();return}
+  if(action==="reveal"){
+    const input=$("input",buttonElement.parentElement);
+    input.type=input.type==="password"?"text":"password";
+    const show=input.type==="text";
+    buttonElement.innerHTML=icon(show?"EyeOff":"Eye");
+    buttonElement.title=show?"Скрыть PIN-код":"Показать PIN-код";buttonElement.setAttribute("aria-label",buttonElement.title);drawPin(input);return
+  }
+  if(action==="role"){role=buttonElement.dataset.role;loginScreen();$("#pin").focus();return}
+  if(action==="exit"){
+    try{await api("logout")}finally{reset();role="member";location.replace("?page=home")}return;
+  }
+  if(action==="filter"){const old=filter;filter=value;try{await refresh()}catch(e){filter=old;throw e}return}
+  if(action==="more")return refresh(true);
+  if(action==="section"){section=value;await refresh();return}
+  if(action==="kind"){kind=value;render();return}
+  if(action==="use"){
+    const form=$("#adjust");
+    form.elements.amount.value=Math.abs(preset.amount);form.elements.reason.value=preset.reason;
+    for(const el of $$(".chip"))el.classList.toggle("selected",el===buttonElement);
+    delete form.dataset.nonce;$(".error",form).textContent="";return;
+  }
+  if(action==="product")return openProduct(p);
+  if(action==="preset")return openPreset(preset);
+  if(action==="buy")return purchase(p);
+  if(action==="deleteProduct"||action==="deletePreset"){
+    modal(action,action==="deleteProduct"?"Удалить товар?":"Удалить шаблон?",`<p class="muted">«${esc(p?.title||preset?.reason)}» исчезнет из списка. История операций сохранится.</p>`,"Удалить",true,+id)
+  }
+}
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-action]");if(!b||working)return;
+  try{working=true;await handle(b)}catch(err){failure(err)}finally{working=false}
+});
+document.addEventListener("input",e=>{
+  const el=e.target;
+  if(el.closest(".pin-group"))drawPin(el);
+  if(el.form){
+    const err=$(".error",el.form);if(err)err.textContent="";
+    if(el.form.id==="adjust"){$$(".chip.selected").forEach(b=>b.classList.remove("selected"));delete el.form.dataset.nonce}
+  }
+});
+dialog.addEventListener("cancel",e=>{if(working)e.preventDefault()});
+document.addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(working)return;
+  const form=e.target,action=form.id,submit=$("button:not([type]),button[type=submit]",form);
+  const values=Object.fromEntries(new FormData(form));
+  const id=Number(form.dataset.id)||0;
+  working=true;submit.disabled=true;$(".error",form).textContent="";
+  try{
+    if(action==="connection"){await changeServer(values.server);return}
+    if(["setup","login","pins"].includes(action)){
+      for(const input of $$(".pin-group input",form)){
+        if(input.value.length!==4){input.focus();throw Error("Введите четыре цифры в каждом поле PIN-кода.")}
+      }
+      if(action==="login"){await enter(role,values.pin);return}
+      if(values.admin===values.member)throw Error("Для каждой роли нужен свой PIN-код.");
+      if(action==="setup"){
+        await api("setup",{...values,key});if(endpoint)sessionStorage.removeItem(secretStore+"."+endpoint);key="";provision=null;
+        role="admin";loginScreen();await enter("admin",values.admin);notify("PIN-коды сохранены");if(endpoint)connection();return
+      }
+      await api("pins",values);reset();loginScreen();notify("PIN-коды изменены. Войдите заново.");return
+    }
+    const data={...values,id};
+    if(action==="buy"){
+      const p=state.products.find(x=>x.id===id);
+      data.title=p.title;data.price=p.price
+    }
+    if(action==="adjust"||action==="buy"){
+      form.dataset.nonce ||= crypto.randomUUID();
+      data.nonce=form.dataset.nonce
+    }
+    if(action==="adjust")data.kind=kind;
+    if(action==="product"){data.active=!!values.active;data.price=Number(values.price)}
+    if(action==="adjust"||action==="preset")data.amount=Number(values.amount);
+    if("reason" in data&&!data.reason.trim())throw Error("Укажите причину.");
+    if("title" in data&&!data.title.trim())throw Error("Укажите название товара.");
+    await api(action,data);
+    if(dialog.open)dialog.close();
+    if(action==="adjust"){form.reset();delete form.dataset.nonce}
+    notify(({adjust:kind==="add"?"Баллы начислены":"Баллы списаны",buy:"Покупка совершена",product:"Товар сохранён",preset:"Шаблон сохранён",deleteProduct:"Товар удалён",deletePreset:"Шаблон удалён"})[action]);
+    try{await refresh()}catch(error){if(error.status!==401)notify("Изменение сохранено. Обновите страницу.")}
+  }catch(err){
+    if(action==="login"&&err.status===401){const input=$("#pin");input.value="";drawPin(input);input.focus()}
+    if(action==="buy"&&err.status===409){dialog.close();await refresh().catch(()=>{})}
+    failure(err,form);
+  }finally{working=false;submit.disabled=false}
+});
+function sync(){
+  if(token&&state&&!working&&!dialog.open&&page!=="admin"&&!document.hidden)refresh(false,true).catch(()=>{});
+}
+window.addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
+window.addEventListener("focus",sync);
+setInterval(sync,30000);
+start();
+</script>
+</body></html>
