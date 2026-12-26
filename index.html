@@ -3,6 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://yellow-mouse-abd6.alikonster.workers.dev; form-action 'none'; base-uri 'none'">
 <title>Копилка — баланс баллов</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCI+CjxyZWN0IHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjE0IiBmaWxsPSIjNjQ0OGU1Ii8+CjxnIHRyYW5zZm9ybT0icm90YXRlKC0xNCAyMiAyMikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8ZWxsaXBzZSBjeD0iMjIiIGN5PSIxNSIgcng9IjEyIiByeT0iNSIgZmlsbD0iI2Q2ZDBmZiIvPgo8cGF0aCBkPSJNMTAgMTV2N2ExMiA1IDAgMCAwIDI0IDB2LTdNMTAgMjEuNXY3YTEyIDUgMCAwIDAgMjQgMHYtNyIvPgo8L2c+PC9zdmc+Cg==">
 <style>*{box-sizing:border-box}
@@ -252,24 +253,24 @@ input[type=checkbox],input[type=radio]{width:18px;height:18px;accent-color:var(-
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-.data-note{display:flex;align-items:center;justify-content:center;gap:5px 10px;color:var(--muted);font-size:.88rem;flex-wrap:wrap;margin-top:20px}
-.data-note button,.link-button{font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#c0b9ee}
-.data-note button:hover,.link-button:hover{color:#462eac}
-.data-note svg{width:17px;height:17px}
-.setup-guide{font-size:.94rem}
-.setup-guide li{margin:10px 0;padding-left:2px}
-.setup-guide ol{padding-left:21px;margin:10px 0}
-.setup-guide details{margin:16px 0;padding:12px 15px;border-radius:12px;background:#f5f4fc}
-.setup-guide summary{font-weight:600;cursor:pointer;color:var(--accent)}
-.setup-guide .secondary{min-height:40px;padding:8px 12px;font-size:.92rem}
-.setup-guide .field{margin:14px 0 8px}
-.setup-guide .share{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.setup-guide textarea{font-size:.88rem;display:block;width:100%;height:90px;margin-top:10px;border-radius:8px}
-.setup-guide .copy-status{font-size:.88rem;color:var(--green);margin-top:8px}
-.setup-guide .muted{font-size:.91rem}
-.setup-guide .actions{flex-wrap:wrap}
-.setup-guide .actions button{font-size:.92rem;flex:1;padding:0 11px}
-.data-settings{margin:24px auto 0;max-width:600px}
+.activate-body{padding:36px 48px}
+.activate-body h1{font-size:1.87rem}
+.target{display:flex;align-items:center;gap:8px;padding:10px 13px;border-radius:10px;background:#f1efff;color:#5240b2;font-size:.9rem;margin-top:16px;overflow-wrap:anywhere}
+.target svg{width:16px;height:16px}
+.steps{padding-left:1.25rem;line-height:1.48;font-size:.97rem}
+.steps li{margin:9px 0 0;padding-left:3px}
+.steps li::marker{color:var(--accent);font-weight:600}
+.steps code{font-size:.91rem;background:#f6f5fc;padding:1px 4px;border-radius:4px}
+.privacy{font-size:.87rem;color:var(--muted);margin-top:9px}
+.activate-body .wide{margin-top:18px}
+.activate-body .field{margin-top:16px}
+.try-again{font-size:.875rem;color:var(--accent);margin:16px auto 0;display:block}
+.try-again:hover{text-decoration:underline}
+.export-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;margin-bottom:22px}
+.export-bar .muted{font-size:.91rem;margin-top:3px}
+.export-bar button{flex-shrink:0}
+@media(max-width:870px){.activate-body{padding:27px}}
+@media(max-width:760px){.export-bar{align-items:stretch;flex-direction:column}.activate-body{padding:24px 20px}.activate-body h1{font-size:1.54rem}.steps{font-size:.92rem}.target{font-size:.82rem}.target svg{display:none}.try-again{font-size:.85rem}}
 </style></head>
 <body><div id="root"><div class="loading" role="status">Загрузка…<noscript>Включите JavaScript, чтобы открыть Копилку.</noscript></div></div>
 <!--
@@ -323,209 +324,87 @@ const glyphs={"UserRound":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\
 
 const favicon="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCI+CjxyZWN0IHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjE0IiBmaWxsPSIjNjQ0OGU1Ii8+CjxnIHRyYW5zZm9ybT0icm90YXRlKC0xNCAyMiAyMikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIyLjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8ZWxsaXBzZSBjeD0iMjIiIGN5PSIxNSIgcng9IjEyIiByeT0iNSIgZmlsbD0iI2Q2ZDBmZiIvPgo8cGF0aCBkPSJNMTAgMTV2N2ExMiA1IDAgMCAwIDI0IDB2LTdNMTAgMjEuNXY3YTEyIDUgMCAwIDAgMjQgMHYtNyIvPgo8L2c+PC9zdmc+Cg==";
 const pigArt="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MjAgMzU3IiBmaWxsPSJub25lIiBzdHJva2U9IiMyOTIyNDciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIzLjgiPgo8ZWxsaXBzZSBjeD0iMjEzIiBjeT0iMzA5IiByeD0iMTYyIiByeT0iMTUuNSIgc3Ryb2tlPSJub25lIiBmaWxsPSIjYzZiY2ZmIi8+CjwhLS0gQ3VybGVkIHRhaWwgLS0+CjxwYXRoIGQ9Ik0yOTUgMTg5YzM1IDE2IDY3LTEzIDQ5LTI2LTE5LTE0LTI3IDI1IDIgMjIgMTQtMSAyMS0xMyAxOS0yMSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxwYXRoIGQ9Ik0xOTEgMjUybC02IDQ1cS0yIDktMTEgOWgtMTZxLTktMS0xMC05bC02LTQ1bTE1OS04IDIgNDRxMSAxMC05IDEwaC0xN3EtOCAwLTExLTdsLTEyLTM0IiBmaWxsPSIjOTQ4M2U5Ii8+CjxwYXRoIGQ9Ik0xNDMgMTQ4Yy05LTgtMTMtMjItMTEtMzkgMS00IDQtNiA4LTUgMjQgNSA0MCAxNCA0OCAyOCIgZmlsbD0iI2I1YTdmZiIvPgo8cGF0aCBkPSJNOTMgMTcxcTktMjQgNDAtNDBjNTctMzIgMTU3LTIxIDE4MiAzN2E3NCA3NCAwIDAgMS0zIDY5cS05IDE2LTMwIDI4bC0xMCAzNHEtMiA5LTExIDloLTE5cS05IDAtMTAtOWwtMy0xN3EtNDEgOS03NS0xbC02IDIwcS0yIDctMTAgN2gtMjFxLTcgMC05LThsLTQtMzZRNzIgMjQ5IDY5IDIxOGwtMi0zMHEtMS05IDgtMTJ6IiBmaWxsPSIjZmFmOGZmIi8+CjxwYXRoIGQ9Ik0zMDAgMTUwYzI4IDI3IDMyIDYyIDEzIDg4cS0xMCAxNi0zMSAyN2wtMTAgMzRxLTIgOS0xMSA5aC0xOXEtOSAwLTEwLTlsLTMtMTdxLTQxIDktNzUtMWwtNiAyMHEtMiA3LTEwIDdoLTIxcS03IDAtOS04bC00LTM2cS0xNy04LTI1LTIxYzY4IDQzIDI1NCAxMyAyMjEtOTN6IiBmaWxsPSIjY2FiZmZmIiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTkzIDE3MXE5LTI0IDQwLTQwYzU3LTMyIDE1Ny0yMSAxODIgMzdhNzQgNzQgMCAwIDEtMyA2OXEtOSAxNi0zMCAyOGwtMTAgMzRxLTIgOS0xMSA5aC0xOXEtOSAwLTEwLTlsLTMtMTdxLTQxIDktNzUtMWwtNiAyMHEtMiA3LTEwIDdoLTIxcS03IDAtOS04bC00LTM2UTcyIDI0OSA2OSAyMThsLTItMzBxLTEtOSA4LTEyeiIvPgo8cGF0aCBkPSJNMTQ1IDE1MnEtMS0zNCAzOC00NiAxMC00IDEwIDUgMSAyMy0xMSA0NSIgZmlsbD0iI2ZhZjhmZiIvPgo8cGF0aCBkPSJNMTU1IDE0NHE0LTE2IDI2LTI1LTEgMTYtNyAyNCIgZmlsbD0iI2ZmYThiOCIgc3Ryb2tlPSJub25lIi8+CjxwYXRoIGQ9Ik0yMTIgMTMzcTI2LTIgNDkgMTAiIHN0cm9rZS13aWR0aD0iNyIvPgo8cGF0aCBkPSJNODMgMTczbC0yMyAzcS0xNCAyLTE0IDM0dDE3IDMybDI0LTJxMTQtMSAxMy0zNHQtMTctMzN6IiBmaWxsPSIjZmZiMWJmIi8+CjxlbGxpcHNlIGN4PSI2NCIgY3k9IjIwOSIgcng9IjE4IiByeT0iMzMiIGZpbGw9IiNmZmNlZDciLz4KPHBhdGggZD0iTTU4IDIwNXYxMG0xMi0xMXYxMCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxlbGxpcHNlIGZpbGw9IiMyOTIyNDciIGN4PSIxMjEiIGN5PSIxOTAiIHJ4PSI2IiByeT0iOSIgc3Ryb2tlPSJub25lIi8+CjxlbGxpcHNlIGZpbGw9IiNmZmJkY2UiIGN4PSIxMzkiIGN5PSIyMTMiIHJ4PSIxNiIgcnk9IjgiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNMTEzIDIxOXE1IDEyIDE2IDciLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQyIDY4KSByb3RhdGUoMTgpIj4KPHJlY3QgeD0iLTQyIiB5PSItNDMiIHdpZHRoPSI5MSIgaGVpZ2h0PSI4NiIgcng9IjQzIiBmaWxsPSIjZTVhODM3Ii8+CjxjaXJjbGUgcj0iNDMiIGN4PSItMyIgZmlsbD0iI2ZmZGE2NSIvPgo8Y2lyY2xlIHI9IjMyIiBjeD0iLTMiIHN0cm9rZT0iI2RjOWEzMCIgc3Ryb2tlLXdpZHRoPSIyLjciLz4KPHBhdGggZD0iTS0zLTIzcTYgMTkgMjEgMjNRNCA0LTMgMjJxLTUtMTctMjEtMjIgMTYtNSAyMS0yMyIgZmlsbD0iI2ZmZjllNSIgc3Ryb2tlLXdpZHRoPSIzIi8+CjwvZz4KPGcgZmlsbD0iI2ZmZGE2NSIgc3Ryb2tlLXdpZHRoPSIzLjMiPgo8cGF0aCBkPSJNNzggNzhRODEgOTkgOTggMTAyUTgxIDEwNSA3OCAxMjZRNzUgMTA1IDU4IDEwMlE3NSA5OSA3OCA3OFoiLz4KPHBhdGggZD0iTTMzOSA3NlEzNDIgOTEgMzU0IDk0UTM0MiA5NyAzMzkgMTEyUTMzNiA5NyAzMjQgOTRRMzM2IDkxIDMzOSA3NloiIGZpbGw9IiNmZmYiLz4KPHBhdGggZD0iTTM1NSAyMTFRMzU3IDIyNSAzNjkgMjI3UTM1NyAyMjkgMzU1IDI0M1EzNTMgMjI5IDM0MSAyMjdRMzUzIDIyNSAzNTUgMjExWiIgZmlsbD0iI2ZmZiIvPgo8L2c+CjxwYXRoIGQ9Ik0xNTcgNzBsLTE1LTExbTM3IDEtNi0yMm0xMzUgNjkgNi0xNG0zIDMwIDE4LTVNNDMgMTUwbC0xMy00bTE5LTktNy0xMCIgc3Ryb2tlLXdpZHRoPSI0Ii8+CjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMzNyAyODYpIiBzdHJva2Utd2lkdGg9IjMuMyI+CjxwYXRoIGQ9Ik0tMzktMTJWNGEzOSAxMyAwIDAgMCA3OCAwdi0xNiIgZmlsbD0iI2ViYTkzNiIvPgo8ZWxsaXBzZSBjeT0iLTEyIiByeD0iMzkiIHJ5PSIxMyIgZmlsbD0iI2ZmZGM3MCIvPgo8cGF0aCBkPSJNLTQzLTI5djE2YTM5IDEzIDAgMCAwIDc4IDB2LTE2IiBmaWxsPSIjZmZjNTRmIi8+CjxlbGxpcHNlIGN4PSItNCIgY3k9Ii0yOSIgcng9IjM5IiByeT0iMTMiIGZpbGw9IiNmZmUxODciLz4KPGVsbGlwc2UgY3g9Ii00IiBjeT0iLTI5IiByeD0iMjYiIHJ5PSI3IiBzdHJva2U9IiNkNTk5MzMiIHN0cm9rZS13aWR0aD0iMi41Ii8+CjxwYXRoIGQ9Ik0tMjItMTh2MTJtMTItOXYxMW0xMS0xMXYxMU0tOSAydjExTTQgM3YxMG0xMy0xMXYxMCIgc3Ryb2tlLXdpZHRoPSIyLjQiLz4KPC9nPgo8L3N2Zz4K";
-// Local mode uses one IndexedDB record. Mutations run in a single read-write transaction.
-const enc=new TextEncoder();
-const toHex=bytes=>Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,"0")).join("");
-const randomHex=()=>toHex(crypto.getRandomValues(new Uint8Array(32)));
-const localHash=async value=>toHex(await crypto.subtle.digest("SHA-256",enc.encode(value)));
-async function localPin(value,salt,role){
-  const material=await crypto.subtle.importKey("raw",enc.encode(value),"PBKDF2",false,["deriveBits"]);
-  return toHex(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode(salt+role),iterations:150000},material,256));
-}
+const endpoint='https://yellow-mouse-abd6.alikonster.workers.dev/api';
+const here = location.protocol==="file:";
 const appKey="kopilka.v1:"+location.pathname.replace(/index\.html$/,"");
-let database;
-async function openDB(){
-  if(database)return database;
-  database=await new Promise((resolve,reject)=>{
-    const req=indexedDB.open(appKey,1);
-    req.onupgradeneeded=()=>req.result.createObjectStore("account");
-    req.onsuccess=()=>resolve(req.result);
-    req.onerror=()=>reject(Error("Хранилище недоступно. Откройте файл в обычном браузере."));
-  });
-  return database;
-}
-async function transact(fn,write=false){
-  const db=await openDB();
-  return new Promise((resolve,reject)=>{
-    const tx=db.transaction("account",write?"readwrite":"readonly");
-    const store=tx.objectStore("account"), req=store.get("main");
-    let value;
-    req.onsuccess=()=>{
-      try{
-        const record=req.result||{};
-        value=fn(record);
-        if(write)store.put(record,"main");
-      }catch(e){reject(e);tx.abort()}
-    };
-    tx.oncomplete=()=>resolve(value);
-    tx.onabort=()=>reject(Error("Не удалось сохранить данные. Проверьте свободное место."));
-  });
-}
-function must(test,msg="Проверьте данные.",status=400){
-  if(!test){const err=Error(msg);err.status=status;throw err}
-}
-async function localAPI(action,b){
-  const now=Date.now();
-  const num=n=>{must(Number.isSafeInteger(n)&&n>0&&n<=1000000,"Введите целое число от 1 до 1 000 000.");return n};
-  const text=(s,n)=>{must(typeof s==="string"&&s.trim()&&s.trim().length<=n);return s.trim()};
-  const valid=p=>typeof p==="string"&&/^[0-9]{4}$/.test(p);
-  if(action==="status")return transact(d=>({initialized:!!d.credentials,canSetup:!d.credentials}));
-  let next,login,current,prior;
-  if(action==="login"||action==="pins"){
-    prior=await transact(d=>d.credentials);
-    must(prior,"Сначала настройте PIN-коды.");
-    if(action==="login"){
-      must(["admin","member"].includes(b.role)&&valid(b.pin),"Введите четыре цифры.");
-      const sig=await localPin(b.pin,prior.salt,b.role);
-      must(sig===prior[b.role],"Неверный PIN-код. Попробуйте ещё раз.",401);
-      const ticket=randomHex();
-      login={ticket,hash:await localHash(ticket)};
-    }else{
-      must(valid(b.current),"Укажите текущий PIN-код.");
-      current=await localPin(b.current,prior.salt,"admin")
-    }
-  }
-  if(action==="setup"||action==="pins"){
-    must(valid(b.admin)&&valid(b.member)&&b.admin!==b.member,"Нужны два разных четырёхзначных PIN-кода.");
-    const salt=randomHex();
-    next={salt,admin:await localPin(b.admin,salt,"admin"),member:await localPin(b.member,salt,"member")};
-  }
-  const hash=await localHash(token||"");
-  return transact(d=>{
-    if(action==="setup"){
-      must(!d.credentials,"PIN-коды уже заданы.");
-      Object.assign(d,{credentials:next,sessions:{},products:[
-        {id:1,title:"Выбор фильма",price:100,icon:"film",active:1},
-        {id:2,title:"Пицца",price:250,icon:"pizza",active:1},
-        {id:3,title:"Время для игры",price:150,icon:"game",active:1}],
-        presets:[{id:1,reason:"Помощь по дому",amount:50},{id:2,reason:"Выполненное задание",amount:100},{id:3,reason:"Нарушение правила",amount:-25}],
-        entries:[],counter:3});
-      return {ok:true}
-    }
-    if(action==="login"){
-      must(d.credentials.salt===prior.salt,"Войдите заново.",401);
-      for(const [key,s] of Object.entries(d.sessions))if(s.expires<=now)delete d.sessions[key];
-      d.sessions[login.hash]={role:b.role,expires:now+43200000};
-      return {role:b.role,token:login.ticket}
-    }
-    const s=d.sessions?.[hash];
-    must(s&&s.expires>now,"Сеанс завершён. Войдите заново.",401);
-    const admin=s.role==="admin";
-    if(action==="state"){
-      const entries=d.entries.filter(e=>(!b.cursor||e.id<b.cursor)&&(!b.kind||b.kind==="all"||e.kind===b.kind));
-      return {role:s.role,balance:d.entries.reduce((sum,e)=>sum+e.amount,0),products:d.products.filter(p=>admin||p.active),presets:admin?d.presets:[],entries:entries.slice(0,30),more:entries.length>30}
-    }
-    if(action==="logout"){delete d.sessions[hash];return {ok:true}}
-    const addEntry=(kind,amount,reason)=>{
-      must(b.nonce);
-      if(!d.entries.some(e=>e.nonce===b.nonce))d.entries.unshift({id:++d.counter,nonce:b.nonce,created:now,kind,amount,reason});
-    };
-    if(action==="buy"){
-      must(!admin,"Покупки доступны пользователю.",403);
-      const p=d.products.find(p=>p.id===b.id);
-      must(p?.active&&p.price===b.price&&p.title===b.title,"Товар или цена изменились. Повторите покупку.",409);
-      addEntry("buy",-p.price,p.title);return {ok:true};
-    }
-    must(admin,"Доступ только для администратора.",403);
-    const save=(list,item)=>{
-      if(!b.id)list.push({id:++d.counter,...item});
-      else{const old=list.find(i=>i.id===b.id);must(old,"Запись уже удалена.");Object.assign(old,item)}
-    };
-    if(action==="pins"){
-      must(current===d.credentials.admin,"Неверный текущий PIN-код.");d.credentials=next;d.sessions={};
-    }else if(action==="adjust"||action==="preset"){
-      must(["add","remove"].includes(b.kind));
-      const amount=num(b.amount)*(b.kind==="add"?1:-1),reason=text(b.reason,140);
-      if(action==="adjust")addEntry(b.kind,amount,reason);else save(d.presets,{amount,reason});
-    }else if(action==="product"){
-      must(Object.hasOwn(art,b.icon));
-      save(d.products,{title:text(b.title,70),icon:b.icon,price:num(b.price),active:Number(!!b.active)})
-    }else if(action==="deleteProduct")d.products=d.products.filter(p=>p.id!==b.id);
-    else if(action==="deletePreset")d.presets=d.presets.filter(p=>p.id!==b.id);
-    else throw Error("Неизвестное действие.");
-    return {ok:true};
-  },action!=="state");
-}
+const sessionKey=appKey+".token."+endpoint;
+let key="";
+const publicCopy=here?"<!doctype html>\n"+document.documentElement.outerHTML:"";
 
-const bundledServer="";
-const backupHTML="<!doctype html>\n"+document.documentElement.outerHTML;
-const serverCode="const encoder = new TextEncoder();\nconst hex = bytes => Array.from(new Uint8Array(bytes), n=>n.toString(16).padStart(2,\"0\")).join(\"\");\nconst random = () => hex(crypto.getRandomValues(new Uint8Array(32)));\nconst digest = async token => hex(await crypto.subtle.digest(\"SHA-256\",encoder.encode(token)));\nasync function derive(pin, salt, role, pepper){\n  const key=await crypto.subtle.importKey(\"raw\",encoder.encode(pin+\"|\"+pepper),\"PBKDF2\",false,[\"deriveBits\"]);\n  return hex(await crypto.subtle.deriveBits({name:\"PBKDF2\",hash:\"SHA-256\",salt:encoder.encode(salt+role),iterations:100000},key,256));\n}\nclass Problem extends Error {\n  constructor(message,status=400){super(message);this.status=status}\n}\nfunction requireValue(test,message=\"Проверьте введённые данные.\",code=400){\n  if(!test)throw new Problem(message,code)\n}\nfunction string(value,max){\n  requireValue(typeof value===\"string\" && value.trim().length && value.trim().length<=max);\n  return value.trim()\n}\nfunction number(n,max=1_000_000){\n  requireValue(Number.isSafeInteger(n)&&n>0&&n<=max,\"Введите целое число от 1 до \"+max.toLocaleString(\"ru-RU\")+\".\");\n  return n\n}\nfunction validPin(s){return typeof s===\"string\"&&/^[0-9]{4}$/.test(s)}\nfunction compare(a,b){\n  if(a.length!==b.length)return false;\n  let diff=0;\n  for(let i=0;i<a.length;i++)diff|=a.charCodeAt(i)^b.charCodeAt(i);\n  return diff===0;\n}\nasync function run(db,b,token,options){\n  const q=(sql,...args)=>args.length?db.prepare(sql).bind(...args):db.prepare(sql);\n  const action=b.action;\n  const now=Date.now();\n  const creds=await q(\"SELECT * FROM credentials WHERE id=1\").first();\n  const canSetup=options.owner || !!(options.setupKey && typeof b.key===\"string\" && compare(b.key,options.setupKey));\n  const pepper=options.pepper||\"\";\n  const id=()=>number(b.id,Number.MAX_SAFE_INTEGER);\n  const nonce=()=>{requireValue(typeof b.nonce===\"string\"&&/^[a-f\\d-]{36}$/.test(b.nonce));return b.nonce};\n  async function changePins(initial){\n    requireValue(validPin(b.admin)&&validPin(b.member),\"Каждый PIN должен состоять из четырёх цифр.\");\n    requireValue(b.admin!==b.member,\"Для двух ролей нужны разные PIN-коды.\");\n    const salt=random();\n    const admin=await derive(b.admin,salt,\"admin\",pepper);\n    const member=await derive(b.member,salt,\"member\",pepper);\n    if(initial){\n      await db.batch([\n        q(\"INSERT INTO credentials(id,admin,member,salt) VALUES (1,?,?,?)\",admin,member,salt),\n        q(\"INSERT INTO products(title,icon,price) VALUES ('Выбор фильма','film',100),('Пицца','pizza',250),('Время для игры','game',150)\"),\n        q(\"INSERT INTO presets(reason,amount) VALUES ('Помощь по дому',50),('Выполненное задание',100),('Нарушение правила',-25)\")\n      ]);\n    }else{\n      await db.batch([q(\"UPDATE credentials SET admin=?,member=?,salt=? WHERE id=1\",admin,member,salt),q(\"DELETE FROM sessions\")]);\n    }\n    return {ok:true}\n  }\n  if(action===\"status\")return {initialized:!!creds,canSetup:!creds&&canSetup};\n  if(action===\"setup\"){\n    requireValue(!creds&&canSetup,\"Первичная настройка недоступна.\",403);\n    return changePins(true)\n  }\n  requireValue(creds,\"Сначала задайте PIN-коды.\",409);\n  if(action===\"login\"){\n    const role=b.role;\n    requireValue((role===\"member\"||role===\"admin\")&&validPin(b.pin),\"Введите четыре цифры.\");\n    const check=await derive(b.pin,creds.salt,role,pepper);\n    requireValue(compare(creds[role],check),\"Неверный PIN-код. Попробуйте ещё раз.\",401);\n    const ticket=random();\n    const result=await db.batch([q(\"DELETE FROM sessions WHERE expires<=?\",now),\n      q(\"INSERT INTO sessions(digest,role,expires) SELECT ?,?,? FROM credentials WHERE id=1 AND salt=?\",await digest(ticket),role,now+12*3600000,creds.salt)]);\n    requireValue(result[1].meta.changes,\"Войдите заново.\",401);\n    return {token:ticket,role}\n  }\n  requireValue(token&&token.length===64,\"Войдите заново.\",401);\n  const hash=await digest(token);\n  const session=await q(\"SELECT role FROM sessions WHERE digest=? AND expires>?\",hash,now).first();\n  requireValue(session,\"Сеанс завершён. Войдите заново.\",401);\n  const role=session.role;\n  if(action===\"logout\"){\n    await q(\"DELETE FROM sessions WHERE digest=?\",hash).run();\n    return {ok:true}\n  }\n  if(action===\"state\"){\n    const filter=[\"add\",\"remove\",\"buy\"].includes(b.kind)?b.kind:\"all\";\n    const cursor=b.cursor?number(b.cursor,Number.MAX_SAFE_INTEGER):Number.MAX_SAFE_INTEGER;\n    const [total,products,presets,entries]=await db.batch([\n      q(\"SELECT coalesce(sum(amount),0) AS balance FROM entries\"),\n      q(\"SELECT * FROM products WHERE active=1 OR ?='admin' ORDER BY id\",role),\n      q(\"SELECT * FROM presets WHERE ?='admin' ORDER BY id\",role),\n      q(\"SELECT id,kind,amount,reason,created FROM entries WHERE id<? AND (?='all' OR kind=?) ORDER BY id DESC LIMIT 31\",cursor,filter,filter)\n    ]);\n    return {role,balance:total.results[0].balance,products:products.results,presets:presets.results,entries:entries.results.slice(0,30),more:entries.results.length>30}\n  }\n  if(action===\"buy\"){\n    requireValue(role===\"member\",\"Покупки доступны пользователю.\",403);\n    const key=nonce();\n    const r=await q(\"INSERT OR IGNORE INTO entries(nonce,kind,amount,reason,product,created) SELECT ?,'buy',-price,title,id,? FROM products WHERE id=? AND active=1 AND price=? AND title=?\",key,now,id(),number(b.price),string(b.title,70)).run();\n    if(!r.meta.changes){\n      const exists=await q(\"SELECT id FROM entries WHERE nonce=? AND kind='buy' AND product=?\",key,id()).first();\n      requireValue(exists,\"Товар или цена изменились. Обновите магазин.\",409);\n    }\n    return {ok:true}\n  }\n  requireValue(role===\"admin\",\"Доступ только для администратора.\",403);\n  if(action===\"pins\"){\n    requireValue(validPin(b.current)&&compare(creds.admin,await derive(b.current,creds.salt,\"admin\",pepper)),\"Неверный текущий PIN-код.\");\n    return changePins(false)\n  }\n  if(action===\"adjust\"||action===\"preset\"){\n    const amount=number(b.amount)*(b.kind===\"remove\"?-1:1);\n    requireValue(b.kind===\"add\"||b.kind===\"remove\");\n    const reason=string(b.reason,140);\n    if(action===\"adjust\")await q(\"INSERT OR IGNORE INTO entries(nonce,kind,amount,reason,created) VALUES (?,?,?,?,?)\",nonce(),b.kind,amount,reason,now).run();\n    else if(b.id)await q(\"UPDATE presets SET amount=?,reason=? WHERE id=?\",amount,reason,id()).run();\n    else await q(\"INSERT INTO presets(amount,reason) VALUES (?,?)\",amount,reason).run();\n  }else if(action===\"product\"){\n    const title=string(b.title,70),price=number(b.price),icon=string(b.icon,15),active=b.active?1:0;\n    requireValue([\"film\",\"pizza\",\"game\",\"gift\",\"music\",\"book\",\"coffee\",\"ticket\",\"star\"].includes(icon));\n    if(b.id)await q(\"UPDATE products SET title=?,price=?,icon=?,active=? WHERE id=?\",title,price,icon,active,id()).run();\n    else await q(\"INSERT INTO products(title,price,icon,active) VALUES (?,?,?,?)\",title,price,icon,active).run();\n  }else if(action===\"deleteProduct\"){\n    await q(\"DELETE FROM products WHERE id=?\",id()).run();\n  }else if(action===\"deletePreset\"){\n    await q(\"DELETE FROM presets WHERE id=?\",id()).run();\n  }else throw new Problem(\"Действие не найдено.\",404);\n  return {ok:true}\n}\nasync function api(request,db,options){\n  const json=(data,status=200)=>Response.json(data,{status,headers:{\"Cache-Control\":\"no-store\",\"X-Content-Type-Options\":\"nosniff\"}});\n  try{\n    requireValue(request.method===\"POST\"&&request.headers.get(\"Content-Type\")?.split(\";\")[0]===\"application/json\",\"Ожидается JSON.\",415);\n    const raw=await request.text();\n    requireValue(raw.length<=4096);\n    const body=JSON.parse(raw);\n    requireValue(body&&typeof body===\"object\"&&!Array.isArray(body));\n    const token=request.headers.get(\"X-Kopilka-Session\")?.match(/^Bearer ([0-9a-f]{64})$/)?.[1];\n    return json(await run(db,body,token,options))\n  }catch(error){\n    if(error instanceof Problem)return json({error:error.message},error.status);\n    if(error instanceof SyntaxError)return json({error:\"Некорректные данные.\"},400);\n    return json({error:\"Не удалось выполнить запрос. Обновите страницу и повторите попытку.\"},500);\n  }\n}\n\n// Only paste this generated script in the private Worker editor.\n// The key is used once by the setup assistant. No PINs in this file.\nconst setupKey=\"__SETUP_KEY__\";\nconst pepper=\"__PEPPER__\";\nconst schema=[\"CREATE TABLE IF NOT EXISTS `credentials` (\\n\\t`id` integer PRIMARY KEY NOT NULL,\\n\\t`admin` text NOT NULL,\\n\\t`member` text NOT NULL,\\n\\t`salt` text NOT NULL\\n)\", \"CREATE TABLE IF NOT EXISTS `entries` (\\n\\t`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,\\n\\t`nonce` text NOT NULL,\\n\\t`kind` text NOT NULL,\\n\\t`amount` integer NOT NULL,\\n\\t`reason` text NOT NULL,\\n\\t`product` integer,\\n\\t`created` integer NOT NULL\\n)\", \"CREATE UNIQUE INDEX IF NOT EXISTS `entries_nonce_unique` ON `entries` (`nonce`)\", \"CREATE INDEX IF NOT EXISTS `by_kind` ON `entries` (`kind`,`id`)\", \"CREATE TABLE IF NOT EXISTS `presets` (\\n\\t`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,\\n\\t`reason` text NOT NULL,\\n\\t`amount` integer NOT NULL\\n)\", \"CREATE TABLE IF NOT EXISTS `products` (\\n\\t`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,\\n\\t`title` text NOT NULL,\\n\\t`icon` text NOT NULL,\\n\\t`price` integer NOT NULL,\\n\\t`active` integer DEFAULT 1 NOT NULL\\n)\", \"CREATE TABLE IF NOT EXISTS `sessions` (\\n\\t`digest` text PRIMARY KEY NOT NULL,\\n\\t`role` text NOT NULL,\\n\\t`expires` integer NOT NULL\\n)\"];\nexport default {\n  async fetch(request,env){\n    const headers={\n      \"Access-Control-Allow-Origin\":\"*\",\n      \"Access-Control-Allow-Methods\":\"POST, OPTIONS\",\n      \"Access-Control-Allow-Headers\":\"Content-Type, X-Kopilka-Session, X-Kopilka-Init\",\n      \"Cache-Control\":\"no-store\"\n    };\n    const issue=(error,status=400)=>Response.json({error},{status,headers});\n    if(request.method===\"OPTIONS\")return new Response(null,{status:204,headers});\n    if(request.method!==\"POST\"||new URL(request.url).pathname!==\"/api\")return issue(\"Копилка. Используйте страницу входа.\",404);\n    if(!env.DB)return issue(\"Подключите D1 к Worker под именем DB.\",503);\n    try{\n      if(request.headers.has(\"X-Kopilka-Init\")){\n        if(!compare(request.headers.get(\"X-Kopilka-Init\"),setupKey))return issue(\"Для настройки используйте вкладку, где вы скопировали код Worker.\",403);\n        await env.DB.batch(schema.map(sql=>env.DB.prepare(sql)));\n      }\n      const response=await api(request,env.DB,{owner:false,setupKey,pepper});\n      for(const [key,value] of Object.entries(headers))response.headers.set(key,value);\n      return response\n    }catch{return issue(\"Не удалось подключить D1. Проверьте привязку DB.\",500)}\n  }\n};\n";
-function workerUrl(value){
-  const raw=String(value||"").trim();
-  if(!raw)return "";
-  try{
-    const url=new URL(raw.startsWith("https://")?raw:"https://"+raw);
-    if(url.protocol==="https:"&&/^[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/.test(url.hostname)&&!url.username&&!url.password&&!url.port&&["","/","/api"].includes(url.pathname)&&!url.search&&!url.hash)return url.origin+"/api";
-  }catch{}
-  throw Error("Нужен адрес Worker вида https://имя.аккаунт.workers.dev");
-}
-const remoteStore=appKey+".remote";
-const secretStore=appKey+".setup";
-let endpoint=localStorage.getItem(remoteStore)??(bundledServer.startsWith("https://")?bundledServer:"");
-let provision;
-const keyFor=server=>server&&sessionStorage.getItem(secretStore+"."+server)||"";
-const dataNote=()=>`<div class="data-note"><span>${endpoint?"Общая база":"Только в этом браузере"}</span><span>·</span><button type="button" data-action="connect">${endpoint?"Настройки":"Подключить базу"}</button></div>`;
-function connection(){
-  modal("connection","Общая база",`<section class="setup-guide">
-    <p class="muted">${endpoint?"На двух устройствах используйте один адрес сервера. В файл для публикации попадёт только адрес, без PIN-кодов.":"Для двух устройств подключите Cloudflare D1. Локальные записи останутся в этом браузере. Локальный PIN защищает только вход через интерфейс."}</p>
-    ${endpoint?`<div class="share"><button type="button" class="secondary" data-action="download">${icon("Package")}Скачать index.html</button><button type="button" class="link-button" data-action="offline">Открыть локальную базу</button></div>`:""}
-    <details><summary>Как создать базу с нуля</summary>
-    <ol>
-      <li>В <a class="link-button" href="https://dash.cloudflare.com/" rel="noreferrer noopener" target="_blank">Cloudflare</a> откройте D1 SQL Database и создайте пустую базу.</li>
-      <li>В Workers &amp; Pages создайте Worker с шаблоном Hello World. В Bindings выберите Add binding → D1 database, укажите имя <b>DB</b> и выберите созданную базу. Сохраните.</li>
-      <li>Скопируйте код и замените им содержимое Worker в Edit code. Нажмите Deploy. Код содержит ключ первой настройки, не размещайте его на GitHub.</li>
-    </ol>
-    <button type="button" class="secondary" data-action="copy-code">Скопировать код Worker</button>
-    <div class="copy-status" role="status"></div>
-    <p class="muted">Оставьте эту вкладку открытой. Введите ниже адрес Worker, подключитесь и задайте оба PIN-кода. В разделе «Управление» → «PIN-коды» → «Настройки» скачайте настроенный index.html для GitHub Pages.</p>
-    </details>
-    <label class="field">Адрес Worker<input name="server" type="text" inputmode="url" autocomplete="off" placeholder="https://имя.аккаунт.workers.dev" value="${esc(endpoint.replace(/\/api$/,""))}" required></label>
-    <p class="muted">Используйте только доверенный сервер. Он будет проверять оба PIN-кода. У четырёхзначного PIN нет ограничения попыток.</p>
-    </section>`,"Подключить");
-}
-async function copyWorker(){
-  provision ||= {key:randomHex(),pepper:randomHex()};
-  const content=serverCode.replace("__SETUP_KEY__",provision.key).replace("__PEPPER__",provision.pepper);
-  const label=$(".copy-status",dialog);
-  try{await navigator.clipboard.writeText(content);label.textContent="Код скопирован. Теперь вставьте его в Worker."}
-  catch{label.innerHTML='<span>Выделите текст и скопируйте его вручную.</span><textarea readonly aria-label="Код Worker"></textarea>';const area=$("textarea",label);area.value=content;area.select()}
-}
 function exportPage(){
-  if(!endpoint)return;
-  const target=workerUrl(endpoint);
-  const html=backupHTML.replace(/const bundledServer="[^"]*";/,"const bundledServer="+JSON.stringify(target)+";");
-  const link=document.createElement("a");
-  link.download="index.html";link.href=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}));
-  document.body.appendChild(link);link.click();link.remove();
-  setTimeout(()=>URL.revokeObjectURL(link.href),10000);
-}
-async function changeServer(next){
-  if(next){
-    const target=workerUrl(next);
-    const secret=provision?.key||keyFor(target);
-    const headers={"Content-Type":"application/json"};
-    const query=async init=>{
-      if(init)headers["X-Kopilka-Init"]=secret;
-      else delete headers["X-Kopilka-Init"];
-      let res,data;
-      try{
-        res=await fetch(target,{method:"POST",headers,body:JSON.stringify({action:"status",key:secret}),cache:"no-store",referrerPolicy:"no-referrer",credentials:"omit"});
-        data=await res.json();
-      }catch{throw Error("Worker не отвечает. Проверьте адрес, код и привязку DB.")}
-      return {res,data};
-    };
-    let reply=await query(false);
-    if(!reply.res.ok&&secret)reply=await query(true);
-    if(!reply.res.ok||typeof reply.data.initialized!=="boolean")throw Error(reply.data.error||"Сначала настройте Worker и базу данных.");
-    if(!reply.data.initialized&&!reply.data.canSetup)throw Error("Завершите первую настройку в той вкладке, где был создан код Worker.");
-    if(reply.data.canSetup)sessionStorage.setItem(secretStore+"."+target,secret);
-    next=target;
-  }
-  if(token)try{await api("logout")}catch{}
-  reset();localStorage.setItem(remoteStore,next);
-  location.replace("?page=home");
+  if(!here || !state || role!=="admin")return;
+  const url=URL.createObjectURL(new Blob([publicCopy],{type:"text/html;charset=utf-8"}));
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="index.html";
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),15000);
 }
 
+function exportBar(){
+  if(!here||role!=="admin")return "";
+  return '<section class="export-bar panel"><div><strong>Общая база подключена</strong><p class="muted">Загрузи файл на GitHub Pages. Адрес Worker уже указан.</p></div><button class="primary" type="button" data-action="download">Скачать index.html</button></section>';
+}
+function offlineScreen(message){
+  root.innerHTML='<main class="gate"><div class="notice">'+logo+'<p>'+esc(message)+'</p><button type="button" class="primary" data-action="reload">Повторить</button></div></main>';
+}
+function firstRun(uncertain){
+  if(!here){
+    offlineScreen(uncertain?"Не удалось прочитать общую базу. Повтори попытку. Для первого запуска открой скачанный файл Копилки на компьютере.":"Администратору нужно завершить первую настройку в скачанном файле Копилки.");
+    return;
+  }
+  root.innerHTML=`<main class="gate"><div class="login-card">
+   <div class="illustration">${logo}<img class="pig" src="${pigArt}" alt=""></div>
+   <div class="login-body activate-body"><form id="activate" method="post" autocomplete="off">
+     <h1>Подключение базы</h1>
+     <p class="muted">Для первого запуска нужен ключ из твоего Worker.</p>
+     <div class="target">${icon('LockKeyhole')}<span>${esc(new URL(endpoint).hostname)}</span></div>
+     <ol class="steps"><li>В Cloudflare открой <b>Edit code</b> и найди <code>const setupKey</code> в файле <code>worker.js</code>.</li><li>Скопируй значение в кавычках или всю строку с ключом.</li></ol>
+     <label class="field" for="activation">Ключ первой настройки
+       <input id="activation" type="password" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Вставь setupKey" required>
+     </label>
+     <p class="privacy">Ключ отправится только на указанный Worker. В файл для GitHub он не попадёт.</p>
+     ${errorBox}<button class="primary wide" type="submit">Подключить базу</button>
+     <button class="try-again" type="button" data-action="reload">Уже задавал PIN-коды? Проверить ещё раз</button>
+   </form></div></div></main>`;
+}
+async function activate(form){
+  const field=form.querySelector('#activation');
+  const input=field.value.trim();
+  field.value="";
+  const match=input.match(/^(?:const\s+setupKey\s*=\s*)?(?:["']([a-f0-9]{64})["']|([a-f0-9]{64}))\s*;?$/i);
+  if(!match)throw Error("Скопируй только строку с setupKey или её значение из 64 символов.");
+  const candidate=match[1]||match[2];
+  let status;
+  try{
+    status=await api("status",{key:candidate},candidate);
+  }catch(e){
+    if(e.status===403)throw Error("Ключ не подошёл. Проверь строку setupKey в активной версии Worker.");
+    if(e.status===500)throw Error("Worker не смог открыть таблицы. Проверь привязку D1 с именем DB и повтори попытку.");
+    throw e;
+  }
+  if(status.initialized){key="";loginScreen();notify("База уже подключена. Введи PIN-код.");return}
+  if(status.initialized!==false||status.canSetup!==true)throw Error("Worker не разрешил первую настройку. Проверь адрес и ключ.");
+  key=candidate;
+  loginScreen(true);
+  document.getElementById("admin").focus();
+}
+async function start(){
+  try{
+    if(token){await refresh();return}
+    key="";
+    const s=await api("status");
+    if(s.initialized===true){loginScreen();return}
+    if(s.initialized===false){firstRun(false);return}
+    throw Error("Ответ Worker не распознан. Проверь, что опубликован код Копилки.");
+  }catch(e){
+    if(e.status===401)return;
+    if(!token && e.status===500 && e.message.includes("Не удалось выполнить запрос")){firstRun(true);return}
+    offlineScreen(e.message);
+  }
+}
 
 const $=(sel,base=document)=>base.querySelector(sel);
 const $$=(sel,base=document)=>[...base.querySelectorAll(sel)];
@@ -545,9 +424,6 @@ const signs={add:"Plus",remove:"Minus",buy:"ShoppingBag"};
 const names={admin:"Администратор",member:"Пользователь"};
 const art={film:["Clapperboard","Кино"],pizza:["Pizza","Пицца"],game:["Gamepad2","Игра"],gift:["Gift","Подарок"],music:["Headphones","Музыка"],book:["BookOpen","Книга"],coffee:["Coffee","Напиток"],ticket:["Ticket","Билет"],star:["Star","Звезда"]};
 const artIcon=k=>icon((art[k]||art.gift)[0]);
-const sessionKey=appKey+".token."+(endpoint||"local");
-let key=keyFor(endpoint);
-if(key)history.replaceState(null,"",location.pathname);
 let token=sessionStorage.getItem(sessionKey)||"";
 let role="member",state=null,filter="all",section="balance",kind="add",working=false,seq=0,toastTimer;
 let dialog=document.createElement("dialog");
@@ -565,15 +441,13 @@ function saveToken(t){
 function reset(){
   saveToken("");state=null;filter="all";kind="add";section="balance";dialog.close();dialog.innerHTML="";
 }
-async function api(action,params={}){
-  if(!endpoint){
-    try{return await localAPI(action,params)}catch(err){if(err.status===401&&action!=="login"){reset();loginScreen(false)}throw err}
-  }
+async function api(action,params={},initKey=""){
   const headers={"Content-Type":"application/json"};
+  if(initKey)headers["X-Kopilka-Init"]=initKey;
   if(token)headers["X-Kopilka-Session"]="Bearer "+token;
   let r,data;
   try{
-    r=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({...params,action}),cache:"no-store",credentials:"same-origin",referrerPolicy:"no-referrer"});
+    r=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({...params,action}),cache:"no-store",credentials:"omit",redirect:"error",signal:AbortSignal.timeout(18000),referrerPolicy:"no-referrer"});
     data=await r.json();
   }catch{throw Error("Нет связи с сервером. Проверьте подключение и обновите страницу.")}
   if(!r.ok){
@@ -600,17 +474,16 @@ function drawPin(input){
   });
 }
 function initPins(base){$$(".pin-group input",base).forEach(drawPin)}
-function loginScreen(setup=false,locked=false){
+function loginScreen(setup=false){
   const pick=`<div class="segments roles">${["member","admin"].map(r=>`<button type="button" data-action="role" data-role="${r}" aria-pressed="${r===role}">${icon(r==="admin"?"ShieldCheck":"UserRound")}${names[r]}</button>`).join("")}</div>`;
   root.innerHTML=`<main class="gate"><div class="login-card">
     <div class="illustration">${logo}<img class="pig" src="${pigArt}" alt=""></div>
-    <div class="login-body">${locked?`<h1>Настройка доступа</h1><p class="muted">Администратору нужно открыть ссылку для первой настройки и задать PIN-коды.</p><button class="primary" data-action="reload">Обновить</button>`:
-    `<form id="${setup?"setup":"login"}" novalidate>
+    <div class="login-body"><form id="${setup?"setup":"login"}" novalidate>
       <h1>${setup?"Первый вход":"Вход в Копилку"}</h1>
       <p class="muted">${setup?"Задайте два разных PIN-кода по 4 цифры.":"Выберите роль и введите PIN-код."}</p>
       ${setup?pinField("admin","Администратор","ShieldCheck")+pinField("member","Пользователь","UserRound"):pick+pinField("pin","PIN-код","LockKeyhole")}
       ${errorBox}<button class="primary wide" type="submit">${setup?"Войти как администратор":"Войти"}</button>
-    </form>`}${dataNote()}</div></div></main>`;
+    </form></div></div></main>`;
   initPins(root);
 }
 async function enter(r,pin){
@@ -618,16 +491,6 @@ async function enter(r,pin){
   saveToken(result.token);role=result.role;
   if(page==="admin"&&role!=="admin"){location.replace("?page=home");return}
   await refresh();
-}
-async function start(){
-  try{
-    if(token){await refresh();return}
-    const s=await api("status",{key});
-    loginScreen(!s.initialized,!s.initialized&&!s.canSetup);
-  }catch(e){
-    if(e.status===401)return;
-    root.innerHTML=`<main class="gate"><div class="notice">${logo}<p>${esc(e.message)}</p><button class="primary" data-action="reload">Повторить</button>${dataNote()}</div></main>`
-  }
 }
 function head(){
   const nav=[["home","?page=home","Wallet","Баланс"],["shop","?page=shop","ShoppingBag","Магазин"]];
@@ -650,7 +513,7 @@ function entry(e){
 }
 const tabs=(items,active,action)=>`<div class="segments ${action}">${items.map(([id,title])=>`<button type="button" data-action="${action}" data-value="${id}" aria-pressed="${id===active}">${title}</button>`).join("")}</div>`;
 function home(){
-  return summary()+`<section class="history"><div class="heading"><h2>История операций</h2>
+  return exportBar()+summary()+`<section class="history"><div class="heading"><h2>История операций</h2>
     ${tabs([["all","Все"],["add","Начисления"],["remove","Списания"],["buy","Покупки"]],filter,"filter")}</div>
     ${state.entries.length?`<div class="panel entries">${state.entries.map(entry).join("")}</div>`:
     `<div class="panel empty">${icon("History")}<strong>${filter==="all"?"Операций пока нет":"Здесь пока пусто"}</strong><p>${filter==="all"?"Здесь появятся начисления, списания и покупки.":"За всё время нет операций этого типа."}</p></div>`}
@@ -681,7 +544,7 @@ function adjust(){
 function pins(){
   return `<section class="panel edit-panel"><form id="pins" novalidate><h2>Сменить PIN-коды</h2><p class="muted">После сохранения обеим ролям нужно будет войти заново.</p>
     ${pinField("current","Текущий PIN администратора","LockKeyhole")+pinField("admin","Новый PIN администратора","ShieldCheck")+pinField("member","Новый PIN пользователя","UserRound")}
-    ${errorBox}<button class="primary wide">Сохранить PIN-коды</button></form>${dataNote()}</section>`
+    ${errorBox}<button class="primary wide">Сохранить PIN-коды</button></form></section>`
 }
 function catalog(products){
   const list=products?state.products:state.presets;
@@ -742,10 +605,8 @@ async function handle(buttonElement){
   const {action,id,value}=buttonElement.dataset;
   const p=state?.products.find(x=>x.id===+id);
   const preset=state?.presets.find(x=>x.id===+id);
-  if(action==="connect")return connection();
-  if(action==="copy-code")return copyWorker();
   if(action==="download")return exportPage();
-  if(action==="offline")return changeServer("");
+
   if(action==="reload")return start();
   if(action==="close"){dialog.close();return}
   if(action==="reveal"){
@@ -797,7 +658,7 @@ document.addEventListener("submit",async e=>{
   const id=Number(form.dataset.id)||0;
   working=true;submit.disabled=true;$(".error",form).textContent="";
   try{
-    if(action==="connection"){await changeServer(values.server);return}
+    if(action==="activate"){await activate(form);return}
     if(["setup","login","pins"].includes(action)){
       for(const input of $$(".pin-group input",form)){
         if(input.value.length!==4){input.focus();throw Error("Введите четыре цифры в каждом поле PIN-кода.")}
@@ -805,8 +666,13 @@ document.addEventListener("submit",async e=>{
       if(action==="login"){await enter(role,values.pin);return}
       if(values.admin===values.member)throw Error("Для каждой роли нужен свой PIN-код.");
       if(action==="setup"){
-        await api("setup",{...values,key});if(endpoint)sessionStorage.removeItem(secretStore+"."+endpoint);key="";provision=null;
-        role="admin";loginScreen();await enter("admin",values.admin);notify("PIN-коды сохранены");if(endpoint)connection();return
+        if(!key){await start();return}
+        try{await api("setup",{...values,key})}catch(e){
+          if(e.status===403){key="";await start();notify("Проверь, задан ли уже PIN-код.");return}
+          throw e
+        }
+        key="";
+        role="admin";loginScreen();await enter("admin",values.admin);notify("PIN-коды сохранены");return
       }
       await api("pins",values);reset();loginScreen();notify("PIN-коды изменены. Войдите заново.");return
     }
@@ -843,4 +709,5 @@ window.addEventListener("focus",sync);
 setInterval(sync,30000);
 start();
 </script>
+
 </body></html>
