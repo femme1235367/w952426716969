@@ -856,6 +856,19 @@ dialog .option-body .row:first-child{margin-bottom:10px;flex-wrap:wrap;gap:6px}
  .deal-creation button{font-size:.83rem;padding:0 6px}
 }
 
+.durations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.durations button{font-weight:550;min-height:40px;padding:7px 4px;font-size:.9rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.durations button:last-child{grid-column:1/-1}
+.durations button[aria-pressed="true"]{color:var(--on-pink);background:var(--accent);border-color:var(--accent)}
+.durations .duration-short,#duration-hint:empty{display:none}
+#duration-hint{margin-top:9px}
+@media(max-width:475px){
+  .durations{gap:6px}
+  .durations button{min-height:42px;font-size:.83rem;padding:6px 1px}
+  .durations .duration-short{display:inline}
+  .durations .duration-full{display:none}
+}
+@media(max-width:335px){.durations{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body><div id="root"><div class="loading" role="status">Загрузка…<noscript>Включите JavaScript, чтобы открыть Копилку.</noscript></div></div>
 <!--
@@ -1006,7 +1019,7 @@ document.title=({home:"Баланс",shop:"Магазин",admin:"Управле
 const logo=`<span class="brand"><img src="${favicon}" width="39" height="39" alt="">Копилка</span>`;
 const labels={add:"Начисление",remove:"Списание",buy:"Покупка",refund:"Возврат"};
 const signs={add:"Plus",remove:"Minus",buy:"ShoppingBag",refund:"Undo"};
-const names={admin:"Хозяйка",member:"Пользователь"};
+const names={admin:"Хозяйка",member:"Пёсик"};
 // D1 stores one of nine built-in icon IDs. For additional icons, use a
 // human-readable prefix with a narrow space plus a compatible built-in ID.
 // Keep the exact price/title snapshot for the Worker's purchase check.
@@ -1157,7 +1170,8 @@ async function api(action,params={},initKey=""){
   }catch{throw Error("Нет связи с сервером. Проверьте подключение и обновите страницу.")}
   if(!r.ok){
     if(r.status===401&&action!=="login"){reset();loginScreen(false)}
-    const err=Error(data.error||"Не удалось сохранить изменения.");
+    const message=r.status===403&&["buy","refund","receive"].includes(action)&&role==="admin"?"Действие доступно только Пёсику.":data.error;
+    const err=Error(message||"Не удалось сохранить изменения.");
     err.status=r.status;throw err;
   }
   return data;
@@ -1186,7 +1200,7 @@ function loginScreen(setup=false){
     <div class="login-body"><form id="${setup?"setup":"login"}" novalidate>
       <h1>${setup?"Первый вход":"Вход в Копилку"}</h1>
       <p class="muted">${setup?"Задай два разных PIN-кода по 4 цифры.":"Выбери роль и введи PIN-код."}</p>
-      ${setup?pinField("admin","Хозяйка","ShieldCheck")+pinField("member","Пользователь","UserRound"):pick+pinField("pin","PIN-код","LockKeyhole")}
+      ${setup?pinField("admin","Хозяйка","ShieldCheck")+pinField("member",names.member,"UserRound"):pick+pinField("pin","PIN-код","LockKeyhole")}
       ${errorBox}<button class="primary wide" type="submit">${setup?"Войти как хозяйка":"Войти"}</button>
     </form></div></div></main>`;
   initPins(root);
@@ -1199,7 +1213,7 @@ async function enter(r,pin){
 }
 function summary(){
   return `<section class="summary ${role==="admin"?"admin-summary":"member-summary"}">
-    <div class="balance-info"><p>${icon("Wallet")}${role==="admin"?"Баланс пользователя":"Мой баланс"}</p>
+    <div class="balance-info"><p>${icon("Wallet")}${role==="admin"?"Баланс Пёсика":"Мой баланс"}</p>
       <div class="value">${fmt(state.balance)} <span>${points(state.balance)}</span></div>
       ${role==="member"?`<a href="?page=shop" class="primary">${icon("ShoppingBag")}В магазин</a>`:""}
     </div>
@@ -1215,7 +1229,7 @@ function manage(){
 }
 function pins(){
   return `<section class="panel edit-panel"><form id="pins" novalidate><h2>Сменить PIN-коды</h2><p class="muted">После сохранения обеим ролям нужно будет войти заново.</p>
-    ${pinField("current","Текущий PIN хозяйки","LockKeyhole")+pinField("admin","Новый PIN хозяйки","ShieldCheck")+pinField("member","Новый PIN пользователя","UserRound")}
+    ${pinField("current","Текущий PIN хозяйки","LockKeyhole")+pinField("admin","Новый PIN хозяйки","ShieldCheck")+pinField("member","Новый PIN Пёсика","UserRound")}
     ${errorBox}<button class="primary wide">Сохранить PIN-коды</button></form></section>`
 }
 function catalog(products){
@@ -1539,9 +1553,9 @@ function toStamp(v){
   if(!Number.isFinite(t)||t<0)throw Error("Проверь дату и время.");
   return t;
 }
-const dateInput=t=>t?new Date(t+zone).toISOString().slice(0,16):"";
+const dateInput=t=>t?new Date(t+zone).toISOString().slice(0,t%60000?19:16):"";
 function displayDate(t){
-  return new Date(t+zone).toLocaleString('ru-RU',{timeZone:"UTC",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})
+  return new Date(t+zone).toLocaleString('ru-RU',{timeZone:"UTC",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",second:t%60000?"2-digit":undefined})
 }
 function timeLeft(t){
   const sec=Math.max(0,Math.ceil((t-serverNow())/1000)),pad=v=>String(v).padStart(2,"0");
@@ -1565,7 +1579,7 @@ function walletBar(){
     <a class="bar-link" href="${cardUrl()}">${icon("Card")}<span>Бонусные карты</span><strong>${cost(walletTotal())}</strong>${icon("Arrow")}</a>
     ${role==="admin"?'<a class="bar-link" href="?page=admin&section=deals">'+icon("Tag")+'<span>Акции и скидки</span><strong>'+count+' '+({one:'активная',few:'активные',many:'активных'}[new Intl.PluralRules('ru').select(count)]||'активных')+'</strong>'+icon("Arrow")+'</a>':""}</div>`;
 }
-const dayField=(name,label,value,ph)=>`<label class="field">${label}<input name="${name}" type="datetime-local" value="${dateInput(value)}" min="2020-01-01T00:00" max="2100-12-31T23:59">${ph?'<small>'+ph+'</small>':""}</label>`;
+const dayField=(name,label,value,ph)=>`<label class="field">${label}<input name="${name}" type="datetime-local" step="${name==="expires"?60:1}" value="${dateInput(value)}" min="2020-01-01T00:00" max="2100-12-31T23:59">${ph?'<small>'+ph+'</small>':""}</label>`;
 const numField=(name,label,v,min=0,max=1000000,req=true,ph="0")=>`<label class="field">${label}<input type="number" inputmode="numeric" name="${name}" step="1" min="${min}" max="${max}" placeholder="${ph}" ${req?"required":""} value="${esc(v??"")}"></label>`;
 const checkField=(name,label,value)=>`<label class="check"><input type="checkbox" name="${name}" ${value?"checked":""}>${label}</label>`;
 const noteField=(name,label,limit,value="",ph="Необязательно")=>`<label class="field">${label}<input name="${name}" placeholder="${ph}" maxlength="${limit}" value="${esc(value)}"></label>`;
@@ -1575,7 +1589,7 @@ function walletPage(){
   const title=role==="admin"?"Бонусные карты":"Мои карты";
   const header=`<div class="heading">${role==="admin"?"<h2>"+title+"</h2>":"<h1>"+title+"</h1>"}${role==="admin"?'<button class="primary" data-action="card">'+icon("Plus")+'Выдать карту</button>':balanceChip()}</div>`;
   if(!storeReady())return noStore();
-  const intro=role==="admin"?"Все выданные карты доступны одному игроку. Пополнение карты не меняет основной баланс.":"Выбери карту при покупке. Остаток стоимости спишется с основного баланса.";
+  const intro=role==="admin"?"Все выданные карты доступны Пёсику. Пополнение карты не меняет основной баланс.":"Выбери карту при покупке. Остаток стоимости спишется с основного баланса.";
   return header+`<p class="muted wallet-intro">${intro}</p>`+(!state.cards.length?
     `<div class="panel empty">${icon("Card")}<strong>Карт пока нет</strong><p>${role==="admin"?"Задай название, начальную сумму и срок действия первой карты.":"Здесь появятся карты, которые выдаст хозяйка."}</p></div>`:
     '<div class="wallet-grid">'+state.cards.map(c=>{
@@ -1718,7 +1732,7 @@ function checkTrio(d,form,preview=false){
     if(preview)$(".combo-total",rows[i]).innerHTML=err?'<span>'+err+'</span>':trioSummary(trioQuote(d,items))
   });
   if(problem||!seen.size)throw Error(problem||"Добавь комбинацию.");
-  return "<strong>Готовых комбинаций — "+seen.size+"</strong><span>Игрок сможет выбрать одну из них при покупке.</span>"
+  return "<strong>Готовых комбинаций — "+seen.size+"</strong><span>Пёсик сможет выбрать одну из них при покупке.</span>"
 }
 function trioRule(d){
   if(d.mix!=="manual")return "Любые три разных товара. Средний по цене — в подарок.";
@@ -1838,6 +1852,57 @@ function dealsPage(){
       </article>`
     }).join(""):`<div class="panel empty">${icon("Tag")}<strong>${state.deals.length?"Здесь пока пусто":"Акций пока нет"}</strong><p>Создай скидку или предложи три товара по цене двух.</p></div>`}</div>`
 }
+// Длительность задаётся в минутах. В форме показано время UTC+5.
+const durations = [
+  [1,"1 минута","1 мин"], [5,"5 минут","5 мин"], [10,"10 минут","10 мин"], [30,"30 минут","30 мин"],
+  [60,"1 час"], [1440,"24 часа"], [4320,"3 дня"], [10080,"Неделя"], [0,"Без срока"]
+];
+function durationButtons(){
+  return '<div class="durations" role="group" aria-label="Длительность акции">'+
+    durations.map(([n,label,short])=>'<button type="button" data-action="duration" data-value="'+n+'" aria-pressed="false" aria-label="'+label+'">'+
+      (short?'<span class="duration-full">'+label+'</span><span class="duration-short">'+short+'</span>':label)+'</button>').join("")+
+    '</div><p id="duration-hint" class="privacy" aria-live="polite"></p>';
+}
+function dealTimes(form){
+  const e=form.elements;
+  const saved=itemWith(state.deals,form.dataset.id);
+  // Если дата не менялась, сохраняем точность серверной отметки при правке акции.
+  const timestamp=name=>{
+    const value=toStamp(e[name].value);
+    const old=saved?.[name];
+    return old&&Math.floor(old/1000)===Math.floor(value/1000)?old:value
+  };
+  const starts=timestamp("starts");
+  const minutes=Number(form.dataset.minutes);
+  if(minutes>0){
+    // Без указанного начала пересчитываем срок при отправке формы.
+    const from=starts||serverNow();
+    return {starts:from,ends:from+minutes*60000};
+  }
+  return {starts,ends:minutes===0?0:timestamp("ends")};
+}
+function showDuration(form){
+  const e=form.elements;
+  const selected=form.dataset.minutes;
+  const hint=$("#duration-hint",form);
+  for(const button of $$('[data-action="duration"]',form)){
+    const active=selected===undefined ? !e.ends.value&&button.dataset.value==="0" : button.dataset.value===selected;
+    button.setAttribute("aria-pressed",String(active));
+  }
+  if(selected===undefined){hint.textContent="";return}
+  if(selected==="0"){e.ends.value="";hint.textContent="Акция без даты окончания.";return}
+  if(e.starts.validity?.badInput){hint.textContent="Проверь дату начала.";return}
+  const range=dealTimes(form);
+  e.ends.value=dateInput(range.ends);
+  hint.textContent=e.starts.value?"Длительность отсчитывается от указанного начала.":"Отсчёт начнётся при сохранении. Время окончания уточнится автоматически.";
+}
+function selectDuration(form,value){
+  if(!durations.some(([n])=>String(n)===value))return;
+  form.dataset.minutes=value;
+  $(".error",form).textContent="";
+  syncDealForm(form);
+}
+
 function dealModal(d,duplicate=false,quick=false){
   const editing=d&&!duplicate;
   const mode=quick?"trio":d?.mode||"percent",scope=quick?"items":d?.scope||"all";
@@ -1867,7 +1932,7 @@ function dealModal(d,duplicate=false,quick=false){
     <div id="scope-preview" aria-live="polite"></div>
     <div class="schedule-head">Период действия <small>UTC+5</small></div>
     <div class="double">${dayField("starts","Начало",duplicate?0:d?.starts,"Пусто — сразу") }${dayField("ends","Окончание",duplicate?0:d?.ends,"Пусто — бессрочно")}</div>
-    <div class="durations">${[[1,"1 час"],[24,"24 часа"],[72,"3 дня"],[168,"Неделя"],[0,"Без срока"]].map(([n,title])=>`<button type="button" data-action="duration" data-value="${n}">${title}</button>`).join("")}</div>
+    ${durationButtons()}
     ${numField("cap","Лимит покупок по акции",d?.cap||"",1,1000000,false,"Без ограничения")}
     <p class="privacy">Одна покупка считается за одно применение независимо от количества. При возврате лимит восстанавливается.</p>
     ${checkField("featured","Показать спецпредложение вверху магазина",d?.featured??true)}
@@ -1884,11 +1949,12 @@ function readDeal(form){
   return {mode,scope,mix,sets,title:e.title.value.trim(),description:e.description.value.trim(),
     value:mode==="bundle"?0:Number(e.value.value),paid:Number(e.paid.value),gift:Number(e.gift.value),
     targets:manual?[...new Set(sets.flatMap(x=>x.ids))]:scope==="items"||scope==="types"?$$('input[name="'+scope+'"]:checked',form).map(el=>scope==="items"?Number(el.value):el.value):[],
-    needle:e.needle.value.trim(),starts:toStamp(e.starts.value),ends:toStamp(e.ends.value),cap:Number(e.cap.value),
+    needle:e.needle.value.trim(),...dealTimes(form),cap:Number(e.cap.value),
     enabled:e.enabled.checked,featured:e.featured.checked}
 }
 function syncDealForm(form){
   const e=form.elements;
+  showDuration(form);
   const bundle=e.mode.value==="bundle",trio=e.mode.value==="trio",manual=trio&&e.mix.value==="manual";
   const kind=trio?"trio":bundle?"bundle":"discount";
   if(trio&&form.dataset.mode&&form.dataset.mode!=="trio"&&e.scope.value==="all")e.scope.value="items";
@@ -1907,9 +1973,9 @@ function syncDealForm(form){
   $("#value-label",form).textContent=({percent:"Скидка, %",minus:"Скидка, баллов",fixed:"Цена за штуку"})[e.mode.value]||"Значение";
   $("#rule-hint",form).textContent=trio
     ?manual?"Выбери три разных товара в каждой комбинации. Подарком станет средний по цене товар или тот, который ты укажешь."
-      :"Игрок выбирает три разных товара. Бесплатным становится средний по цене. Например, за 10, 75 и 200 он заплатит 210 баллов."
+      :"Пёсик выбирает три разных товара. Бесплатным становится средний по цене. Например, за 10, 75 и 200 он заплатит 210 баллов."
     :bundle?"Подарки — дополнительные экземпляры того же товара. Для трёх разных товаров выбери «1+1=3»."
-    :"Скидки не складываются. Если подходят несколько акций, игрок получит лучшую цену.";
+    :"Скидки не складываются. Если подходят несколько акций, Пёсик получит лучшую цену.";
   const dest=$("#scope-preview",form);
   try{
     const d=readDeal(form);
@@ -1932,7 +1998,8 @@ function checkedDeal(form){
   if(d.mode==="trio")checkTrio(d,form);
   if(d.mode==="bundle"&&d.paid===2&&d.gift===1)throw Error("Выбери «1+1=3 · разные товары».");
   if(d.ends&&d.ends<=(d.starts||0))throw Error("Окончание должно быть позже начала.");
-  if(d.ends&&d.ends<=serverNow()&&!Number(form.dataset.id))throw Error("Выбери окончание в будущем.");
+  if(d.ends&&d.ends<=serverNow()&&(!Number(form.dataset.id)||Number(form.dataset.minutes)>0))
+    throw Error("Срок уже истёк. Измени начало или очисти его, чтобы запустить акцию при сохранении.");
   if(d.scope==="name"&&!d.needle)throw Error("Введи часть названия.");
   if(["items","types"].includes(d.scope)&&!d.targets.length)throw Error("Выбери товары или категории.");
   return d;
@@ -2107,12 +2174,7 @@ function storeClick(action,id,value,p){
   case "deal":return dealModal(deal);
   case "duplicateDeal":return dealModal(deal,true);
   case "dealTab":dealTab=value;render();return;
-  case "duration":{
-    const form=$("#deal",dialog),e=form.elements;
-    const from=toStamp(e.starts.value)||serverNow();
-    e.ends.value=+value?dateInput(Math.ceil(from/60000)*60000+Number(value)*3600000):"";
-    syncDealForm(form);return
-  }
+  case "duration":return selectDuration($("#deal",dialog),value);
   case "deleteDeal":
     return modal("deleteDeal","Удалить акцию?",'<p class="muted">«'+esc(deal.title)+'» исчезнет из магазина. Оформленные покупки сохранят свою цену.</p>',"Удалить",true,deal.id);
   case "toggleDeal":return toggleOffer(deal);
@@ -2139,7 +2201,10 @@ async function toggleOffer(deal){
 function formChange(e){
   const el=e.target,f=el.form;
   if(!f)return;
-  if(f.id==="deal")syncDealForm(f);
+  if(f.id==="deal"){
+    if(el.name==="ends")delete f.dataset.minutes;
+    syncDealForm(f)
+  }
   if(f.id==="topup"){
     const c=itemWith(state.cards,f.dataset.id);
     $("#new-total",f).textContent="После пополнения на карте будет "+cost(c.balance+Number(f.elements.amount.value||0))+".";
