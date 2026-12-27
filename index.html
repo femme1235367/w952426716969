@@ -376,6 +376,399 @@ input[type=checkbox],input[type=radio]{width:17px;height:17px;accent-color:var(-
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+
+/* Purchases and product filters */
+nav .short-name{display:none}
+nav a{gap:7px;padding:11px 13px}
+.count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--accent);font-size:.75rem;color:var(--on-pink);font-weight:700}
+.entry{display:block}
+.entry-line,.order-bottom,.order-main,.order-actions,.status-wrap,.shop-tools,.upgrade,.range,.clear-filter{display:flex;align-items:center}
+.entry-line{gap:16px}
+.entry-line .edit-tx{width:34px;height:34px;margin-left:-5px}
+.edit-tx svg{width:17px;height:17px}
+.entry-order{padding:9px 0 0 62px}
+.entry-order .order-bottom{padding:0;border:0;margin:0}
+.history-note{padding:0 0 10px;font-size:.92rem;line-height:1.5;color:#e3dce8}
+.history-note,.order-note p{white-space:pre-wrap;overflow-wrap:anywhere}
+.refund{--tone:#75ddc6;--pale:#213835}
+.other{--tone:#dfccda;--pale:#40333f}
+.shop-tools{justify-content:flex-end;margin:-4px 0 16px}
+.upgrade{padding:17px 20px;margin:0 0 18px;gap:14px;line-height:1.45}
+.upgrade>svg{color:var(--accent);width:24px;height:24px}
+.upgrade div{flex:1}
+.upgrade p{margin-top:4px;font-size:.91rem;overflow-wrap:anywhere}
+.upgrade button{flex-shrink:0}
+.refine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr) auto;align-items:end;gap:16px;padding:18px 21px 20px;background:var(--surface);border:1px solid var(--line);border-radius:18px;margin-bottom:20px}
+.catalog .refine{padding:14px 0 18px;margin:0;border:none;border-bottom:1px solid var(--line);border-radius:0}
+.choice-block{display:flex;flex-direction:column;min-width:0;color:#d7d1dc;font-size:.85rem;gap:7px;font-weight:550}
+.refine input,.refine select,textarea{display:block;color:var(--ink);font:inherit;font-size:.96rem;font-weight:400;width:100%;min-width:0;height:43px;padding:0 12px;border:1px solid #453f4e;border-radius:11px;background:var(--inset)}
+.refine select{cursor:pointer}
+.refine input::placeholder,textarea::placeholder{color:var(--soft)}
+.refine input:focus,.refine select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+.range{gap:9px}
+.range span{color:var(--soft)}
+.range input{appearance:textfield;-moz-appearance:textfield}
+.range input::-webkit-inner-spin-button,.range input::-webkit-outer-spin-button{-webkit-appearance:none}
+.clear-filter{color:var(--muted);height:43px;gap:6px;justify-content:center;border-radius:10px;font-size:.9rem;font-weight:550;padding:0 10px}
+.clear-filter svg{width:16px;height:16px}
+.clear-filter:hover{color:var(--accent);background:var(--tint)}
+.results .empty.compact{padding:34px 18px}
+.catalog .compact{border:0}
+textarea{height:auto;min-height:90px;padding:11px 13px;line-height:1.45;resize:vertical;font-size:1rem}
+.orderView{margin-bottom:18px}
+.orderView button{padding:10px 17px}
+.orderView button span{font-size:.82rem;opacity:.85;font-variant-numeric:tabular-nums}
+.order-list{display:grid;gap:14px}
+.order-card{padding:21px 24px}
+.order-main{gap:16px}
+.order-name{min-width:0;flex:1}
+.order-name h3{overflow-wrap:anywhere;font-size:1.1rem;letter-spacing:-.016em}
+.order-meta{font-size:.865rem;margin-top:5px;color:var(--muted)}
+.order-price{font-size:1.05rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.order-note{background:#27242d;border-radius:12px;padding:13px 16px;margin:16px 0}
+.order-note span{color:var(--muted);font-size:.8rem;margin-bottom:4px;display:block}
+.order-note p{color:#f4edf4;font-size:.96rem}
+.order-bottom{justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:16px;padding-top:15px;border-top:1px solid var(--line)}
+.status-wrap{gap:9px 12px;flex-wrap:wrap;color:var(--muted);font-size:.82rem}
+.status-pill{display:inline-flex;align-items:center;gap:7px;border-radius:10px;padding:7px 11px;font-size:.84rem;font-weight:550;line-height:1.3}
+.status-pill svg{width:16px;height:16px}
+.status-pill.pending{background:#403325;color:#ffd495}
+.status-pill.received{background:#203a33;color:var(--green)}
+.status-pill.refunded{background:#253348;color:var(--blue)}
+.order-actions{gap:10px;flex-wrap:wrap}
+.order-actions button{min-height:40px;font-size:.9rem;padding:0 15px;border-radius:11px;gap:7px}
+.order-actions svg{width:17px;height:17px}
+.success-box{padding:24px}
+.success-box .order-actions{margin:20px 0 16px}
+.success-box .order-actions button{flex:1;min-height:44px}
+.success-box a{display:flex;width:100%;padding:10px}
+.success-box p{font-size:.92rem}
+@media(max-width:1150px){
+ nav .long-name{display:none}nav .short-name{display:inline}
+ nav a{font-size:.9rem;padding:10px 11px}
+ .top{gap:9px}
+}
+@media(max-width:970px){
+ .refine{gap:10px;padding:15px;grid-template-columns:1fr 1.1fr 1fr auto}
+ .refine input,.refine select{font-size:.88rem;padding:0 8px}
+ .range{gap:5px}
+ .filter{flex-wrap:wrap}
+ .clear-filter{padding:0 4px}
+}
+@media(max-width:850px){
+ nav a{font-size:.85rem;padding:9px 8px}
+ nav.admin a svg{display:none}
+ .history .heading{flex-direction:column;align-items:flex-start}
+ .refine{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px}
+ .refine input,.refine select,textarea{font-size:1rem}
+ .clear-filter{background:var(--raised)}
+ .order-actions{gap:7px}
+}
+@media(max-width:760px){
+ .entry-line{gap:10px}.entry-order{padding-left:50px}
+ nav.admin a{display:flex;flex-direction:column;font-size:.79rem;gap:5px;position:relative;padding:8px 1px;font-weight:550;min-width:0}
+ nav.admin a svg{display:inline-block;width:19px;height:19px}
+ nav.admin .count{position:absolute;left:calc(50% + 11px);top:4px;min-width:16px;height:16px;font-size:.68rem}
+ nav.member a{padding:10px 2px;gap:5px}
+ .orderView{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:3px;margin-bottom:14px}
+ .orderView button{padding:11px 5px;font-size:.88rem}
+ .filter{display:flex;flex-wrap:wrap;gap:3px}
+ .filter button{padding:9px 6px;flex:1 1 auto}
+ .order-card{padding:17px}.order-main{gap:12px}
+ .order-note{margin:14px 0;padding:12px}
+ .shop-tools{margin-top:0}
+ .catalog .refine{padding:10px 0 15px}
+ .upgrade{align-items:flex-start;padding:16px;flex-wrap:wrap}
+ .upgrade div{min-width:75%}.upgrade button{width:100%}
+ .entry-line .edit-tx{margin-left:-3px;width:32px}
+}
+@media(max-width:560px){
+ .refine{grid-template-columns:1fr 1fr;gap:12px 9px;margin-bottom:14px;padding:14px}
+ .refine .choice-block:first-child{grid-column:1}
+ .refine .choice-block:nth-child(2){grid-row:2;grid-column:1/3}
+ .refine .choice-block:nth-child(3){grid-row:1;grid-column:2}
+ .refine .clear-filter{grid-row:3;grid-column:1/3;height:33px;font-size:.83rem}
+ .choice-block{font-size:.8rem;gap:5px}
+ .refine select{font-size:.875rem}
+ .order-main{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 11px}
+ .order-main .type-icon{align-self:start;grid-row:1/3}
+ .order-price{grid-column:2;color:var(--accent);font-size:.97rem}
+ .order-meta{font-size:.8rem}
+ .order-name h3{font-size:1.03rem}
+ .order-bottom,.order-actions{width:100%}
+ .order-actions button{flex:1;padding:0 7px;font-size:.84rem;min-height:41px;gap:4px}
+ .order-actions button svg{width:15px;height:15px}
+ .entry-order{padding-left:0}
+ .entry .status-pill{font-size:.79rem}
+ .entry-order .order-bottom{gap:9px}
+ .entry-line{gap:8px}
+ .entry-line .edit-tx{width:27px}
+ .entry-line .edit-tx svg{width:16px}
+ .history-note{font-size:.87rem}
+ .success-box{padding:19px}
+ .success-box .saved{margin:0}
+ .filter button{font-size:.8rem;padding:10px 7px}
+ .filter{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ .filter button:nth-child(-n+3){grid-column:span 2}
+ .filter button:nth-child(n+4){grid-column:span 3}
+ .filter button:last-child:nth-child(4){grid-column:1/-1}
+}
+@media(max-width:400px){
+ nav.admin a{font-size:.7rem}
+ nav.member a{font-size:.79rem}
+ .order-actions button svg{display:none}
+ .order-actions button{font-size:.8rem}
+ .order-card{padding:14px}
+ .status-wrap{gap:8px}
+ .filter button{font-size:.75rem;padding:9px 2px}
+ .refine select{font-size:.8rem;padding-left:6px}
+ .refine{padding:10px}
+ .success-box{padding:16px}
+}
+@media(max-width:343px){
+ nav.admin a{font-size:.64rem}
+ .order-actions{flex-direction:column;align-items:stretch}
+ .filter button{font-size:.72rem}
+ .refine select{font-size:.74rem}
+ .entry-line{gap:5px}
+ .orderView button{font-size:.78rem}
+}
+
+
+/* Бонусные карты */
+.wallet-bar,.wallet-grid,.specials,.deal-list,.double,.deal-rule,.target-choices,.skins{display:grid;gap:16px}
+.wallet-bar{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));margin-top:18px}
+.bar-link,.shop-wallet,.deal-summary,.deal-main,.meta-pair,.meta-pair span,.deal-actions,.deal-tools,.spot-star,.plastic .row span,.schedule-head,.feature-head,.feature-head>span,.feature-foot,.feature-foot button,.timer,.bundle-choice,.pack-offer,.selected-offer,.unit-price,.counter,.card-input,.sale-info,.move{display:flex;align-items:center}
+.bar-link,.shop-wallet{gap:12px;border:1px solid var(--line);background:var(--surface);padding:16px 21px;border-radius:16px;font-size:.96rem;font-weight:550}
+.bar-link:hover,.shop-wallet:hover{border-color:#795368}
+.bar-link svg:first-child,.shop-wallet svg:first-child{color:var(--accent)}
+.bar-link svg:last-child,.shop-wallet svg:last-child{color:var(--muted);width:17px}
+.bar-link strong,.shop-wallet strong{color:var(--accent);margin-left:auto}
+.wallet-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,313px),1fr));gap:19px}
+.wallet-item{padding:14px}
+.wallet-intro{margin:-5px 0 22px;max-width:850px}
+.skin-pink{--base:#ffaccb;--print:#451c2d;--ink2:#e980a9}
+.skin-violet{--base:#c9b8ff;--print:#302252;--ink2:#a48be9}
+.skin-mint{--base:#9ae4ce;--print:#123e38;--ink2:#67c9ae}
+.skin-honey{--base:#ffda90;--print:#482814;--ink2:#efb857}
+.plastic,.skins span{color:var(--print);background:var(--base)}
+.plastic{position:relative;overflow:hidden;isolation:isolate;min-height:193px;padding:19px 20px;border-radius:15px;display:flex;flex-direction:column}
+.plastic .row{font-weight:650;font-size:.84rem;letter-spacing:.012em;gap:5px}
+.plastic .row span{gap:6px}
+.plastic .row svg{width:19px}
+.plastic .row span:last-child{font-variant-numeric:tabular-nums;font-weight:500}
+.plastic h3{margin-top:27px;margin-bottom:2px;overflow-wrap:anywhere;font-size:1.03rem;font-weight:550;letter-spacing:-.015em}
+.plastic strong{display:block;line-height:1.12;font-size:1.85rem;font-weight:720;letter-spacing:-.04em;overflow-wrap:anywhere}
+.plastic .watermark{position:absolute;z-index:-1;right:-20px;bottom:-12px;color:var(--ink2);opacity:.65;transform:rotate(-15deg)}
+.watermark svg{width:138px;height:138px;stroke-width:1.55}
+.card-until{font-size:.81rem;margin-top:auto;padding-top:17px;font-weight:500}
+.wallet-item .card-line{padding:14px 3px 2px;gap:6px}
+.wallet-item .saved{margin:0;padding:4px 6px}
+.state-tag{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.8rem;line-height:1.25;padding:6px 9px;border-radius:9px;background:#332e39;color:var(--muted)}
+.state-tag:before{content:"";border-radius:50%;width:6px;height:6px;background:currentColor}
+.state-tag.live{color:var(--green);background:#203832}
+.state-tag.future{color:var(--blue);background:#25344a}
+.state-tag.off{background:#3a3127;color:#ffd599}
+.wallet-buttons,.use-card{margin-top:12px}
+.wallet-buttons{gap:8px}
+.wallet-buttons button,.use-card{font-size:.92rem;min-height:41px;flex:1;padding:0 8px}
+.use-card{width:100%}
+.card-total{overflow-wrap:anywhere}
+.card-total b{color:var(--accent);flex-shrink:0}
+.skins{grid-template-columns:repeat(4,1fr);gap:9px;margin:4px}
+.skins label{position:relative;cursor:pointer}
+.skins span{border-radius:10px;padding:10px 0;font-size:.82rem;display:flex;flex-direction:column;align-items:center;gap:5px}
+.skins label input{position:absolute;opacity:0;width:1px;padding:0}
+.skins input:checked + span,.skins input:focus-visible + span{outline:2px solid var(--accent);outline-offset:3px}
+.move{gap:12px;padding:14px 0;border-top:1px solid var(--line);justify-content:space-between}
+.move>div{min-width:0;overflow-wrap:anywhere}
+.move strong{font-size:.95rem}
+.credit,.discounted b{color:var(--green)}
+.debit{color:var(--red)}
+.move b{white-space:nowrap}
+/* Акции */
+.dealTab{margin-bottom:20px;flex-wrap:wrap}
+.deal-row{padding:21px 23px}
+.deal-summary{align-items:flex-start;gap:20px}
+.deal-content{flex:1;min-width:0;overflow-wrap:anywhere}
+.promo-value{display:grid;place-items:center;text-align:center;min-height:78px;width:145px;background:var(--tint);color:var(--accent);font-weight:700;font-size:1.14rem;padding:10px;border-radius:15px;line-height:1.25}
+.deal-main{gap:10px;flex-wrap:wrap}
+.deal-main h3{font-size:1.16rem}
+.spot-star{color:var(--accent);font-weight:550;font-size:.82rem;gap:5px}
+.spot-star svg{width:15px}
+.deal-row p{font-size:.935rem;margin-top:7px;overflow-wrap:anywhere}
+.deal-target{color:var(--muted)}
+.meta-pair{color:var(--muted);font-size:.839rem;margin-top:10px;gap:8px 19px;flex-wrap:wrap}
+.meta-pair span{gap:6px}
+.meta-pair svg{width:16px;height:16px}
+.deal-actions{border-top:1px solid var(--line);margin-top:15px;padding-top:14px;gap:9px}
+.deal-actions .secondary{padding:0 15px;min-height:38px;font-size:.87rem}
+.deal-actions svg{width:17px;height:17px}
+.deal-actions button[data-action=duplicateDeal]{margin-left:auto}
+dialog:has(#deal){width:min(650px,95vw)}
+dialog:has(#buy){width:min(504px,95vw)}
+dialog:has(#deal) .actions,dialog:has(#buy) .actions{position:sticky;bottom:-1px;background:var(--surface);padding:14px 0 18px;margin-top:20px;border-top:1px solid var(--line);z-index:2}
+dialog #deal,dialog #buy{padding-bottom:0}
+.field select{display:block;width:100%;border:1px solid #433e4b;min-height:46px;padding:9px 12px;border-radius:11px;background:var(--inset);font:inherit;font-size:1rem;color:var(--ink);font-weight:400;cursor:pointer}
+.field small,.schedule-head small,.qty-row small{font-weight:400;color:var(--muted);font-size:.82rem}
+.qty-row small{display:block;margin-top:3px}
+.deal-rule{grid-template-columns:1.12fr 1fr;gap:14px}
+.deal-rule>*{min-width:0}
+.double{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.deal-rule .double label{font-size:.88rem}
+.deal-rule .double{gap:8px}
+.deal-rule input{padding:0 10px}
+.deal-fields .field{margin-top:16px;gap:7px}
+.deal-fields .field select{min-width:0}
+.deal-fields .check{margin-top:15px}
+.schedule-head{gap:9px;font-weight:650;margin-top:20px;padding-top:15px;border-top:1px solid var(--line)}
+.field input[type=datetime-local]{font:inherit;display:block;font-size:.915rem;font-weight:400;max-width:100%;min-width:0;appearance:none;padding:9px 10px}
+.field input[type=datetime-local]::-webkit-date-and-time-value{text-align:left}
+.sums,.durations{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.sums button,.durations button{padding:7px 10px;font-size:.84rem;background:var(--raised);border:1px solid #44394a;border-radius:10px;color:#f7d8e6}
+.sums button:hover,.durations button:hover{background:var(--tint);color:var(--accent)}
+.target-choices{max-height:200px;overflow-y:auto;overscroll-behavior:contain;margin-top:12px;border:1px solid var(--line);background:var(--inset);border-radius:12px;padding:7px;gap:3px}
+.type-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.target-choices label{font-size:.88rem;padding:9px;display:flex;gap:9px;align-items:center;border-radius:8px;cursor:pointer;min-width:0}
+.target-choices label span{flex:1;overflow-wrap:anywhere}
+.target-choices svg{width:17px;height:17px;color:var(--muted)}
+.target-choices small{font-size:.8rem;color:var(--muted)}
+.target-choices input{flex-shrink:0}
+.target-choices label:has(:checked){background:var(--tint);color:var(--accent)}
+#scope-preview{margin-top:15px;background:#2c232d;border-radius:12px;border:1px solid #493240;display:grid;gap:5px;padding:13px 15px;overflow-wrap:anywhere;font-size:.9rem}
+#scope-preview strong{color:var(--accent)}
+/* Витрина */
+.specials{grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));margin:0 0 21px}
+.feature{--highlight:#ffacd0;--block:#3e2434;--edge:#663b50;display:flex;flex-direction:column;padding:22px 25px 21px;border-radius:21px;border:1px solid var(--edge);background:var(--block);overflow-wrap:anywhere}
+.feat-1{--highlight:#d1baff;--block:#332945;--edge:#594574}
+.feat-2{--highlight:#93ebd6;--block:#203838;--edge:#385854}
+.feature-head,.feature-foot{gap:9px;flex-wrap:wrap;justify-content:space-between;font-size:.86rem;color:var(--highlight)}
+.feature-head{margin-bottom:13px;font-weight:600}
+.feature-head>span,.timer,.feature-foot button,.selected-offer,.bundle-choice,.pack-offer{gap:7px}
+.feature-head svg,.timer svg,.feature-foot svg,.selected-offer svg,.pack-offer svg,.bundle-choice svg{width:17px;height:17px}
+.timer{width:max-content;font-variant-numeric:tabular-nums;font-size:.85rem;background:#14101855;padding:6px 10px;border-radius:9px;color:var(--highlight,var(--accent))}
+.feature h2{font-size:1.55rem;max-width:100%;letter-spacing:-.03em}
+.feature-copy{display:flex;gap:8px 15px;align-items:center;flex-wrap:wrap;margin:7px 0}
+.feature-copy strong{font-size:1.93rem;line-height:1.2;letter-spacing:-.038em;color:var(--highlight)}
+.feature-copy p,.feature-desc{font-size:.95rem;color:#eee6ef}
+.feature-desc{margin:4px 0 10px}
+.feature-foot{margin-top:auto;padding-top:13px}
+.feature-foot button{padding:10px 15px;background:var(--highlight);color:#211723;border-radius:11px;font-size:.91rem;font-weight:650}
+.feature-foot button:hover{background:#fff}
+.shop-wallet,.selected-offer{margin:0 0 16px}
+.shop-tools{flex-wrap:wrap;justify-content:flex-end;gap:10px}
+.selected-offer,.bundle-choice,.pack-offer{background:var(--tint);color:var(--accent);padding:9px 12px;font-size:.87rem;border-radius:10px;text-align:left;font-weight:550;overflow-wrap:anywhere}
+.selected-offer{max-width:100%;margin-top:6px}
+.bundle-choice,.pack-offer{margin:0 5px 16px;flex-wrap:wrap}
+.bundle-choice svg:last-child{margin-left:auto}
+.pack-offer{margin:11px 0 0;border:1px solid transparent;width:100%}
+.pack-offer[aria-pressed=true]{border-color:var(--accent)}
+.bundle-choice:hover,.selected-offer:hover,.pack-offer:hover{background:#562d41}
+.discount-pin{padding:5px 10px;position:absolute;top:10px;left:11px;max-width:calc(100% - 22px);font-size:.8rem;font-weight:650;color:var(--on-pink);background:var(--accent);border-radius:9px}
+.unit-price{gap:8px;flex-wrap:wrap}
+.unit-price s{font-size:.86rem;color:var(--muted)}
+.unit-price s+strong{color:var(--accent)}
+.qty-row{margin-bottom:13px}
+.counter,.card-input{border-radius:11px;background:var(--inset);border:1px solid #443d4c;padding:3px}
+.counter input,.field .card-input input{height:35px;border:0;background:transparent;font-size:1rem;color:var(--ink);appearance:textfield;-moz-appearance:textfield}
+.counter input{width:51px;text-align:center}
+.counter input::-webkit-inner-spin-button,.card-input input::-webkit-inner-spin-button{appearance:none}
+.counter button,.card-input button{background:var(--raised);height:35px;min-width:35px;color:var(--accent);border-radius:8px}
+.card-input button{padding:0 12px;flex-shrink:0;font-size:.87rem}
+#payment,#bill{font-size:.93rem}
+#payment .line,#bill .line{margin:10px 0}
+#payment{margin-top:15px}
+.line span{overflow-wrap:anywhere;min-width:0}
+.line b{flex-shrink:0}
+#bill .total-line{border-top:1px solid var(--line);font-size:1.12rem;padding-top:12px}
+.total-line span{color:var(--ink)}
+.sale-info{gap:6px 12px;margin:11px 0 3px;font-size:.85rem;color:#ebcfdf;flex-wrap:wrap;overflow-wrap:anywhere}
+.sale-info span{padding:4px 8px;border-radius:8px;background:#352632}
+@media(max-width:850px){
+ .segments.section{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .dealTab{display:flex;flex-wrap:wrap}.dealTab button{padding:10px}
+ .wallet-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,288px),1fr))}
+ .deal-summary{gap:14px}
+ .promo-value{width:116px}
+}
+@media(max-width:760px){
+ nav.member a{flex-direction:column;font-size:.79rem;gap:5px;position:relative;padding:8px 1px;min-width:0}
+ nav.member a svg{display:block;width:19px;height:19px}
+ nav.member .count{position:absolute;left:calc(50% + 11px);top:4px;min-width:16px;height:16px;font-size:.68rem}
+ .feature{padding:18px}
+ .wallet-bar{gap:10px;margin-top:13px}
+ .wallet-intro{font-size:.91rem}
+ .bar-link,.shop-wallet{padding:13px;gap:8px;font-size:.91rem}
+ .feature h2{font-size:1.36rem}
+ .feature-copy strong{font-size:1.65rem}
+ .feature-foot span{font-size:.79rem}
+ .deal-row{padding:17px}
+ .deal-summary{flex-direction:column;align-items:stretch}
+ .promo-value{width:fit-content;min-height:0;padding:8px 11px;font-size:1rem;border-radius:10px}
+ .deal-actions{flex-wrap:wrap;gap:6px}
+ .deal-actions .secondary{font-size:.8rem;padding:0 9px}
+ .deal-actions .icon-btn{width:33px}
+ .deal-main h3{width:100%}
+ .meta-pair{font-size:.8rem}
+ .dealTab button{font-size:.82rem}
+}
+@media(max-width:590px){
+ .double,.deal-rule{grid-template-columns:minmax(0,1fr)}
+ .deal-rule .double{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .deal-rule,.double{gap:0}
+ .deal-rule .double{gap:8px}
+ .deal-fields .field{margin-top:13px}
+ .deal-fields .check{font-size:.9rem}
+ .deal-fields .check input{flex-shrink:0}
+ .wallet-item .card-line{gap:0}
+ .dealTab button{padding:9px 6px}
+ .deal-actions .secondary svg{display:none}
+ .target-choices label{gap:6px;padding:9px 5px;font-size:.8rem}
+ .type-grid svg{display:none}
+ .skins{gap:8px}.skins span{font-size:.76rem}
+ .feature-head{font-size:.8rem}.timer{font-size:.79rem}
+ .shop-tools>*{flex:1;padding:0 8px;font-size:.88rem}
+ dialog #buy .actions{gap:7px}
+ dialog #buy .actions button{padding:0 11px;font-size:.88rem}
+}
+@media(max-width:375px){
+ .bar-link svg:last-child{display:none}
+ .bar-link{font-size:.85rem}
+ .deal-actions .secondary{padding:0 7px}
+ .deal-actions .icon-btn{width:28px}
+ .wallet-item{padding:11px}
+ .plastic{padding:16px}
+ .wallet-buttons button{font-size:.83rem}
+ .feature-copy strong{font-size:1.55rem}
+ nav.member a{font-size:.72rem}
+}
+
+.deal-row .overlap{color:#ffda9d;font-size:.86rem}
+.deal-fields .privacy{line-height:1.45}
+.field select{max-width:100%;text-overflow:ellipsis}
+#deal .target-choices small{flex-shrink:0}
+.deal-actions button:focus-visible,.skins input:focus-visible+span{outline-offset:2px}
+.counter input{min-width:0}
+.card-total strong,.feature-foot span,.deal-row .meta-pair span{min-width:0;overflow-wrap:anywhere}
+.card-input input:disabled{opacity:.5}
+#bonus-field .field{margin-top:13px}
+#buy .actions .primary{font-variant-numeric:tabular-nums}
+#buy .actions .primary,#buy .actions .secondary{height:auto;padding-top:9px;padding-bottom:9px}
+@media(max-width:850px){
+ .segments.section button{padding:10px 5px}
+ nav.member a svg{display:none}
+}
+@media(max-width:760px){nav.member a svg{display:inline-block}}
+@media(max-width:375px){
+ .segments.section{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .type-grid{grid-template-columns:minmax(0,1fr)}
+ .type-grid svg{display:inline-block}
+ .qty-row{flex-wrap:wrap}
+ .feature-foot button{width:100%;justify-content:center}
+ .line b{max-width:52%}
+}
+
+
 </style></head>
 <body><div id="root"><div class="loading" role="status">Загрузка…<noscript>Включите JavaScript, чтобы открыть Копилку.</noscript></div></div>
 <!--
@@ -521,11 +914,11 @@ const signed=n=>(n>0?"+":"")+fmt(n);
 const points=n=>new Intl.PluralRules("ru").select(Math.abs(n))==="one"?"балл":new Intl.PluralRules("ru").select(Math.abs(n))==="few"?"балла":"баллов";
 const cost=n=>fmt(n)+" "+points(n);
 const tab=new URLSearchParams(location.search).get("page");
-const page=["shop","admin"].includes(tab)?tab:"home";
-document.title=({home:"Баланс",shop:"Магазин",admin:"Управление"})[page]+" — Копилка";
+const page=["shop","admin","orders","cards"].includes(tab)?tab:"home";
+document.title=({home:"Баланс",shop:"Магазин",admin:"Управление",orders:"Покупки",cards:"Бонусные карты"})[page]+" — Копилка";
 const logo=`<span class="brand"><img src="${favicon}" width="39" height="39" alt="">Копилка</span>`;
-const labels={add:"Начисление",remove:"Списание",buy:"Покупка"};
-const signs={add:"Plus",remove:"Minus",buy:"ShoppingBag"};
+const labels={add:"Начисление",remove:"Списание",buy:"Покупка",refund:"Возврат"};
+const signs={add:"Plus",remove:"Minus",buy:"ShoppingBag",refund:"Undo"};
 const names={admin:"Администратор",member:"Пользователь"};
 // D1 stores one of nine built-in icon IDs. For additional icons, use a
 // human-readable prefix with a narrow space plus a compatible built-in ID.
@@ -570,8 +963,10 @@ function purchaseTitle(s){
   return s;
 }
 function prepareState(result){
+  result.cards??=[];result.deals??=[];
   result.products=result.products.map(unpackProduct);
-  for(const e of result.entries)if(e.kind==="buy")e.reason=purchaseTitle(e.reason);
+  result.entries=result.entries.map(parseOrder);
+  if(result.orders)result.orders=result.orders.map(parseOrder);
   return result
 }
 const amounts=[1,5,10,50,100,500,1000];
@@ -642,8 +1037,12 @@ function adjustData(data,form){
   data.nonce=form.dataset.nonce;
 }
 
+function initialSection(){
+  const selected=new URLSearchParams(location.search).get("section");
+  return ["products","cards","deals","pins","presets"].includes(selected)?selected:"balance";
+}
 let token=sessionStorage.getItem(sessionKey)||"";
-let role="member",state=null,filter="all",section="balance",kind="add",working=false,seq=0,toastTimer;
+let role="admin",state=null,filter="all",section=initialSection(),kind="add",working=false,seq=0,toastTimer;
 let dialog=document.createElement("dialog");
 document.body.append(dialog);
 let toast=document.createElement("div");
@@ -657,7 +1056,7 @@ function saveToken(t){
   if(t)sessionStorage.setItem(sessionKey,t);else sessionStorage.removeItem(sessionKey);
 }
 function reset(){
-  saveToken("");state=null;filter="all";kind="add";section="balance";dialog.close();dialog.innerHTML="";
+  clearTimeout(boundaryTimer);clockDiff=0;activePay=null;selectedDeal=0;dealTab="all";saveToken("");role="admin";recentOrder=null;orderView="pending";state=null;filter="all";kind="add";section=initialSection();dialog.close();dialog.innerHTML="";
 }
 async function api(action,params={},initKey=""){
   const headers={"Content-Type":"application/json"};
@@ -693,7 +1092,7 @@ function drawPin(input){
 }
 function initPins(base){$$(".pin-group input",base).forEach(drawPin)}
 function loginScreen(setup=false){
-  const pick=`<div class="segments roles">${["member","admin"].map(r=>`<button type="button" data-action="role" data-role="${r}" aria-pressed="${r===role}">${icon(r==="admin"?"ShieldCheck":"UserRound")}${names[r]}</button>`).join("")}</div>`;
+  const pick=`<div class="segments roles">${["admin","member"].map(r=>`<button type="button" data-action="role" data-role="${r}" aria-pressed="${r===role}">${icon(r==="admin"?"ShieldCheck":"UserRound")}${names[r]}</button>`).join("")}</div>`;
   root.innerHTML=`<main class="gate"><div class="login-card">
     <div class="illustration">${logo}<img class="bunny" src="${bunnyArt}" alt=""></div>
     <div class="login-body"><form id="${setup?"setup":"login"}" novalidate>
@@ -710,12 +1109,6 @@ async function enter(r,pin){
   if(page==="admin"&&role!=="admin"){location.replace("?page=home");return}
   await refresh();
 }
-function head(){
-  const nav=[["home","?page=home","Wallet","Баланс"],["shop","?page=shop","ShoppingBag","Магазин"]];
-  if(role==="admin")nav.push(["admin","?page=admin","SlidersHorizontal","Управление"]);
-  return `<header><div class="container top"><a href="?page=home" aria-label="Копилка, главная">${logo}</a><nav>${nav.map(([id,href,i,label])=>`<a href="${href}" ${page===id?'aria-current="page"':""}>${icon(i)}${label}</a>`).join("")}</nav>
-    <div class="profile">${icon(role==="admin"?"ShieldCheck":"UserRound")}<span>${names[role]}</span>${button("exit","LogOut","Выйти")}</div></div></header>`;
-}
 function summary(){
   return `<section class="summary ${role==="admin"?"admin-summary":"member-summary"}">
     <div class="balance-info"><p>${icon("Wallet")}${role==="admin"?"Баланс пользователя":"Мой баланс"}</p>
@@ -725,35 +1118,12 @@ function summary(){
     <img class="mascot" src="${bunnyArt}" alt="Зайчик с розовой монеткой">
   </section>`
 }
-function entry(e){
-  const date=new Date(e.created);
-  const d=date.toLocaleDateString("ru",{day:"numeric",month:"short",year:"numeric"});
-  const time=date.toLocaleTimeString("ru",{hour:"2-digit",minute:"2-digit"});
-  return `<article class="entry ${e.kind}"><div class="type-icon">${icon(signs[e.kind])}</div>
-   <div class="entry-info"><strong>${esc(e.reason)}</strong><div>${e.reason===labels[e.kind]?"":labels[e.kind]+' <span>·</span> '}${d} <span>·</span> ${time}</div></div>
-   <b>${signed(e.amount)}</b></article>`
-}
 const tabs=(items,active,action)=>`<div class="segments ${action}">${items.map(([id,title])=>`<button type="button" data-action="${action}" data-value="${id}" aria-pressed="${id===active}">${title}</button>`).join("")}</div>`;
-function home(){
-  return exportBar()+`<div class="overview ${role}">${summary()}${role==="admin"?adjust():""}</div><section class="history"><div class="heading"><h2>История операций</h2>
-    ${tabs([["all","Все"],["add","Начисления"],["remove","Списания"],["buy","Покупки"]],filter,"filter")}</div>
-    ${state.entries.length?`<div class="panel entries">${state.entries.map(entry).join("")}</div>`:
-    `<div class="panel empty">${icon("History")}<strong>${filter==="all"?"Операций пока нет":"Здесь пока пусто"}</strong><p>${filter==="all"?"Здесь появятся начисления, списания и покупки.":"За всё время нет операций этого типа."}</p></div>`}
-    ${state.more?'<button class="secondary more" data-action="more">Показать ещё</button>':""}</section>`;
-}
 const balanceChip=()=>`<span class="balance-chip">${icon("Coins")}${cost(state.balance)}</span>`;
-function shop(){
-  const goods=state.products.filter(p=>p.active);
-  return `<div class="heading"><h1>Магазин</h1>${balanceChip()}</div>
-    ${goods.length?`<div class="grid">${goods.map(p=>`<article class="panel item">
-      <div class="product-art ${p.icon}">${artIcon(p.icon)}</div>
-      <h3>${esc(p.title)}</h3><div class="row"><strong>${cost(p.price)}</strong>
-      <button class="${role==="admin"?"secondary":"primary"}" data-action="${role==="admin"?"product":"buy"}" data-id="${p.id}">${role==="admin"?"Изменить":"Купить"}</button></div></article>`).join("")}</div>`:
-    `<div class="panel empty">${icon("PackageOpen")}<strong>Магазин пока пуст</strong>${role==="admin"?'<button class="secondary" data-action="product">Добавить товар</button>':""}</div>`}`;
-}
 function manage(){
-  return `<div class="heading"><h1>Управление</h1>${balanceChip()}</div>${tabs([["balance","Баланс"],["products","Товары"],["presets","Шаблоны"],["pins","PIN-коды"]],section,"section")}
-    ${section==="balance"?adjust():section==="pins"?pins():catalog(section==="products")}`
+  const pages=[["balance","Баланс"],["products","Товары"],["deals","Акции"],["cards","Карты"],["presets","Шаблоны"],["pins","PIN-коды"]];
+  const content=section==="balance"?adjust():section==="pins"?pins():section==="deals"?dealsPage():section==="cards"?walletPage():catalog(section==="products");
+  return `<div class="heading"><h1>Управление</h1>${balanceChip()}</div>${tabs(pages,section,"section")}${content}`
 }
 function pins(){
   return `<section class="panel edit-panel"><form id="pins" novalidate><h2>Сменить PIN-коды</h2><p class="muted">После сохранения обеим ролям нужно будет войти заново.</p>
@@ -761,11 +1131,9 @@ function pins(){
     ${errorBox}<button class="primary wide">Сохранить PIN-коды</button></form></section>`
 }
 function catalog(products){
-  const list=products?state.products:state.presets;
-  const action=products?"product":"preset";
-  return `<section class="panel catalog"><div class="row"><h2>${products?"Товары":"Шаблоны операций"}</h2><button class="primary" data-action="${action}">${icon("Plus")}Добавить</button></div>
-    ${list.length?list.map(p=>`<div class="record ${products?"":p.amount>0?"add":"remove"}"><div class="type-icon ${products?p.icon:""}">${products?artIcon(p.icon):icon(p.amount>0?"Plus":"Minus")}</div><div class="entry-info"><strong>${esc(products?p.title:p.reason)}</strong><div>${products?cost(p.price)+(p.active?"":" · Скрыт"):signed(p.amount)+" "+points(p.amount)}</div></div>
-    ${button(action,"Pencil","Изменить","icon-btn",p.id)}${button(products?"deleteProduct":"deletePreset","Trash2","Удалить","icon-btn delete",p.id)}</div>`).join(""):'<p class="muted">Записей пока нет.</p>'}</section>`;
+  const intro=`<div class="row"><h2>${products?"Товары":"Шаблоны операций"}</h2><button class="primary" data-action="${products?"product":"preset"}">${icon("Plus")}Добавить</button></div>`;
+  if(products)return '<section class="panel catalog">'+intro+refine("products")+'</section>';
+  return `<section class="panel catalog">${intro}${state.presets.length?state.presets.map(p=>`<div class="record ${p.amount>0?"add":"remove"}"><div class="type-icon">${icon(p.amount>0?"Plus":"Minus")}</div><div class="entry-info"><strong>${esc(p.reason)}</strong><div>${signed(p.amount)} ${points(p.amount)}</div></div>${button("preset","Pencil","Изменить","icon-btn",p.id)}${button("deletePreset","Trash2","Удалить","icon-btn delete",p.id)}</div>`).join(""):'<p class="muted">Записей пока нет.</p>'}</section>`
 }
 function amountField(name,label,value=""){
   return `<label class="field">${label}<input name="${name}" type="number" min="1" max="1000000" step="1" inputmode="numeric" placeholder="0" value="${value}" required></label>`
@@ -779,7 +1147,7 @@ function render(){
   if(page==="admin"&&role!=="admin"){location.replace("?page=home");return}
   const saved=role==="admin"?$("#adjust",root):null;
   const focus=saved&&saved.contains(document.activeElement)?document.activeElement:null;
-  root.innerHTML=head()+`<main class="container content">${page==="home"?home():page==="shop"?shop():manage()}</main>`;
+  root.innerHTML=head()+`<main class="container content">${page==="home"?home():page==="shop"?shop():page==="orders"?ordersPage():page==="cards"?walletPage():manage()}</main>`;
   const next=$("#adjust",root);
   if(next&&saved&&page==="home"){
     const target=next.elements;
@@ -798,14 +1166,27 @@ function render(){
 }
 async function refresh(more=false,passive=false){
   const n=++seq;
-  const result=prepareState(await api("state",{kind:filter,cursor:more?state.entries.at(-1)?.id:undefined}));
+  const needOrders=page==="orders"||(page==="home"&&filter==="buy");
+  const raw=await api("state",{kind:filter,orders:needOrders,cursor:more?state.entries.at(-1)?.id:undefined});
+  while(raw.moreOrders){
+    if(n!==seq||!token)return;
+    const cursor=raw.orders.at(-1)?.id;
+    const extra=await api("orderPage",{cursor});
+    if(extra.moreOrders&&(!extra.orders.length||extra.orders.at(-1).id>=cursor))throw Error("Обнови список покупок.");
+    raw.orders.push(...extra.orders);raw.moreOrders=extra.moreOrders;
+  }
+  const result=prepareState(raw);
   if(seq!==n||!token)return;
+  configureClock(raw);
+  const stable=x=>JSON.stringify(x,(k,v)=>k==="serverTime"?undefined:v);
   if(more)result.entries=[...state.entries,...result.entries];
-  if(passive&&(dialog.open||working||page==="admin"||state?.entries.length>30||JSON.stringify(result)===JSON.stringify(state)))return;
+  if(passive&&(dialog.open||working||(page==="admin"&&!["cards","deals"].includes(section))||state?.entries.length>30||document.activeElement?.closest?.(".refine")||stable(result)===stable(state)))return;
   if(passive&&role==="admin"&&page==="home"&&$("#adjust")){
     // Keep focus, the input caret and the user's draft while the balance syncs.
     state=result;
-    if(state.role!=="admin"){render();return}
+    if(state.role!=="admin"||!!$(".upgrade")===storeReady()||!!$(".wallet-bar")!==!!storeReady()){render();return}
+    $("header").outerHTML=head();
+    if($(".wallet-bar"))$(".wallet-bar").outerHTML=walletBar();
     $(".summary").outerHTML=summary();
     const wrap=document.createElement("div");
     wrap.innerHTML=home();
@@ -834,12 +1215,696 @@ function openPreset(p){
     <label><input type="radio" name="kind" value="remove" ${p?.amount<0?"checked":""}>Списание</label></div>`+
     amountField("amount","Количество баллов",p?Math.abs(p.amount):"")+`<label class="field">Подпись<input name="reason" maxlength="140" placeholder="Необязательно" value="${esc(p&&p.reason!==plain[p.amount>0?"add":"remove"]?p.reason:"")}"></label>`,"Сохранить",false,p?.id);
 }
-function purchase(p){
-  const total=state.balance-p.price;
-  modal("buy","Подтвердите покупку",`<div class="purchase"><div class="type-icon ${p.icon}">${artIcon(p.icon)}</div><strong>${esc(p.title)}</strong></div>
-    <div class="row line"><span>Цена</span><b>${cost(p.price)}</b></div><div class="row line"><span>Баланс после покупки</span><b>${cost(total)}</b></div>
-    ${total<0?'<p class="warning">После покупки баланс будет отрицательным.</p>':""}`,"Купить",false,p.id);
+const orderLabels={pending:"Ожидает получения",received:"Получено",refunded:"Баллы возвращены"};
+const orderIcons={pending:"Clock3",received:"CircleCheck",refunded:"Undo"};
+glyphs.Undo=svg('<path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3" transform="translate(0 -1.5)"/>');
+glyphs.Checkout=svg('<path d="M4 5.5 12 2l8 3.5v12L12 22l-8-4.5zM4 6l8 4 8-4M12 10v12M8 4l8 4"/>');
+const supportsOrders=()=>state?.ordersVersion===3;
+const updateMsg=()=>'<section class="panel upgrade">'+icon("CircleAlert")+'<div><strong>Нужно обновить Worker</strong><p class="muted">'+(role==="admin"?"Вставь текст из Worker-update.txt в самый конец текущего worker.js, нажми Deploy и обнови страницу.":"Администратору нужно обновить Worker, чтобы открыть покупки и возвраты.")+'</p></div><button type="button" class="secondary" data-action="reload">Обновить</button></section>';
+const orderStatusText={all:"Все",pending:"Ожидают",received:"Получены",refunded:"Возвраты"};
+const defaults=()=>({type:"all",min:"",max:"",sort:"base"});
+const scopes=["shop","products","orders","history"];
+const settings=Object.fromEntries(scopes.map(k=>[k,defaults()]));
+const shown=Object.fromEntries(scopes.map(k=>[k,24]));
+let orderView="pending";
+let recentOrder=null;
+const dateTime=stamp=>new Date(stamp).toLocaleString('ru-RU',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const productTypes={...art,other:["Package","Другой тип"]};
+const formatStatus=o=>`<span class="status-pill ${o.orderStatus}">${icon(orderIcons[o.orderStatus])}${orderLabels[o.orderStatus]}</span>`;
+const orderCost=o=>o.receipt?.total??Math.abs(o.amount);
+function parseOrder(e){
+  if(!["buy","refund"].includes(e.kind))return e;
+  const title=e.reason;
+  if(typeof e.receipt==="string")e.receipt=JSON.parse(e.receipt);
+  const m=Object.entries(mediaIcons).find(([,v])=>title.startsWith(v.prefix));
+  return {...e,reason:purchaseTitle(title),icon:m?.[0]||(Object.hasOwn(productTypes,e.icon)?e.icon:"other")};
 }
+function filterBar(scope){
+  const f=settings[scope],items=scope==="shop"||scope==="products"?art:productTypes;
+  const options=(list,selected)=>Object.entries(list).map(([id,label])=>`<option value="${id}" ${selected===id?'selected':''}>${label}</option>`).join("");
+  const types={all:"Все типы",...Object.fromEntries(Object.entries(items).map(([id,v])=>[id,v[1]]))};
+  const sort={base:["history","orders"].includes(scope)?"Сначала новые":"По умолчанию",asc:"Сначала дешевле",desc:"Сначала дороже"};
+  return `<div class="refine" role="group" aria-label="Фильтры товаров" data-scope="${scope}">
+    <label class="choice-block">Тип товара<select data-field="type">${options(types,f.type)}</select></label>
+    <div class="choice-block"><span>Цена в баллах</span><div class="range">
+      <input aria-label="Цена от" inputmode="numeric" type="number" min="0" step="1" placeholder="От" value="${esc(f.min)}" data-field="min">
+      <span aria-hidden="true">–</span>
+      <input aria-label="Цена до" inputmode="numeric" type="number" min="0" step="1" placeholder="До" value="${esc(f.max)}" data-field="max">
+    </div></div>
+    <label class="choice-block">Сортировка<select data-field="sort">${options(sort,f.sort)}</select></label>
+    <button type="button" class="clear-filter" data-action="resetFilters" data-value="${scope}">${icon("X")}Сбросить</button>
+  </div>`
+}
+function filterRows(rows,f){
+  const from=f.min===""?0:Number(f.min),to=f.max===""?Infinity:Number(f.max);
+  if(from<0||to<0||!Number.isInteger(from)||(to!==Infinity&&!Number.isInteger(to)))
+    return {error:"Укажи целое количество баллов от нуля."};
+  if(from>to)return {error:"Минимальная цена больше максимальной."};
+  const costOf=p=>p.shopPrice??p.price??orderCost(p);
+  const selected=rows.filter(p=>(f.type==="all"||f.type===p.icon)&&costOf(p)>=from&&costOf(p)<=to);
+  if(["asc","desc"].includes(f.sort))selected.sort((a,b)=>(f.sort==="asc"?1:-1)*(costOf(a)-costOf(b)));
+  return {selected};
+}
+function noMatch(scope,msg){
+  return `<div class="panel empty compact">${icon("ListFilter")}<strong>${msg||"Нет совпадений"}</strong><button class="saved" data-action="resetFilters" data-value="${scope}">Сбросить фильтры</button></div>`
+}
+function showResults(scope){
+  const box=document.getElementById("results-"+scope);
+  if(box)box.innerHTML=results(scope);
+}
+function listenFilter(e){
+  const field=e.target.dataset?.field;
+  if(!["min","max","sort","type"].includes(field))return;
+  const scope=e.target.closest("[data-scope]")?.dataset.scope;
+  if(!scopes.includes(scope))return;
+  settings[scope][field]=e.target.value;
+  shown[scope]=24;showResults(scope);
+}
+document.addEventListener("input",listenFilter);
+document.addEventListener("change",listenFilter);
+function refine(scope){
+  return filterBar(scope)+`<div class="results" id="results-${scope}" aria-live="polite">${results(scope)}</div>`
+}
+function productRow(p){
+  return `<div class="record"><div class="type-icon ${p.icon}">${artIcon(p.icon)}</div><div class="entry-info"><strong>${esc(p.title)}</strong><div>${cost(p.price)}${p.active?"":" · Скрыт"}</div></div>
+  ${button("product","Pencil","Изменить","icon-btn",p.id)}${button("deleteProduct","Trash2","Удалить","icon-btn delete",p.id)}</div>`
+}
+function results(scope){
+  const history=scope==="history",orders=scope==="orders";
+  let items=orders||history?(state.orders||[]).filter(o=>history||orderView==="all"||o.orderStatus===orderView):state.products.filter(p=>scope==="products"||p.active);
+  if(scope==="shop"){
+    const promo=itemWith(state.deals,selectedDeal);
+    if(promo)items=items.filter(p=>winsFor(promo,p));
+    items=items.map(p=>({...p,shopPrice:bestQuote(p,1,state.deals,serverNow()).total}));
+  }
+  const {selected,error}=filterRows(items,settings[scope]);
+  if(error)return noMatch(scope,error);
+  if(!items.length){
+    const title=orders?(orderView==="pending"?"Нет покупок в ожидании":"В этом разделе пока пусто"):history?"Покупок пока нет":"Здесь пока нет товаров";
+    return `<div class="panel empty compact">${icon("PackageOpen")}<strong>${title}</strong>${(orders||history)&&role==="member"?'<a class="saved" href="?page=shop">В магазин</a>':""}</div>`;
+  }
+  if(!selected.length)return noMatch(scope);
+  const rows=selected.slice(0,shown[scope]);
+  const more=selected.length>rows.length?`<button class="secondary more" data-action="moreResults" data-value="${scope}">Показать ещё · ${selected.length-rows.length}</button>`:"";
+  if(scope==="shop")return '<div class="grid">'+rows.map(productCard).join("")+'</div>'+more;
+  if(scope==="products")return '<div class="filtered-products">'+rows.map(productRow).join("")+'</div>'+more;
+  if(history)return '<div class="panel entries">'+rows.map(entry).join("")+'</div>'+more;
+  return '<div class="order-list">'+rows.map(orderCard).join("")+'</div>'+more;
+}
+function orderButtons(o){
+  if(role!=="member"||o.orderStatus!=="pending"||!supportsOrders())return "";
+  return `<div class="order-actions"><button type="button" class="secondary refund-btn" data-action="refund" data-id="${o.id}">${icon("Undo")}Вернуть баллы</button><button type="button" class="primary" data-action="receive" data-id="${o.id}">${icon("Check")}Получено</button></div>`
+}
+function orderNote(o){
+  return o.comment?`<div class="order-note"><span>Комментарий к покупке</span><p>${esc(o.comment)}</p></div>`:"";
+}
+function orderCard(o){
+  return `<article class="panel order-card"><div class="order-main">
+   <div class="type-icon ${o.icon}">${icon(productTypes[o.icon][0])}</div>
+   <div class="order-name"><h3>${esc(o.reason)}</h3><div class="order-meta">№${o.id} · ${dateTime(o.created)}</div></div>
+   <strong class="order-price">${cost(orderCost(o))}</strong></div>
+   ${saleInfo(o)}${orderNote(o)}
+   <div class="order-bottom"><div class="status-wrap">${formatStatus(o)}
+   ${o.closed?'<time>'+dateTime(o.closed)+'</time>':o.legacy?'<span>До обновления статус не отмечался</span>':""}</div>${orderButtons(o)}</div></article>`;
+}
+function ordersPage(){
+  const h=role==="admin"?"Активные покупки":"Мои покупки";
+  const title=`<div class="heading"><h1>${h}</h1>${balanceChip()}</div>`;
+  if(!supportsOrders())return title+updateMsg();
+  const list=state.orders||[];
+  const statuses=["pending","received","refunded","all"].map(id=>[id,orderStatusText[id]+' <span>'+list.filter(o=>id==="all"||o.orderStatus===id).length+'</span>']);
+  return title+tabs(statuses,orderView,"orderView")+refine("orders");
+}
+function findOrder(id){
+  return state.orders?.find(x=>x.id===id)||state.entries.find(e=>e.kind==="buy"&&e.id===id)||(recentOrder?.id===id?recentOrder:null)
+}
+function closeOrderPrompt(action,o){
+  if(role!=="member"||!o||o.orderStatus!=="pending")return;
+  const refund=action==="refund",amount=orderCost(o);
+  const info=refund?refundInfo(o):
+    '<p class="muted">Подтверди, что покупка уже у тебя. После этого вернуть баллы за неё будет нельзя.</p>';
+  if(dialog.open)dialog.close();
+  modal(action,refund?"Вернуть баллы?":"Покупка получена?",`<div class="purchase"><div class="type-icon ${o.icon}">${icon(productTypes[o.icon][0])}</div><strong>${esc(o.reason)}</strong></div>${info}`,refund?"Вернуть баллы":"Подтвердить",false,o.id);
+}
+function bought(o){
+  recentOrder=o;
+  dialog.innerHTML=`<div class="success-box"><div class="row"><h2 id="modalTitle">Покупка оформлена</h2>${button("close","X","Закрыть")}</div>
+   <div class="purchase"><div class="type-icon ${o.icon}">${icon(productTypes[o.icon][0])}</div><strong>${esc(o.reason)}</strong></div>
+   <div class="row line"><span>Списано</span><b>${cost(orderCost(o))}</b></div>${saleInfo(o)}${orderNote(o)}
+   <p class="muted">Пока покупка не отмечена как полученная, можно вернуть баллы.</p>
+   ${orderButtons(o)}<a href="?page=orders" class="saved">Открыть мои покупки</a></div>`;
+  dialog.setAttribute("aria-labelledby","modalTitle");dialog.showModal();
+}
+function editReason(e){
+  if(role!=="admin"||!supportsOrders()||!e||!["add","remove"].includes(e.kind))return;
+  const current=e.reason===plain[e.kind]?"":e.reason;
+  modal("editReason","Изменить подпись",`<div class="row line"><span>${labels[e.kind]}</span><b>${signed(e.amount)}</b></div>
+    <label class="field">Подпись к операции<input name="reason" maxlength="140" value="${esc(current)}" placeholder="Без подписи" autocomplete="off"></label><p class="privacy">Сумма и дата останутся прежними.</p>`,"Сохранить",false,e.id);
+  dialog.querySelector("input").focus()
+}
+
+
+function head(){
+  const nav=[["home","?page=home","Wallet","Баланс"],["shop","?page=shop","ShoppingBag","Магазин"],
+    ["orders","?page=orders","Checkout",role==="admin"?"Активные покупки":"Мои покупки"]];
+  if(role==="admin")nav.push(["admin","?page=admin","SlidersHorizontal","Управление"]);
+  else nav.push(["cards","?page=cards","Card","Карты"]);
+  return `<header><div class="container top"><a href="?page=home" aria-label="Копилка, главная">${logo}</a><nav class="${role}">
+    ${nav.map(([id,href,i,label])=>`<a href="${href}" aria-label="${label}" ${page===id?'aria-current="page"':""}>${icon(i)}
+      ${id==="orders"?'<span class="long-name">'+label+'</span><span class="short-name">Покупки</span>':label}
+      ${id==="orders"&&state.pending?'<span class="count">'+state.pending+'</span>':""}</a>`).join("")}</nav>
+    <div class="profile">${icon(role==="admin"?"ShieldCheck":"UserRound")}<span>${names[role]}</span>${button("exit","LogOut","Выйти")}</div></div></header>`;
+}
+function entry(e){
+  const edit=role==="admin"&&supportsOrders()&&["add","remove"].includes(e.kind);
+  const order=e.kind==="buy"&&e.orderStatus;
+  const meta=(e.reason===labels[e.kind]?"":labels[e.kind]+" · ")+dateTime(e.created);
+  return `<article class="entry ${e.kind}"><div class="entry-line"><div class="type-icon">${icon(signs[e.kind])}</div>
+   <div class="entry-info"><strong>${esc(e.reason)}</strong><div>${meta}</div></div>
+   <b>${signed(e.amount)}</b>${edit?button("editReason","Pencil","Изменить подпись","icon-btn edit-tx",e.id):""}</div>
+   ${saleInfo(e)}${order?`<div class="entry-order">${e.comment?'<p class="history-note">'+esc(e.comment)+'</p>':""}<div class="order-bottom">${formatStatus(e)}${orderButtons(e)}</div></div>`:""}</article>`;
+}
+function historySection(){
+  const content=filter==="buy"&&supportsOrders()?refine("history"):
+  (state.entries.length?'<div class="panel entries">'+state.entries.map(entry).join("")+'</div>':
+    `<div class="panel empty">${icon("History")}<strong>${filter==="all"?"Операций пока нет":"Здесь пока пусто"}</strong><p>${filter==="all"?"Здесь появятся начисления, списания и покупки.":"За всё время нет операций этого типа."}</p></div>`)
+    +(state.more?'<button class="secondary more" data-action="more">Показать ещё</button>':"");
+  return `<section class="history"><div class="heading"><h2>История операций</h2>
+    ${tabs([["all","Все"],["add","Начисления"],["remove","Списания"],["buy","Покупки"],...(supportsOrders()?[["refund","Возвраты"]]:[])],filter,"filter")}</div>${content}</section>`;
+}
+function home(){
+  return exportBar()+(!storeReady()?noStore():"")+`<div class="overview ${role}">${summary()}${role==="admin"?adjust():""}</div>`+walletBar()+historySection();
+}
+// Shared by the shop and Worker. All amounts are integer points.
+function foldTitle(s){return s.normalize("NFC").toLowerCase().replace(/ё/g,"е").replace(/\s+/g," ").trim()}
+function dealMatches(d,p){
+  if(d.scope==="all")return true;
+  if(d.scope==="items")return d.targets.includes(p.id);
+  if(d.scope==="types")return d.targets.includes(p.icon);
+  return d.scope==="name"&&!!d.needle&&foldTitle(p.title).includes(foldTitle(d.needle));
+}
+function dealStage(d,time){
+  if(!d.enabled)return "off";
+  if(d.ends&&time>=d.ends)return "ended";
+  if(d.starts>time)return "future";
+  if(d.cap&&d.used>=d.cap)return "used";
+  return "live"
+}
+function cardStage(c,time){
+  return c.expires&&time>=c.expires?"ended":!c.enabled?"off":"live"
+}
+function bestQuote(p,qty,deals,time){
+  const base=p.price*qty;
+  let total=base,deal=null,free=0;
+  for(const d of deals){
+    if(dealStage(d,time)!=="live"||!dealMatches(d,p))continue;
+    let sum=base,gifts=0;
+    if(d.mode==="percent")sum=Math.round(p.price*(100-d.value)/100)*qty;
+    if(d.mode==="minus")sum=Math.max(0,p.price-d.value)*qty;
+    if(d.mode==="fixed")sum=Math.min(p.price,d.value)*qty;
+    if(d.mode==="bundle"){
+      gifts=Math.floor(qty/(d.paid+d.gift))*d.gift;
+      sum=(qty-gifts)*p.price;
+    }
+    if(sum<total||(sum===total&&sum<base&&((+d.featured)>(+deal.featured)||(d.featured===deal.featured&&d.id>deal.id)))){
+      total=sum;deal=d;free=gifts;
+    }
+  }
+  return {base,total,qty,free,unit:p.price,saving:base-total,dealId:deal?.id||0,dealName:deal?.title||"",dealRev:deal?.rev||0};
+}
+
+
+
+glyphs.Card=svg('<rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M2 10h20M6 15h3"/>');
+glyphs.Tag=svg('<path d="M3 4.8v6.4a2 2 0 0 0 .6 1.4l8.1 8.1a2 2 0 0 0 2.8 0l6.2-6.2a2 2 0 0 0 0-2.8l-8-8A2.3 2.3 0 0 0 11 3H4.8A1.8 1.8 0 0 0 3 4.8Z"/><circle cx="8" cy="8" r="1.35"/>');
+glyphs.Pause=svg('<path stroke-width="4" d="M8 5v14M16 5v14"/>');
+glyphs.Resume=svg('<path d="M6 4.5v15l13-7.5Z"/>');
+glyphs.Arrow=svg('<path d="M4 12h16m-6-6 6 6-6 6"/>');
+glyphs.Heart=svg('<path d="M20 5c-2.5-2.5-6-2.2-8 1.1C10 2.8 6.5 2.5 4 5c-3 3-2 6.6.4 9L12 21l7.6-7c2.4-2.4 3.4-6 .4-9Z"/>');
+const storeReady=()=>state?.storeVersion===4;
+let clockDiff=0, boundaryTimer=0,selectedDeal=0,dealTab="all",activePay=null;
+const serverNow=()=>Date.now()+clockDiff;
+const zone=5*3600000;
+function toStamp(v){
+  if(!v)return 0;
+  const t=Date.parse(v+"+05:00");
+  if(!Number.isFinite(t)||t<0)throw Error("Проверь дату и время.");
+  return t;
+}
+const dateInput=t=>t?new Date(t+zone).toISOString().slice(0,16):"";
+function displayDate(t){
+  return new Date(t+zone).toLocaleString('ru-RU',{timeZone:"UTC",day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})
+}
+function timeLeft(t){
+  const sec=Math.max(0,Math.ceil((t-serverNow())/1000)),pad=v=>String(v).padStart(2,"0");
+  if(!sec)return "Завершено";
+  const days=Math.floor(sec/86400);
+  return (days?days+" д. ":"")+pad(Math.floor(sec/3600)%24)+":"+pad(Math.floor(sec/60)%60)+":"+pad(sec%60)
+}
+function timeTag(t){
+  return t?`<span class="timer" title="До ${displayDate(t)} (UTC+5)">${icon("Clock3")}<span data-expires="${t}">${timeLeft(t)}</span></span>`:"";
+}
+const skinInfo={pink:["Роза","Heart"],violet:["Сирень","Star"],mint:["Мята","Gift"],honey:["Мёд","Coins"]};
+const stageLabels={off:"На паузе",live:"Действует",future:"Запланировано",ended:"Срок истёк",used:"Лимит исчерпан"};
+const cardUrl=()=>role==="admin"?"?page=admin&section=cards":"?page=cards";
+const badge=x=>`<span class="state-tag ${x}">${stageLabels[x]}</span>`;
+const walletTotal=()=>state.cards.filter(c=>cardStage(c,serverNow())==="live").reduce((a,c)=>a+c.balance,0);
+const itemWith=(array,id)=>array.find(o=>o.id===Number(id));
+function walletBar(){
+  if(!storeReady()||(!state.cards.length&&role!=="admin"))return "";
+  const count=state.deals.filter(d=>dealStage(d,serverNow())==="live").length;
+  return `<div class="wallet-bar">
+    <a class="bar-link" href="${cardUrl()}">${icon("Card")}<span>Бонусные карты</span><strong>${cost(walletTotal())}</strong>${icon("Arrow")}</a>
+    ${role==="admin"?'<a class="bar-link" href="?page=admin&section=deals">'+icon("Tag")+'<span>Акции и скидки</span><strong>'+count+' '+({one:'активная',few:'активные',many:'активных'}[new Intl.PluralRules('ru').select(count)]||'активных')+'</strong>'+icon("Arrow")+'</a>':""}</div>`;
+}
+const dayField=(name,label,value,ph)=>`<label class="field">${label}<input name="${name}" type="datetime-local" value="${dateInput(value)}" min="2020-01-01T00:00" max="2100-12-31T23:59">${ph?'<small>'+ph+'</small>':""}</label>`;
+const numField=(name,label,v,min=0,max=1000000,req=true,ph="0")=>`<label class="field">${label}<input type="number" inputmode="numeric" name="${name}" step="1" min="${min}" max="${max}" placeholder="${ph}" ${req?"required":""} value="${esc(v??"")}"></label>`;
+const checkField=(name,label,value)=>`<label class="check"><input type="checkbox" name="${name}" ${value?"checked":""}>${label}</label>`;
+const noteField=(name,label,limit,value="",ph="Необязательно")=>`<label class="field">${label}<input name="${name}" placeholder="${ph}" maxlength="${limit}" value="${esc(value)}"></label>`;
+const noStore=()=>'<section class="panel upgrade">'+icon("CircleAlert")+'<div><strong>Обновление магазина</strong><p class="muted">'+(role==="admin"?"Добавь последнюю версию Worker-update.txt в конец worker.js и нажми Deploy.":"Бонусные карты и скидки появятся после обновления магазина администратором.")+'</p></div><button type="button" class="secondary" data-action="reload">Обновить</button></section>';
+const cardNo=c=>String(c.id).padStart(4,"0");
+function walletPage(){
+  const title=role==="admin"?"Бонусные карты":"Мои карты";
+  const header=`<div class="heading">${role==="admin"?"<h2>"+title+"</h2>":"<h1>"+title+"</h1>"}${role==="admin"?'<button class="primary" data-action="card">'+icon("Plus")+'Выдать карту</button>':balanceChip()}</div>`;
+  if(!storeReady())return noStore();
+  const intro=role==="admin"?"Все выданные карты доступны одному игроку. Пополнение карты не меняет основной баланс.":"Выбери карту при покупке. Остаток стоимости спишется с основного баланса.";
+  return header+`<p class="muted wallet-intro">${intro}</p>`+(!state.cards.length?
+    `<div class="panel empty">${icon("Card")}<strong>Карт пока нет</strong><p>${role==="admin"?"Задай название, начальную сумму и срок действия первой карты.":"Здесь появятся карты, которые выдаст администратор."}</p></div>`:
+    '<div class="wallet-grid">'+state.cards.map(c=>{
+      const stage=cardStage(c,serverNow());
+      return `<article class="panel wallet-item"><div class="plastic skin-${c.skin}">
+        <div class="row"><span>${icon("Card")} Копилка</span><span>№ ${cardNo(c)}</span></div>
+        <div class="watermark">${icon(skinInfo[c.skin][1])}</div>
+        <h3>${esc(c.name)}</h3><strong>${cost(c.balance)}</strong>
+        <div class="card-until">${c.expires?"До "+displayDate(c.expires)+" (UTC+5)":"Без срока действия"}</div>
+      </div>
+      <div class="row card-line">${badge(stage)}<button class="saved" data-action="cardHistory" data-id="${c.id}">${icon("History")}История</button></div>
+      ${role==="admin"?`<div class="row wallet-buttons"><button class="secondary" data-action="card" data-id="${c.id}">Изменить</button>
+      <button class="primary" data-action="topup" data-id="${c.id}" ${stage!=="live"?"disabled":""}>${icon("Plus")}Пополнить</button></div>`:
+      stage==="live"&&c.balance>0?`<a class="secondary use-card" href="?page=shop&card=${c.id}">В магазин ${icon("Arrow")}</a>`:""}</article>`
+    }).join("")+'</div>');
+}
+function cardModal(c){
+  const skins=Object.entries(skinInfo).map(([id,[label,ic]])=>`<label><input type="radio" name="skin" value="${id}" ${(c?.skin||"pink")===id?"checked":""}><span class="skin-${id}">${icon(ic)}${label}</span></label>`).join("");
+  modal("card",c?"Изменить карту":"Новая карта",
+    textField("name","Название",42,"Например, Подарок",c?.name)+
+    `<div class="field">Оформление<div class="skins">${skins}</div></div>`+
+    (c?`<div class="row line"><span>Остаток</span><b>${cost(c.balance)}</b></div>`:numField("amount","Начальный баланс",100))+
+    dayField("expires","Действует до · UTC+5",c?.expires,"Оставь пустым для бессрочной карты.")+
+    (c?checkField("enabled","Разрешить оплату картой",c.enabled):"")+
+    '<p class="privacy">После окончания срока баллы сохранятся на карте. Срок можно продлить.</p>',
+    c?"Сохранить":"Выдать карту",false,c?.id)
+}
+function topupModal(c){
+  modal("topup","Пополнить карту",`<div class="row line card-total"><strong>${esc(c.name)}</strong><b>${cost(c.balance)}</b></div>`+
+   numField("amount","Начислить баллов","",1)+
+   '<div class="sums">'+[10,50,100,500,1000].map(n=>`<button type="button" data-action="topValue" data-value="${n}">+${n}</button>`).join("")+'</div>'+
+   noteField("note","Подпись",140)+'<p id="new-total" class="privacy" aria-live="polite"></p>',"Пополнить",false,c.id)
+}
+async function cardLog(c,cursor=0){
+  const {items,more}=await api("cardHistory",{id:c.id,cursor});
+  if(!cursor){
+    dialog.innerHTML=`<div class="success-box"><div class="row"><h2 id="modalTitle">История карты</h2>${button("close","X","Закрыть")}</div>
+      <div class="row line card-total"><span>${esc(c.name)}</span><b>${cost(c.balance)}</b></div><div id="movements"></div></div>`;
+    dialog.setAttribute("aria-labelledby","modalTitle");dialog.showModal()
+  }else if(!dialog.open)return;
+  const log=$("#movements",dialog);
+  $("[data-action=cardMore]",log)?.remove();
+  log.insertAdjacentHTML("beforeend",items.map(m=>`<div class="move"><div><strong>${esc(purchaseTitle(m.note))}</strong><div class="order-meta">${({issue:"Выдача",topup:"Пополнение",spend:"Покупка",refund:"Возврат"})[m.kind]}${m.entry?' №'+m.entry:''} · ${dateTime(m.created)}</div></div><b class="${m.amount<0?"debit":"credit"}">${signed(m.amount)}</b></div>`).join("")+(more?`<button type="button" class="secondary more" data-action="cardMore" data-id="${c.id}" data-value="${items.at(-1).id}">Ещё</button>`:""))
+}
+
+
+
+const modes={percent:"Скидка в процентах",minus:"Скидка в баллах",fixed:"Специальная цена",bundle:"Набор с подарком"};
+const scopeNames={all:"Все товары",items:"Отдельные товары",types:"Категории",name:"Часть названия"};
+const optionsFor=(dict,v)=>Object.entries(dict).map(([id,label])=>`<option value="${id}" ${v===id?"selected":""}>${label}</option>`).join("");
+function bundleTitle(d){
+  return d.paid===2&&d.gift===1?"1+1=3":d.paid+" + "+d.gift+" в подарок"
+}
+function dealTitle(d){
+  if(d.mode==="bundle")return bundleTitle(d);
+  if(d.mode==="percent")return "−"+d.value+"%";
+  if(d.mode==="fixed")return "По "+cost(d.value);
+  return "−"+cost(d.value)
+}
+function ruleText(d){
+  if(d.scope==="types")return d.targets.map(x=>art[x]?.[1]||"Другое").join(", ");
+  if(d.scope==="name")return "В названии «"+d.needle+"»";
+  if(d.scope==="items")return d.targets.map(id=>itemWith(state.products,id)?.title||"Удалённый товар").join(", ");
+  return "Все товары";
+}
+const scheduleText=d=>(d.starts?"С "+displayDate(d.starts):"Без даты начала")+(d.ends?" до "+displayDate(d.ends):" · без окончания")+(d.starts||d.ends?" (UTC+5)":"");
+function actualMatch(d,p){
+  if(!dealMatches(d,p))return false;
+  if(d.mode==="percent")return Math.round(p.price*(100-d.value)/100)<p.price;
+  return d.mode!=="fixed"||d.value<p.price;
+}
+function dealsPage(){
+  if(!storeReady())return noStore();
+  const stages=[["all","Все"],["live","Активные"],["future","Будущие"],["off","Пауза"],["past","Завершённые"]];
+  const now=serverNow();
+  const shownDeals=state.deals.filter(d=>dealTab==="all"||dealStage(d,now)===dealTab||dealTab==="past"&&["ended","used"].includes(dealStage(d,now)));
+  return `<div class="heading"><h2>Акции и скидки</h2><button class="primary" data-action="deal">${icon("Plus")}Создать акцию</button></div>
+    <p class="muted wallet-intro">При покупке действует самая выгодная акция для выбранного количества. Цена округляется до целых баллов за штуку.</p>
+    ${tabs(stages,dealTab,"dealTab")}
+    <div class="deal-list">${shownDeals.length?shownDeals.map(d=>{
+      const n=state.products.filter(p=>p.active&&actualMatch(d,p)).length;
+      const shadowed=d.featured&&n&&dealStage(d,now)==="live"&&!state.products.some(p=>p.active&&winsFor(d,p,now));
+      return `<article class="panel deal-row">
+       <div class="deal-summary">
+        <div class="promo-value">${dealTitle(d)}</div>
+        <div class="deal-content"><div class="deal-main"><h3>${esc(d.title)}</h3>${badge(dealStage(d,now))}${d.featured?'<span class="spot-star">'+icon("Star")+' Спецпредложение</span>':""}</div>
+         ${d.description?'<p>'+esc(d.description)+'</p>':""}
+         <p class="deal-target">${esc(ruleText(d))} · Подходит товаров: ${n}</p>
+         ${shadowed?'<p class="overlap">На все подходящие товары есть более выгодное или равное предложение. Баннер появится, когда эта акция станет лучшей.</p>':""}
+         <div class="meta-pair"><span>${icon("Clock3")}${scheduleText(d)}</span><span>${icon("ReceiptText")}Покупок: ${d.used}${d.cap?" из "+d.cap:""}</span></div>
+        </div>
+       </div>
+       <div class="deal-actions">
+        <button class="secondary" data-action="deal" data-id="${d.id}">${icon("Pencil")}Изменить</button>
+        <button class="secondary" data-action="toggleDeal" data-id="${d.id}">${icon(d.enabled?"Pause":"Resume")}${d.enabled?"Пауза":"Включить"}</button>
+        ${button("duplicateDeal","Plus","Создать копию","icon-btn",d.id)}${button("deleteDeal","Trash2","Удалить акцию","icon-btn delete",d.id)}
+       </div>
+      </article>`
+    }).join(""):`<div class="panel empty">${icon("Tag")}<strong>${state.deals.length?"Здесь пока пусто":"Акций пока нет"}</strong><p>Создай скидку или предложи три товара по цене двух.</p></div>`}</div>`
+}
+function dealModal(d,duplicate=false){
+  const editing=d&&!duplicate;
+  const mode=d?.mode||"percent",scope=d?.scope||"all";
+  const pick=(name,id,label,ic,suffix="")=>`<label><input type="checkbox" name="${name}" value="${id}" ${d?.targets.includes(id)?"checked":""}>${artIcon(ic)}<span>${esc(label)}</span>${suffix?'<small>'+suffix+'</small>':""}</label>`;
+  const goods=state.products.map(p=>pick("items",p.id,p.title,p.icon,cost(p.price)+(p.active?"":" · Скрыт"))).join("");
+  const cats=Object.entries(art).map(([k,[,label]])=>pick("types",k,label,k)).join("");
+  const form=`<div class="deal-fields">
+    ${textField("title","Название акции",60,"Например, «Счастливые выходные»",duplicate?(d.title+" · копия").slice(0,60):d?.title)}
+    ${noteField("description","Описание",180,d?.description)}
+    <div class="deal-rule">
+     <label class="field">Вид акции<select name="mode">${optionsFor(modes,mode)}</select></label>
+     <div data-kind="discount">${numField("value",'<span id="value-label">Скидка, %</span>',d?.value||20,1,1000000)}</div>
+     <div data-kind="bundle">
+      <div class="double">${numField("paid","Оплатить, шт.",d?.paid||2,1,50)}${numField("gift","В подарок, шт.",d?.gift||1,1,49)}</div>
+     </div>
+    </div>
+    <p id="rule-hint" class="privacy"></p>
+    <label class="field">Для каких товаров<select name="scope">${optionsFor(scopeNames,scope)}</select></label>
+    <div data-target="items"><div class="target-choices">${goods||'<p class="muted">Сначала добавь товары в магазин.</p>'}</div></div>
+    <div data-target="types"><div class="target-choices type-grid">${cats}</div></div>
+    <div data-target="name">${noteField("needle","Название содержит",70,d?.needle,"Например, фото")}<p class="privacy">Регистр и различия между «е» и «ё» не учитываются. Подходящие новые товары тоже участвуют.</p></div>
+    <div id="scope-preview" aria-live="polite"></div>
+    <div class="schedule-head">Период действия <small>UTC+5</small></div>
+    <div class="double">${dayField("starts","Начало",duplicate?0:d?.starts,"Пусто — сразу") }${dayField("ends","Окончание",duplicate?0:d?.ends,"Пусто — бессрочно")}</div>
+    <div class="durations">${[[1,"1 час"],[24,"24 часа"],[72,"3 дня"],[168,"Неделя"],[0,"Без срока"]].map(([n,title])=>`<button type="button" data-action="duration" data-value="${n}">${title}</button>`).join("")}</div>
+    ${numField("cap","Лимит покупок по акции",d?.cap||"",1,1000000,false,"Без ограничения")}
+    <p class="privacy">Одна покупка считается за одно применение независимо от количества. При возврате лимит восстанавливается.</p>
+    ${checkField("featured","Показать спецпредложение вверху магазина",d?.featured??true)}
+    ${checkField("enabled","Акция включена",duplicate?false:d?.enabled??true)}
+  </div>`;
+  modal("deal",editing?"Изменить акцию":"Новая акция",form,editing?"Сохранить":"Создать",false,editing?d.id:0);
+  syncDealForm($("#deal",dialog));dialog.scrollTop=0
+}
+function readDeal(form){
+  const e=form.elements;
+  const mode=e.mode.value,scope=e.scope.value;
+  return {mode,scope,title:e.title.value.trim(),description:e.description.value.trim(),
+    value:mode==="bundle"?0:Number(e.value.value),paid:Number(e.paid.value),gift:Number(e.gift.value),
+    targets:scope==="items"||scope==="types"?$$('input[name="'+scope+'"]:checked',form).map(el=>scope==="items"?Number(el.value):el.value):[],
+    needle:e.needle.value.trim(),starts:toStamp(e.starts.value),ends:toStamp(e.ends.value),cap:Number(e.cap.value),
+    enabled:e.enabled.checked,featured:e.featured.checked}
+}
+function syncDealForm(form){
+  const e=form.elements;
+  const bundle=e.mode.value==="bundle";
+  for(const block of $$("[data-kind],[data-target]",form)){
+    block.hidden=block.dataset.kind?((block.dataset.kind==="bundle")!==bundle):block.dataset.target!==e.scope.value;
+    for(const input of $$("input",block))input.disabled=block.hidden;
+  }
+  e.value.max=e.mode.value==="percent"?100:1000000;
+  $("#value-label",form).textContent=({percent:"Скидка, %",minus:"Скидка, баллов",fixed:"Цена за штуку"})[e.mode.value]||"Значение";
+  $("#rule-hint",form).textContent=bundle
+    ?"Подарок — тот же товар. Например, если оплатить 2 и получить 1 в подарок, комплект из трёх обойдётся по цене двух. Правило повторяется для каждого полного комплекта."
+    :"Скидки не складываются. Если подходят несколько акций, игрок получит лучшую цену.";
+  const dest=$("#scope-preview",form);
+  try{
+    const d=readDeal(form);
+    if(d.ends&&d.starts>=d.ends){dest.textContent="Окончание должно быть позже начала.";return}
+    if(d.scope==="name"&&!d.needle){dest.textContent="Введи часть названия для поиска товаров.";return}
+    if(["types","items"].includes(d.scope)&&!d.targets.length){dest.textContent="Выбери хотя бы один вариант.";return}
+    const goods=state.products.filter(p=>p.active&&actualMatch(d,p));
+    const qty=bundle?d.paid+d.gift:1;
+    if(!goods.length){dest.textContent="Сейчас в магазине нет подходящих товаров.";return}
+    if(!qty||!form.elements.mode.value||(!bundle&&(!d.value||d.value>+e.value.max))||(bundle&&(!d.paid||!d.gift))){dest.textContent="Проверь условия акции.";return}
+    const example=goods[0],preview=bestQuote(example,qty,[{...d,id:1,enabled:true,starts:0,ends:0,cap:0}],serverNow());
+    dest.innerHTML=`<strong>${dealTitle(d)} · Подходит товаров: ${goods.length}</strong><span>${esc(example.title)}${qty>1?" × "+qty:""} · <s>${fmt(preview.base)}</s> → ${cost(preview.total)}</span>`
+  }catch{dest.textContent="Проверь период действия."}
+}
+function checkedDeal(form){
+  const d=readDeal(form);
+  if(!d.title)throw Error("Укажи название акции.");
+  if(d.ends&&d.ends<=(d.starts||0))throw Error("Окончание должно быть позже начала.");
+  if(d.ends&&d.ends<=serverNow()&&!Number(form.dataset.id))throw Error("Выбери окончание в будущем.");
+  if(d.scope==="name"&&!d.needle)throw Error("Введи часть названия.");
+  if(["items","types"].includes(d.scope)&&!d.targets.length)throw Error("Выбери товары или категории.");
+  return d;
+}
+
+
+
+const availableOffers=(p)=>state.deals.filter(d=>dealStage(d,serverNow())==="live"&&actualMatch(d,p));
+function flagsFor(p){
+  const single=bestQuote(p,1,state.deals,serverNow());
+  const batches=[];
+  for(const d of availableOffers(p)){
+    if(d.mode!=="bundle")continue;
+    const count=d.paid+d.gift;
+    const pack=bestQuote(p,count,state.deals,serverNow());
+    if(pack.dealId===d.id)batches.push({d,pack})
+  }
+  batches.sort((a,b)=>a.pack.qty-b.pack.qty);
+  return {single,batches}
+}
+function winsFor(d,p,now=serverNow()){
+  if(!actualMatch(d,p)||dealStage(d,now)!=="live")return false;
+  const qty=d.mode==="bundle"?d.paid+d.gift:1;
+  return bestQuote(p,qty,state.deals,now).dealId===d.id;
+}
+function spotlight(){
+  const now=serverNow();
+  const specials=state.deals.filter(d=>d.featured&&dealStage(d,now)==="live")
+    .map(d=>({d,target:state.products.filter(p=>p.active&&winsFor(d,p,now))})).filter(s=>s.target.length);
+  if(!specials.length)return "";
+  return `<section class="specials" aria-label="Специальные предложения">${specials.map(({d,target},i)=>{
+    const coverage=target.length===1?target[0].title:d.scope==="items"?"На выбранные товары":ruleText(d);
+    const summary=d.mode==="bundle"?"Оплати "+d.paid+" шт. и получи ещё "+d.gift+" в подарок. "+coverage:coverage;
+    return `<article class="feature feat-${i%3}">
+      <div class="feature-head"><span>${icon("Star")} Спецпредложение</span>${d.ends?timeTag(d.ends):""}</div>
+      <h2>${esc(d.title)}</h2>
+      <div class="feature-copy"><strong>${dealTitle(d)}</strong><p>${esc(summary)}</p></div>
+      ${d.description?'<p class="feature-desc">'+esc(d.description)+'</p>':""}
+      <div class="feature-foot"><button type="button" data-action="focusDeal" data-id="${d.id}">${selectedDeal===d.id?"Все товары":"Смотреть товары"} ${icon("Arrow")}</button>
+        ${d.cap?'<span>Осталось покупок: '+(d.cap-d.used)+'</span>':""}${d.ends?'<span>До '+displayDate(d.ends)+' · UTC+5</span>':""}</div>
+    </article>`
+  }).join("")}</section>`
+}
+function productCard(p){
+  const {single,batches}=flagsFor(p);
+  const d=itemWith(state.deals,single.dealId);
+  const bundle=batches.find(b=>b.d.id===selectedDeal)||batches[0];
+  return `<article class="panel item">
+    <div class="product-art ${p.icon}">${artIcon(p.icon)}${d||bundle?'<span class="discount-pin">'+dealTitle(d||bundle.d)+'</span>':""}</div>
+    <h3>${esc(p.title)}</h3>
+    ${bundle?`<button type="button" class="bundle-choice" data-action="${role==="admin"?"product":"bundleBuy"}" data-value="${bundle.pack.qty}" data-id="${p.id}">${icon("Gift")} ${bundle.pack.qty} шт. за ${cost(bundle.pack.total)} ${icon("Arrow")}</button>`:""}
+    <div class="row"><div class="unit-price">${d?'<s>'+fmt(p.price)+'</s>':""}<strong>${cost(single.total)}</strong></div>
+    <button class="${role==="admin"?"secondary":"primary"}" data-action="${role==="admin"?"product":"buy"}" data-id="${p.id}">${role==="admin"?"Изменить":"Купить"}</button></div></article>`;
+}
+function shop(){
+  const promo=itemWith(state.deals,selectedDeal);
+  if(!promo||!promo.featured||!state.products.some(p=>p.active&&winsFor(promo,p)))selectedDeal=0;
+  return `<div class="heading"><h1>Магазин</h1>${balanceChip()}</div>${!storeReady()?noStore():""}
+    ${spotlight()}
+    ${role==="admin"?'<div class="shop-tools"><a href="?page=admin&section=deals" class="secondary">'+icon("Tag")+'Акции</a><button class="primary" data-action="product">'+icon("Plus")+'Добавить товар</button></div>':state.cards.length?'<a class="shop-wallet" href="?page=cards">'+icon("Card")+' На картах <strong>'+cost(walletTotal())+'</strong>'+icon("Arrow")+'</a>':""}
+    ${selectedDeal?`<button class="selected-offer" type="button" data-action="focusDeal" data-id="${selectedDeal}">${esc(promo.title)} ${icon("X")}</button>`:""}
+    ${refine("shop")}`
+}
+const line=(label,v,cls="")=>`<div class="row line ${cls}"><span>${label}</span><b>${v}</b></div>`;
+const paymentCard=(id)=>state.cards.find(c=>c.id===Number(id));
+function purchase(p,qty=1){
+  if(!storeReady())return notify("Для оплаты сначала обнови Worker.");
+  const {batches}=flagsFor(p);
+  const preferred=new URLSearchParams(location.search).get("card");
+  const cards=state.cards.filter(c=>cardStage(c,serverNow())==="live"&&c.balance>0);
+  const picker=cards.length?`<label class="field">Бонусная карта<select name="cardId"><option value="0">Только основной баланс</option>${cards.map(c=>`<option value="${c.id}" ${c.id===Number(preferred)?"selected":""}>№ ${cardNo(c)} · ${esc(c.name)} · ${cost(c.balance)}</option>`).join("")}</select></label>
+    <div id="bonus-field" hidden><label class="field">Списать с карты<div class="card-input"><input type="number" name="bonus" min="0" step="1" inputmode="numeric" value="0"><button type="button" data-action="useMax">Максимум</button></div></label></div>`:"";
+  modal("buy","Подтверди покупку",`<div class="purchase"><div class="type-icon ${p.icon}">${artIcon(p.icon)}</div><strong>${esc(p.title)}</strong></div>
+    <div class="row qty-row"><label for="qty">Количество${batches.length?"<small>Вместе с подарком</small>":""}</label>
+     <div class="counter"><button type="button" data-action="qtyStep" data-value="-1" aria-label="Меньше">${icon("Minus")}</button>
+      <input id="qty" type="number" inputmode="numeric" min="1" max="99" value="${qty}" required name="qty">
+      <button type="button" data-action="qtyStep" data-value="1" aria-label="Больше">${icon("Plus")}</button></div></div>
+    ${batches.map(({d,pack})=>`<button class="pack-offer" type="button" data-action="pickQty" data-value="${pack.qty}">${icon("Gift")} ${bundleTitle(d)} · ${pack.qty} шт. за ${cost(pack.total)}</button>`).join("")}
+    ${availableOffers(p).length>1?'<p class="privacy">Применится одна акция с самой выгодной ценой для этого количества.</p>':""}
+    <div id="bill"></div>${picker}<div id="payment" aria-live="polite"></div>
+    <label class="field">Комментарий к покупке<textarea name="comment" maxlength="300" rows="2" placeholder="Необязательно"></textarea></label>
+    <p class="privacy">Комментарий увидит администратор.</p>`,"Купить",false,p.id);
+  activePay={auto:true,quote:null,expired:false};
+  syncPay($("#buy",dialog));dialog.scrollTop=0
+}
+function payData(form){
+  const p=itemWith(state.products,form.dataset.id),e=form.elements;
+  const qty=Number(e.qty.value);
+  if(!p||!Number.isInteger(qty)||qty<1||qty>99)throw Error("Выбери от 1 до 99 штук.");
+  const calc=bestQuote(p,qty,state.deals,serverNow());
+  const card=paymentCard(e.cardId?.value);
+  if(card&&cardStage(card,serverNow())!=="live")throw Error("Срок карты истёк. Выбери другой способ оплаты.");
+  const max=card?Math.min(card.balance,calc.total):0;
+  const bonus=activePay.auto?max:Math.min(Number(e.bonus?.value||0),max);
+  if(!Number.isSafeInteger(bonus)||bonus<0)throw Error("Введи целое число баллов.");
+  return {...calc,bonus,cardId:bonus?card.id:0,cardRev:bonus?card.rev:0,charge:calc.total-bonus,max}
+}
+function syncPay(form){
+  const pay=$("#payment",form),bill=$("#bill",form),e=form.elements,submit=$("button[type=submit]",form);
+  try{
+    const card=paymentCard(e.cardId?.value);
+    if(e.bonus){
+      $("#bonus-field",form).hidden=!card;
+      e.bonus.disabled=!card;
+    }
+    const q=payData(form);activePay.quote=q;
+    if(e.bonus){e.bonus.max=q.max;if(activePay.auto||Number(e.bonus.value)>q.max)e.bonus.value=q.bonus}
+    const deal=itemWith(state.deals,q.dealId);
+    bill.innerHTML=line(cost(q.unit)+" × "+q.qty,cost(q.base))+
+      (deal?line(esc(q.dealName)+(q.free?" · В подарок: "+q.free:""),"−"+fmt(q.saving),"discounted")+(deal.ends?timeTag(deal.ends):""):"")+
+      line("Итого",cost(q.total),"total-line");
+    pay.innerHTML=(card?line("Остаток на карте",cost(card.balance-q.bonus)):"")+
+      line("С основного баланса",cost(q.charge))+line("Баланс после покупки",cost(state.balance-q.charge))+
+      (state.balance-q.charge<0?'<p class="warning">После покупки баланс будет отрицательным.</p>':"");
+    for(const btn of $$(".pack-offer",form))btn.setAttribute("aria-pressed",String(Number(btn.dataset.value)===q.qty));
+    submit.textContent=q.total?"Купить за "+fmt(q.total):"Получить бесплатно";
+    submit.disabled=activePay.expired;
+  }catch(e){
+    activePay.quote=null;
+    bill.textContent="";pay.textContent=e.message;submit.disabled=true;
+  }
+}
+function saleInfo(o){
+  const r=o.receipt;
+  if(!r)return "";
+  const parts=[];
+  if(r.qty>1)parts.push(r.qty+" шт."+(r.free?" · "+r.free+" в подарок":""));
+  if(r.dealId)parts.push(esc(r.dealName)+" (−"+fmt(r.saving)+")");
+  if(r.bonus)parts.push("Карта «"+esc(r.cardName)+"» · "+cost(r.bonus));
+  if(r.bonus)parts.push("Баланс · "+cost(r.charge));
+  return parts.length?'<div class="sale-info">'+parts.map(x=>'<span>'+x+'</span>').join("")+'</div>':"";
+}
+function refundInfo(o){
+  const r=o.receipt;
+  return (r?.bonus?line("На карту «"+esc(r.cardName)+"»",cost(r.bonus)):"")+
+    line("На основной баланс",cost(Math.abs(o.amount)))+
+    line("Баланс после возврата",cost(state.balance+Math.abs(o.amount)))+
+    '<p class="muted">Покупка будет отменена целиком, включая подарки. Возврат возможен один раз.</p>'+
+    (r?.bonus&&cardStage(paymentCard(r.cardId)||{enabled:0},serverNow())!=="live"?'<p class="warning">Средства вернутся на неактивную карту. Администратор может возобновить её действие.</p>':"")
+}
+
+
+
+function storeClick(action,id,value,p){
+ const card=itemWith(state.cards,id),deal=itemWith(state.deals,id);
+ switch(action){
+  case "card":return cardModal(card);
+  case "topup":return topupModal(card);
+  case "topValue":{
+    const input=$("#topup input[name=amount]",dialog);input.value=value;
+    input.dispatchEvent(new Event("input",{bubbles:true}));return
+  }
+  case "cardHistory":case "cardMore":return cardLog(card,Number(value)||0);
+  case "deal":return dealModal(deal);
+  case "duplicateDeal":return dealModal(deal,true);
+  case "dealTab":dealTab=value;render();return;
+  case "duration":{
+    const form=$("#deal",dialog),e=form.elements;
+    const from=toStamp(e.starts.value)||serverNow();
+    e.ends.value=+value?dateInput(Math.ceil(from/60000)*60000+Number(value)*3600000):"";
+    syncDealForm(form);return
+  }
+  case "deleteDeal":
+    return modal("deleteDeal","Удалить акцию?",'<p class="muted">«'+esc(deal.title)+'» исчезнет из магазина. Оформленные покупки сохранят свою цену.</p>',"Удалить",true,deal.id);
+  case "toggleDeal":return toggleOffer(deal);
+  case "focusDeal":{
+    selectedDeal=selectedDeal===+id?0:+id;settings.shop=defaults();shown.shop=24;render();
+    if(selectedDeal)$(".selected-offer")?.scrollIntoView({block:"nearest"});return
+  }
+  case "bundleBuy":return purchase(p,Number(value));
+  case "qtyStep":case "pickQty":case "useMax":{
+    const form=$("#buy",dialog),e=form.elements;
+    if(action==="qtyStep")e.qty.value=Math.min(99,Math.max(1,Number(e.qty.value)+Number(value)));
+    if(action==="pickQty")e.qty.value=value;
+    if(action==="useMax")activePay.auto=true;
+    $(".error",form).textContent="";syncPay(form);return;
+  }
+ }
+}
+async function toggleOffer(deal){
+  try{
+    await api("toggleDeal",{id:deal.id,rev:deal.rev});
+    notify(deal.enabled?"Акция приостановлена":"Акция включена");
+  }finally{await refresh()}
+}
+function formChange(e){
+  const el=e.target,f=el.form;
+  if(!f)return;
+  if(f.id==="deal")syncDealForm(f);
+  if(f.id==="topup"){
+    const c=itemWith(state.cards,f.dataset.id);
+    $("#new-total",f).textContent="После пополнения на карте будет "+cost(c.balance+Number(f.elements.amount.value||0))+".";
+  }
+  if(f.id==="buy"&&el.name!=="comment"){
+    if(el.name==="bonus")activePay.auto=false;
+    if(el.name==="cardId")activePay.auto=true;
+    syncPay(f);
+  }
+}
+document.addEventListener("input",formChange);
+document.addEventListener("change",formChange);
+async function saveStore(action,form,values,id){
+  if(role!=="admin")throw Error("Только администратор может вносить изменения.");
+  const current=itemWith(action==="card"||action==="topup"?state.cards:state.deals,id);
+  let data={};
+  if(action==="card"){
+    data={name:values.name.trim(),skin:values.skin,expires:toStamp(values.expires),enabled:!!values.enabled,amount:Number(values.amount||0)};
+    if(!data.name)throw Error("Введи название карты.");
+    if(!id&&data.expires&&data.expires<=serverNow())throw Error("Выбери дату окончания в будущем.");
+  }
+  if(action==="topup")data={amount:Number(values.amount),note:values.note.trim()};
+  if(action==="deal")data=checkedDeal(form);
+  form.dataset.nonce ||= crypto.randomUUID();
+  await api(action,{...data,id,rev:current?.rev,nonce:form.dataset.nonce});
+  if(action==="deal")dealTab="all";
+  dialog.close();
+  notify(({card:id?"Карта обновлена":"Карта выдана",topup:"Карта пополнена",deal:"Акция сохранена",deleteDeal:"Акция удалена"})[action]);
+  try{await refresh()}catch{notify("Данные сохранены. Обнови страницу.")}
+}
+function configureClock(raw){
+  clockDiff=(raw.serverTime||Date.now())-Date.now();
+  clearTimeout(boundaryTimer);
+  if(!raw.nextChange)return;
+  const trigger=()=>{
+    if(!state||!token)return;
+    if(raw.nextChange>serverNow()){boundaryTimer=setTimeout(trigger,Math.min(raw.nextChange-serverNow()+50,2147480000));return}
+    if(working||dialog.open){
+      if(dialog.open&&$("#buy",dialog)&&activePay){
+        activePay.expired=true;
+        $("#buy .error",dialog).textContent="Условия магазина изменились. Открой покупку заново, чтобы проверить цену.";
+        $("#buy button[type=submit]",dialog).disabled=true;
+      }
+      boundaryTimer=setTimeout(trigger,900);return;
+    }
+    refresh().catch(()=>{boundaryTimer=setTimeout(trigger,5000)});
+  };
+  boundaryTimer=setTimeout(trigger,Math.min(Math.max(60,raw.nextChange-serverNow()+80),2147480000));
+}
+setInterval(()=>{
+  if(document.hidden)return;
+  for(const span of $$("[data-expires]"))span.textContent=timeLeft(Number(span.dataset.expires));
+},1000);
+
+
 function failure(e,form){
   const box=form?.isConnected?$(".error",form):$(".error",dialog.open?dialog:root);
   if(box)box.textContent=e.message;else notify(e.message);
@@ -848,7 +1913,20 @@ async function handle(buttonElement){
   const {action,id,value}=buttonElement.dataset;
   const p=state?.products.find(x=>x.id===+id);
   const preset=state?.presets.find(x=>x.id===+id);
+  if(["card","topup","topValue","cardHistory","cardMore","deal","duplicateDeal","dealTab","duration","deleteDeal","toggleDeal","focusDeal","bundleBuy","qtyStep","pickQty","useMax"].includes(action))return storeClick(action,id,value,p);
   if(action==="download")return exportPage();
+  if(action==="resetFilters"&&scopes.includes(value)){
+    settings[value]=defaults();shown[value]=24;
+    const bar=$('[data-scope="'+value+'"]');
+    if(bar)bar.outerHTML=filterBar(value);
+    showResults(value);return;
+  }
+  if(action==="moreResults"&&scopes.includes(value)){shown[value]+=24;showResults(value);return}
+  if(action==="orderView"&&Object.hasOwn(orderStatusText,value)){
+    orderView=value;shown.orders=24;render();return
+  }
+  if(action==="editReason")return editReason(state.entries.find(e=>e.id===+id));
+  if(action==="refund"||action==="receive")return closeOrderPrompt(action,findOrder(+id));
 
   if(action==="reload")return start();
   if(action==="close"){dialog.close();return}
@@ -861,11 +1939,15 @@ async function handle(buttonElement){
   }
   if(action==="role"){role=buttonElement.dataset.role;loginScreen();$("#pin").focus();return}
   if(action==="exit"){
-    try{await api("logout")}finally{reset();role="member";location.replace("?page=home")}return;
+    try{await api("logout")}finally{reset();role="admin";location.replace("?page=home")}return;
   }
   if(action==="filter"){const old=filter;filter=value;try{await refresh()}catch(e){filter=old;throw e}return}
   if(action==="more")return refresh(true);
-  if(action==="section"){section=value;await refresh();return}
+  if(action==="section"){
+    section=value;
+    const u=new URL(location.href);u.searchParams.set("section",section);history.replaceState(null,"",u.href);
+    render();await refresh();return
+  }
   if(["templates","kind","use","quick"].includes(action)){
     const form=$("#adjust");
     if(role!=="admin"||!form)return;
@@ -924,13 +2006,27 @@ document.addEventListener("submit",async e=>{
       }
       await api("pins",values);reset();loginScreen();notify("PIN-коды изменены. Войдите заново.");return
     }
+    if(["card","topup","deal","deleteDeal"].includes(action)){
+      await saveStore(action,form,values,id);return;
+    }
     const data={...values,id};
     if(action==="buy"){
       const p=state.products.find(x=>x.id===id);
-      data.title=p.storedTitle??p.title;data.price=p.price
+      data.title=p.storedTitle??p.title;data.price=p.price;
+      if(storeReady()){
+        if(!activePay||activePay.expired)throw Object.assign(Error("Условия изменились. Открой покупку заново."),{status:409});
+        const q=payData(form);
+        if(JSON.stringify(q)!==JSON.stringify(activePay.quote))throw Object.assign(Error("Условия изменились. Открой покупку заново."),{status:409});
+        Object.assign(data,{qty:q.qty,dealId:q.dealId,dealRev:q.dealRev,total:q.total,cardId:q.cardId,bonus:q.bonus,cardRev:q.cardRev});
+      }
     }
     if(action==="buy"){
       form.dataset.nonce ||= crypto.randomUUID();data.nonce=form.dataset.nonce;
+    }
+    if(action==="editReason"){
+      const original=state.entries.find(e=>e.id===id);
+      if(!original||role!=="admin")throw Error("Операция недоступна.");
+      data.previous=original.reason;
     }
     if(action==="adjust"){
       if(role!=="admin")throw Error("Доступ только для администратора.");
@@ -946,14 +2042,19 @@ document.addEventListener("submit",async e=>{
     if(action==="adjust"){
       for(const input of form.querySelectorAll("input"))input.readOnly=true;
     }
-    await api(action,data);
+    const saved=await api(action,data);
     if(dialog.open)dialog.close();
     if(action==="adjust"){form.reset();delete form.dataset.nonce;filter="all";updateQuick(form)}
-    notify(({adjust:kind==="add"?"Баллы начислены":"Баллы списаны",buy:"Покупка совершена",product:"Товар сохранён",preset:"Шаблон сохранён",deleteProduct:"Товар удалён",deletePreset:"Шаблон удалён"})[action]);
-    try{await refresh()}catch(error){if(error.status!==401)notify("Изменение сохранено. Обновите страницу.")}
+    if(action==="refund"||action==="receive")recentOrder=null;
+    if(action!=="buy")notify(({editReason:"Подпись обновлена",receive:"Получение подтверждено",refund:saved.changed===false?"Баллы уже возвращены":"Баллы возвращены",adjust:kind==="add"?"Баллы начислены":"Баллы списаны",buy:"Покупка совершена",product:"Товар сохранён",preset:"Шаблон сохранён",deleteProduct:"Товар удалён",deletePreset:"Шаблон удалён"})[action]);
+    try{await refresh()}catch(error){if(error.status!==401)notify("Изменение сохранено. Обнови страницу.")}
+    if(action==="buy"&&saved.order&&token)bought(parseOrder(saved.order));
+    else if(action==="buy"&&token)notify("Покупка совершена");
   }catch(err){
     if(action==="login"&&err.status===401){const input=$("#pin");input.value="";drawPin(input);input.focus()}
-    if(action==="buy"&&err.status===409){dialog.close();await refresh().catch(()=>{})}
+    if(["buy","refund","receive","editReason","deal","card","topup","deleteDeal"].includes(action)&&[404,409].includes(err.status)){
+      dialog.close();await refresh().catch(()=>{});notify(err.message);return
+    }
     failure(err,form);
   }finally{
     working=false;
@@ -964,11 +2065,12 @@ document.addEventListener("submit",async e=>{
   }
 });
 function sync(){
-  if(token&&state&&!working&&!dialog.open&&page!=="admin"&&!document.hidden)refresh(false,true).catch(()=>{});
+  if(token&&state&&!working&&!dialog.open&&(page!=="admin"||["cards","deals"].includes(section))&&!document.hidden)refresh(false,true).catch(()=>{});
 }
 window.addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
 window.addEventListener("focus",sync);
-setInterval(sync,30000);
+document.addEventListener("visibilitychange",sync);
+setInterval(sync,["orders","shop","cards"].includes(page)?15000:30000);
 start();
 </script>
 </body></html>
