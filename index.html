@@ -885,7 +885,7 @@ nav a{padding:10px 11px;white-space:nowrap}.top{gap:10px}.profile6 .icon-btn{wid
 .small-art{width:104px;margin:0 auto 10px}
 .blocks6,.wallet-shelf,.task-grid{display:grid;gap:16px;margin-top:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .wallet-shelf+.blocks6{margin-top:16px}
-.wallet-mini,.block-label,.mark6,.prize6,.task-actions,.tstat,.time6,.dialog-actions6,.item-tools{display:flex;align-items:center;gap:9px}
+.wallet-mini,.block-label,.mark6,.prize6,.task-actions,.tstat,.time6,.dialog-actions6{display:flex;align-items:center;gap:9px}
 .wallet-mini{background:var(--surface);border:1px solid var(--line);padding:14px 20px;border-radius:16px;font-size:.97rem;font-weight:550}
 .wallet-mini svg,.wallet-mini b{color:var(--accent)}.wallet-mini b{margin-left:auto}.wallet-mini svg:last-child,.block-label>svg{color:var(--muted);width:17px}
 .overview-block{padding:21px 22px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s}
@@ -894,11 +894,7 @@ nav a{padding:10px 11px;white-space:nowrap}.top{gap:10px}.profile6 .icon-btn{wid
 .mark6{width:36px;height:36px;border-radius:12px;justify-content:center;flex:none;color:var(--mark,var(--accent));background:var(--tile,var(--tint))}
 .sky{--mark:#9bc8ff;--tile:#23334a}.lavender{--mark:#d3b5ff;--tile:#372d47}.mint6{--mark:#8cdec4;--tile:#1f3735}
 .block-body{padding-left:49px;min-width:0}.block-body strong{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:1rem;font-weight:530}
-.sub6,.meta6,.time6,.task6 small,.task-guide,.msg6 time,.goal-meter{color:var(--muted);font-size:.88rem}.sub6{margin-top:6px}
-.goal-meter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
-.goal-meter progress{accent-color:var(--green);height:7px;min-width:70px;width:100px;flex:1;border:none;overflow:hidden;border-radius:8px;background:#38353e;appearance:none}
-progress::-webkit-progress-bar{background:#38353e}progress::-webkit-progress-value{background:var(--green);border-radius:8px}
-.goal6 .goal-meter{margin-top:17px}
+.sub6,.meta6,.time6,.task6 small,.task-guide,.msg6 time{color:var(--muted);font-size:.88rem}.sub6{margin-top:6px}
 .task-grid{align-items:start}.task6{padding:23px;min-width:0;overflow-wrap:anywhere}
 .task6 .row{flex-wrap:wrap;gap:9px}.task6 h3{margin:16px 0 8px}.task6 .desc6,.message6 p{white-space:pre-wrap;color:#e1dbe5;font-size:.95rem}.time6{margin-top:15px}
 .time6 svg,.prize6 svg,.tstat svg{width:17px;height:17px}.prize6{font-weight:650;color:var(--green);font-size:1rem;gap:6px}
@@ -920,10 +916,7 @@ dialog .field textarea{min-height:95px;padding:11px 13px;resize:vertical;line-he
 .msg6.fresh i{color:var(--accent);margin-top:8px}.msg6>span:nth-child(2){min-width:0;flex:1}
 .msg6>span span,.msg6 time{display:block;margin-top:4px;font-size:.89rem;color:var(--muted)}
 .msg6 time{font-size:.79rem;color:#aba1b0}.msg6:hover{background:var(--raised)}
-.msg6:disabled{opacity:1}.thread6{max-height:37vh;overflow:auto}.item-tools{position:absolute;right:9px;bottom:9px;z-index:2;gap:5px}
-.item-tools .icon-btn{padding:0;min-height:33px;width:33px;height:33px;color:var(--ink);background:#15101bc4}
-.item-tools .icon-btn:hover{color:var(--accent)}.item-tools .icon-btn svg,.item:hover .item-tools .icon-btn svg{width:18px;height:18px;transform:none;stroke-width:2}
-.shop-plans{display:flex;gap:16px;flex-wrap:wrap;margin:-5px 0 20px}
+.msg6:disabled{opacity:1}.thread6{max-height:37vh;overflow:auto}
 @media(max-width:1140px){.top nav a{font-size:.9rem;padding:10px 8px}.top nav .long-name{display:none}.top nav .short-name{display:inline}.profile6{gap:0}}
 @media(min-width:761px) and (max-width:1000px){.profile6 .profile-name span,.top nav a svg{display:none}.top nav a{padding:10px 6px;font-size:.85rem}.top .brand{font-size:1.21rem}}
 @media(max-width:760px){
@@ -950,6 +943,20 @@ dialog .field textarea{min-height:95px;padding:11px 13px;resize:vertical;line-he
 @keyframes hello6{0%,100%{opacity:0;transform:translateY(9px)}10%,90%{opacity:1;transform:translateY(0)}}
 @media(max-width:680px){.reaction6{bottom:96px;right:16px}.reaction6 .small-art{width:72px}.reaction6 span:not(.art6){font-size:.78rem}}
 @media(min-width:761px){.task-grid>.task6:only-child{grid-column:1/-1}.task-grid>.task6:only-child .task-actions{justify-content:flex-start}}
+
+/* Праздничные детали и компоновка главной страницы */
+#season7{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;user-select:none}
+#dashboard .wallet-shelf.single{grid-template-columns:1fr}
+#dashboard .blocks6{grid-template-columns:repeat(3,minmax(0,1fr))}
+#dashboard .block-label h3{min-width:0}
+#dashboard .block-body{padding-left:0}
+#dashboard .overview-block{gap:16px}
+.love7{transform-box:fill-box;transform-origin:center;animation:hearts7 3s ease-in-out infinite}
+@keyframes hearts7{50%{transform:translateY(-12px) rotate(-4deg)}}
+@media(max-width:1080px){#dashboard .block-label{gap:9px}#dashboard .block-label>svg{display:none}#dashboard .block-label h3{font-size:1rem}#dashboard .overview-block{padding:17px}}
+@media(max-width:830px){#dashboard .blocks6{grid-template-columns:1fr}#dashboard .overview-block{padding:15px 17px;gap:6px}#dashboard .block-body{padding-left:45px}}
+@media(max-width:560px){#dashboard .block-body{padding-left:41px}}
+@media(prefers-reduced-motion:reduce){.love7{animation:none!important}}
 
 </style></head>
 <body><div id="root"><div class="loading" role="status">Загрузка…<noscript>Включите JavaScript, чтобы открыть Копилку.</noscript></div></div>
@@ -1071,7 +1078,7 @@ function firstRun(uncertain){
     return;
   }
   root.innerHTML=`<main class="gate"><div class="login-card">
-   <div class="illustration">${logo}<img class="bunny" src="${bunnyArt}" alt=""></div>
+   <div class="illustration">${logo}${mascot("bunny")}</div>
    <div class="login-body activate-body"><form id="activate" method="post" autocomplete="off">
      <h1>Подключение базы</h1>
      <p class="muted">Для первого запуска нужен ключ из твоего Worker.</p>
@@ -1132,8 +1139,8 @@ const signed=n=>(n>0?"+":"")+fmt(n);
 const points=n=>new Intl.PluralRules("ru").select(Math.abs(n))==="one"?"балл":new Intl.PluralRules("ru").select(Math.abs(n))==="few"?"балла":"баллов";
 const cost=n=>fmt(n)+" "+points(n);
 const tab=new URLSearchParams(location.search).get("page");
-const page=["shop","admin","orders","cards","tasks","wishes","goals"].includes(tab)?tab:"home";
-document.title=({home:"Баланс",shop:"Магазин",admin:"Управление",orders:"Покупки",cards:"Бонусные карты",tasks:"Задания",wishes:"Желания",goals:"Цели"})[page]+" — Копилка";
+const page=["shop","admin","orders","cards","tasks"].includes(tab)?tab:"home";
+document.title=({home:"Баланс",shop:"Магазин",admin:"Управление",orders:"Покупки",cards:"Бонусные карты",tasks:"Задания"})[page]+" — Копилка";
 const logo=`<span class="brand"><img src="${favicon}" width="39" height="39" alt="">Копилка</span>`;
 const labels={add:"Начисление",remove:"Списание",buy:"Покупка",refund:"Возврат"};
 const signs={add:"Plus",remove:"Minus",buy:"ShoppingBag",refund:"Undo"};
@@ -1275,7 +1282,7 @@ function saveToken(t){
   try{if(t)sessionStorage.setItem(sessionKey,t);else sessionStorage.removeItem(sessionKey)}catch{}
 }
 function reset(){
-  clearTimeout(boundaryTimer);inboxList=[];extraPast=[];pastMore=true;clockDiff=0;activePay=null;selectedDeal=0;dealTab="all";saveToken("");role="admin";recentOrder=null;orderView="pending";state=null;filter="all";kind="add";section=initialSection();dialog.close();dialog.innerHTML="";
+  clearTimeout(boundaryTimer);inboxList=[];extraPast=[];pastMore=true;clockDiff=0;activePay=null;selectedDeal=0;dealTab="all";saveToken("");role="admin";recentOrder=null;orderView="pending";state=null;filter="all";kind="add";section=initialSection();dialog.close();dialog.innerHTML="";syncSeason();
 }
 async function api(action,params={},initKey=""){
   if(inDiscord&&!activityRoute){
@@ -1321,9 +1328,10 @@ function drawPin(input){
 }
 function initPins(base){$$(".pin-group input",base).forEach(drawPin)}
 function loginScreen(setup=false){
+  syncSeason();
   const pick=`<div class="segments roles">${["admin","member"].map(r=>`<button type="button" data-action="role" data-role="${r}" aria-pressed="${r===role}">${icon(r==="admin"?"ShieldCheck":"UserRound")}${names[r]}</button>`).join("")}</div>`;
   root.innerHTML=`<main class="gate"><div class="login-card">
-    <div class="illustration">${logo}<img class="bunny" src="${bunnyArt}" alt=""></div>
+    <div class="illustration">${logo}${mascot("bunny")}</div>
     <div class="login-body"><form id="${setup?"setup":"login"}" novalidate>
       <h1>${setup?"Первый вход":"Вход в Копилку"}</h1>
       <p class="muted">${setup?"Задай два разных PIN-кода по 4 цифры.":"Выбери роль и введи PIN-код."}</p>
@@ -1373,10 +1381,11 @@ function textField(name,label,max,placeholder,value=""){
 function render(){
   if(!state)return;
   role=state.role;
+  syncSeason();
   if(page==="admin"&&role!=="admin"){location.replace(activityLink("?page=home"));return}
   const saved=role==="admin"?$("#adjust",root):null;
   const focus=saved&&saved.contains(document.activeElement)?document.activeElement:null;
-  root.innerHTML=head()+`<main class="container content">${page==="home"?home():page==="shop"?shop():page==="orders"?ordersPage():page==="cards"?walletPage():page==="tasks"?tasksPage():page==="wishes"?wishesPage():page==="goals"?goalsPage():manage()}</main>`;
+  root.innerHTML=head()+`<main class="container content">${page==="home"?home():page==="shop"?shop():page==="orders"?ordersPage():page==="cards"?walletPage():page==="tasks"?tasksPage():manage()}</main>`;
   const next=$("#adjust",root);
   if(next&&saved&&page==="home"){
     const target=next.elements;
@@ -1409,11 +1418,11 @@ async function refresh(more=false,passive=false){
   configureClock(raw);
   const stable=x=>JSON.stringify(x,(k,v)=>k==="serverTime"?undefined:v);
   if(more)result.entries=[...state.entries,...result.entries];
-  if(passive&&result.version===6)setBell(result.unread);
+  if(passive&&[6,7].includes(result.version))setBell(result.unread);
   if(passive&&(dialog.open||working||(page==="admin"&&!["cards","deals"].includes(section))||state?.entries.length>30||document.activeElement?.closest?.(".refine")||stable(result)===stable(state)))return;
   if(passive&&role==="admin"&&page==="home"&&$("#adjust")){
     // Keep focus, the input caret and the user's draft while the balance syncs.
-    state=result;
+    state=result;syncSeason();
     if(state.role!=="admin"||!six()||!$("#dashboard")){render();return}
     $("header").outerHTML=head();
     $("#dashboard").outerHTML=dashboard();
@@ -1451,7 +1460,7 @@ const orderIcons={pending:"Clock3",received:"CircleCheck",refunded:"Undo"};
 glyphs.Undo=svg('<path d="M9 5 4 10l5 5M4 10h10a6 6 0 0 1 0 12h-3" transform="translate(0 -1.5)"/>');
 glyphs.Checkout=svg('<path d="M4 5.5 12 2l8 3.5v12L12 22l-8-4.5zM4 6l8 4 8-4M12 10v12M8 4l8 4"/>');
 const supportsOrders=()=>state?.ordersVersion===3;
-const updateMsg=()=>'<section class="panel upgrade">'+icon("CircleAlert")+'<div><strong>Нужно обновить Worker</strong><p class="muted">'+(role==="admin"?"Установи полный код Worker v6. Перенеси прежние setupKey и pepper перед Deploy.":"Хозяйке нужно обновить Worker, чтобы открыть покупки и возвраты.")+'</p></div><button type="button" class="secondary" data-action="reload">Обновить</button></section>';
+const updateMsg=()=>'<section class="panel upgrade">'+icon("CircleAlert")+'<div><strong>Нужно обновить Worker</strong><p class="muted">'+(role==="admin"?"Установи полный код Worker v7. Перенеси прежние setupKey и pepper перед Deploy.":"Хозяйке нужно обновить Worker, чтобы открыть покупки и возвраты.")+'</p></div><button type="button" class="secondary" data-action="reload">Обновить</button></section>';
 const orderStatusText={all:"Все",pending:"Ожидают",received:"Получены",refunded:"Возвраты"};
 const defaults=()=>({type:"all",min:"",max:"",sort:"base"});
 const scopes=["shop","products","orders","history"];
@@ -1713,7 +1722,7 @@ const dayField=(name,label,value,ph)=>`<label class="field">${label}<input name=
 const numField=(name,label,v,min=0,max=1000000,req=true,ph="0")=>`<label class="field">${label}<input type="number" inputmode="numeric" name="${name}" step="1" min="${min}" max="${max}" placeholder="${ph}" ${req?"required":""} value="${esc(v??"")}"></label>`;
 const checkField=(name,label,value)=>`<label class="check"><input type="checkbox" name="${name}" ${value?"checked":""}>${label}</label>`;
 const noteField=(name,label,limit,value="",ph="Необязательно")=>`<label class="field">${label}<input name="${name}" placeholder="${ph}" maxlength="${limit}" value="${esc(value)}"></label>`;
-const noStore=()=>'<section class="panel upgrade">'+icon("CircleAlert")+'<div><strong>Обновление магазина</strong><p class="muted">'+(role==="admin"?"Установи полный код Worker v6. Перенеси прежние setupKey и pepper перед Deploy.":"Бонусные карты и скидки появятся после того, как хозяйка обновит магазин.")+'</p></div><button type="button" class="secondary" data-action="reload">Обновить</button></section>';
+const noStore=()=>'<section class="panel upgrade">'+icon("CircleAlert")+'<div><strong>Обновление магазина</strong><p class="muted">'+(role==="admin"?"Установи полный код Worker v7. Перенеси прежние setupKey и pepper перед Deploy.":"Бонусные карты и скидки появятся после того, как хозяйка обновит магазин.")+'</p></div><button type="button" class="secondary" data-action="reload">Обновить</button></section>';
 const cardNo=c=>String(c.id).padStart(4,"0");
 function walletPage(){
   const title=role==="admin"?"Бонусные карты":"Мои карты";
@@ -2184,7 +2193,7 @@ function productCard(p){
   const d=itemWith(state.deals,single.dealId);
   const bundle=batches.find(b=>b.d.id===selectedDeal)||batches[0];
   return `<article class="panel item">
-    <div class="product-art ${p.icon}">${artIcon(p.icon)}${six()&&!host()?'<div class="item-tools">'+button("vWish","Heart","В желания","icon-btn",p.id)+button("vGoal","Aim","Добавить цель","icon-btn",p.id)+'</div>':""}${d||bundle?'<span class="discount-pin">'+dealTitle(d||bundle.d)+'</span>':""}</div>
+    <div class="product-art ${p.icon}">${artIcon(p.icon)}${d||bundle?'<span class="discount-pin">'+dealTitle(d||bundle.d)+'</span>':""}</div>
     <h3>${esc(p.title)}</h3>
     ${state.deals.filter(d=>d.mode==="trio"&&winsFor(d,p)&&(!selectedDeal||selectedDeal===d.id)).map(d=>comboAction(d,p.id)).join("")}
     ${bundle?`<button type="button" class="bundle-choice" data-action="${role==="admin"?"product":"bundleBuy"}" data-value="${bundle.pack.qty}" data-id="${p.id}">${icon("Gift")} ${bundle.pack.qty} шт. за ${cost(bundle.pack.total)} ${icon("Arrow")}</button>`:""}
@@ -2199,7 +2208,6 @@ function shop(){
     ${spotlight()}
     ${role==="admin"?'<div class="shop-tools"><a href="?page=admin&section=deals" class="secondary">'+icon("Tag")+'Акции</a><button class="primary" data-action="product">'+icon("Plus")+'Добавить товар</button></div>':state.cards.length?'<a class="shop-wallet" href="?page=cards">'+icon("Card")+' На картах <strong>'+cost(walletTotal())+'</strong>'+icon("Arrow")+'</a>':""}
     ${selectedDeal?`<button class="selected-offer" type="button" data-action="focusDeal" data-id="${selectedDeal}">${esc(promo.title)} ${icon("X")}</button>`:""}
-    ${six()&&!host()?'<div class="shop-plans"><a class="saved" href="?page=wishes">'+icon("Heart")+'Мои желания</a><a class="saved" href="?page=goals">'+icon("Aim")+'Мои цели</a></div>':""}
     ${refine("shop")}`
 }
 const line=(label,v,cls="")=>`<div class="row line ${cls}"><span>${label}</span><b>${v}</b></div>`;
@@ -2400,7 +2408,7 @@ async function handle(buttonElement){
   const p=state?.products.find(x=>x.id===+id);
   const preset=state?.presets.find(x=>x.id===+id);
   if(["newSet","chooseTrio","addSet","dropSet","card","topup","topValue","cardHistory","cardMore","deal","duplicateDeal","dealTab","duration","deleteDeal","toggleDeal","focusDeal","bundleBuy","qtyStep","pickQty","useMax"].includes(action))return storeClick(action,id,value,p);
-  if(action.startsWith("v")&&six())return sixClick(action,Number(id)||0,value,p);
+  if(action.startsWith("v")&&six())return sixClick(action,Number(id)||0,value);
   if(action==="download")return exportPage();
   if(action==="resetFilters"&&scopes.includes(value)){
     settings[value]=defaults();shown[value]=24;
@@ -2557,12 +2565,11 @@ document.addEventListener("submit",async e=>{
 Object.assign(glyphs,{
  Bell:svg('<path d="M5 9a7 7 0 0 1 14 0c0 6 3 6 2 8H3c-1-2 2-2 2-8M9.5 20a3 3 0 0 0 5 0"/>'),
  Tasks:svg('<rect x="4" y="4" width="16" height="18" rx="3"/><rect fill="var(--surface)" x="9" y="2" width="6" height="4" rx="1"/><path d="m8 13 3 3 5-6"/>'),
- Aim:svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'),
  Cake:svg('<path d="M3 21h18M4 21v-8q0-2 2-2h12q2 0 2 2v8M4 15q4 4 8 0 4 4 8 0M12 11V8m-5 3V9m10 2V9M12 5q-2 0 0-3 2 3 0 3"/>')
 });
-const six=()=>state?.version===6;
+const six=()=>[6,7].includes(state?.version);
 const host=()=>role==="admin";
-const v6warning=()=>'<section class="panel upgrade">'+icon("CircleAlert")+'<div><b>Для новых функций нужен Worker v6</b><p class="muted">После обновления Worker перезагрузи страницу.</p></div></section>';
+const v6warning=()=>'<section class="panel upgrade">'+icon("CircleAlert")+'<div><b>Для новых функций нужен Worker v7</b><p class="muted">После обновления Worker перезагрузи страницу.</p></div></section>';
 const actionBtn=(action,text,id="",cls="secondary",value="")=>`<button type="button" data-action="${action}" data-id="${id}" data-value="${value}" class="${cls}">${text}</button>`;
 const paragraph=(name,title,limit,ph,required=false)=>`<label class="field">${title}<textarea rows="3" name="${name}" maxlength="${limit}" placeholder="${ph}" ${required?"required":""}></textarea></label>`;
 const when=t=>new Date(t+zone).toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"UTC"});
@@ -2576,10 +2583,6 @@ let taskFilter=new URLSearchParams(location.search).get("view")==="review"?"revi
 let extraPast=[],pastMore=true;
 const pastTasks=()=>[...state.past,...extraPast.filter(x=>!state.past.some(t=>t.id===x.id))];
 const getTask=id=>[...state.tasks,...pastTasks()].find(t=>t.id===Number(id));
-function progress(g){
- const n=Math.max(0,Math.min(100,100*state.balance/g.target));
- return `<div class="goal-meter"><progress max="100" value="${n}" aria-label="Прогресс"></progress><span>${n>=100?"Цель достигнута":"Ещё "+cost(g.target-state.balance)}</span></div>`
-}
 function block(title,i,link,count,line,sub,tint="rose"){
  return `<a class="overview-block panel ${tint}" href="${link}">
    <div class="block-label"><span class="mark6">${icon(i)}</span><h3>${title}</h3>${count!==null?'<b>'+count+'</b>':""}${icon("Arrow")}</div>
@@ -2587,17 +2590,15 @@ function block(title,i,link,count,line,sub,tint="rose"){
 }
 function dashboard(){
  const a=host(),orders=state.preview,tasks=state.tasks.filter(t=>a?t.status==="review":t.status!=="review");
- const t=tasks[0]||(!a&&state.tasks[0]),o=orders[0],wish=state.wishes.filter(w=>w.status==="open"),goal=state.goals.find(g=>g.target>state.balance)||state.goals[0];
+ const t=tasks[0]||(!a&&state.tasks[0]),o=orders[0];
  const deals=state.deals.filter(d=>dealStage(d,serverNow())==="live"),featured=deals.filter(d=>d.featured);
  const d=a?deals[0]:featured[0]||deals[0];
  const cardLink=`<a href="${cardUrl()}" class="wallet-mini">${icon("Card")} Бонусные карты <b>${cost(walletTotal())}</b>${icon("Arrow")}</a>`;
  return `<section id="dashboard" aria-label="Обзор">
-  ${a?"":'<div class="wallet-shelf">'+cardLink+'<a class="wallet-mini" href="?page=wishes">'+icon("Heart")+' Мои желания <b>'+wish.length+'</b>'+icon("Arrow")+'</a></div>'}
+  ${a?"":'<div class="wallet-shelf single">'+cardLink+'</div>'}
   <div class="blocks6">
     ${block(a?"Активные заказы":"Текущие заказы","Checkout","?page=orders",state.pending,o?esc(purchaseTitle(o.reason)):"Нет открытых заказов",o?"№"+o.id+" · "+(o.ready?"Готов к получению":when(o.created)):"Открыть покупки","sky")}
     ${block(a?"Задания на проверке":"Мои задания","Tasks","?page=tasks"+(a&&tasks.length?"&view=review":""),a?tasks.length:state.tasks.length,t?esc(t.title):a?"Всё проверено":"Пока нет заданий",t?taskStatus(t)+" · +"+cost(t.reward):a?"Создать задание":"Перейти к заданиям","lavender")}
-    ${a?block("Новые желания","Heart","?page=wishes",wish.length,wish.length?esc(wish[0].title):"Новых желаний нет",wish.length?when(wish[0].created):"Список желаний"):
-      block("Накопительные цели","Aim","?page=goals",state.goals.length,goal?esc(goal.title)+" · "+cost(goal.target):"На что копим?",goal?progress(goal):"Добавить цель","mint6")}
     ${block(a?"Управление акциями":"Спецпредложения","Tag",a?"?page=admin&section=deals":"?page=shop",deals.length,d?esc(d.title):"Сейчас нет акций",d?dealTitle(d)+(d.ends?" · до "+when(d.ends):""):a?"Создать акцию":"Заглянуть в магазин",a?"mint6":"rose")}
   </div>
   ${a?'<div class="wallet-shelf">'+cardLink+'<a class="wallet-mini" href="?page=admin&section=products">'+icon("Store")+' Товары <b>'+state.products.length+'</b>'+icon("Arrow")+'</a></div>':""}
@@ -2630,25 +2631,8 @@ function tasksPage(){
   ${list.length?'<div class="task-grid">'+list.map(taskCard).join("")+'</div>':blank("Tasks",taskFilter==="review"?"Нет заданий на проверке":"Здесь пока пусто",taskFilter==="open"?(host()?"Создай первое задание и назначь награду.":"Новые задания появятся здесь."):"Попробуй другой раздел.")}
   ${older?actionBtn("vPast","Показать ещё","","secondary more"):""}`
 }
-function wishesPage(){
- if(!six())return v6warning();
- return `<div class="heading"><h1>${host()?"Желания Пёсика":"Мои желания"}</h1>${host()?"":actionBtn("vWish",icon("Plus")+"Загадать желание","","primary")}</div>
- ${state.wishes.length?'<div class="task-grid">'+state.wishes.map(w=>`<article class="panel task6">
- <div class="row"><span class="tstat ${w.status==="gift"?"done":w.status==="open"?"available":"cancelled"}">${icon(w.status==="gift"?"Gift":"Heart")}${({open:"Новое желание",gift:"Подарено",declined:"Отклонено"})[w.status]}</span><small>${when(w.created)}</small></div>
- <h3>${esc(w.title)}</h3><p class="desc6">${esc(w.note)}</p>
- ${w.answer?'<div class="message6"><small>Хозяйка</small><p>'+esc(w.answer)+'</p></div>':""}
- ${host()&&w.status==="open"?'<div class="task-actions">'+actionBtn("vReply",icon("Gift")+"Подарить",w.id,"primary","gift")+actionBtn("vReply","Отклонить",w.id,"secondary","declined")+'</div>':""}
- </article>`).join("")+'</div>':blank("Heart","Список желаний пуст",host()?"Когда Пёсик добавит желание, придёт уведомление.":"Добавь желание здесь или выбери товар в магазине.")}`
-}
-function goalsPage(){
- if(!six())return v6warning();
- if(host())return wishesPage();
- return `<div class="heading"><h1>Накопительные цели</h1>${actionBtn("vGoal",icon("Plus")+"Новая цель","","primary")}</div>
- <p class="task-guide">Сейчас на балансе ${cost(state.balance)}. Прогресс каждой цели считается по общему балансу. Баллы остаются доступны для покупок.</p>
- ${state.goals.length?'<div class="task-grid">'+state.goals.map(g=>`<article class="panel task6 goal6"><div class="row"><span class="prize6">${icon("Aim")}${cost(g.target)}</span>${button("vDrop","Trash2","Удалить цель","icon-btn delete",g.id)}</div><h3>${esc(g.title)}</h3>${progress(g)}</article>`).join("")+'</div>':blank("Aim","Выбери, на что копить","Укажи сумму или добавь товар из магазина.")}`
-}
 let inboxList=[],inboxMore=false;
-const inboxIcons={buy:"ShoppingBag",order:"Checkout",task:"Tasks",review:"Tasks",revise:"Pencil",rejected:"CircleAlert",reward:"CircleCheck",credit:"Plus",debit:"Minus",gift:"Gift",expiry:"Card",refund:"Undo",comment:"Words",wish:"Heart",deal:"Tag"};
+const inboxIcons={buy:"ShoppingBag",order:"Checkout",task:"Tasks",review:"Tasks",revise:"Pencil",rejected:"CircleAlert",reward:"CircleCheck",credit:"Plus",debit:"Minus",gift:"Gift",expiry:"Card",refund:"Undo",comment:"Words",deal:"Tag"};
 function unreadCount(n){
  return `<b class="new-count" ${n?"":"hidden"}>${n>99?"99+":n}</b>`
 }
@@ -2689,8 +2673,8 @@ async function markEvent(id,all=false){
  if(inboxList.length<=30){inboxList=data.events;inboxMore=data.older}
  inboxShow()
 }
-const sixForms=["newTask","turnIn","review","stopTask","newWish","replyWish","goal","dropGoal","birthday","comment","ready"];
-async function sixClick(action,id,v,p){
+const sixForms=["newTask","turnIn","review","stopTask","birthday","comment","ready"];
+async function sixClick(action,id,v){
  const t=getTask(id);
  const about=t?`<p class="muted">${esc(t.title)} · +${cost(t.reward)}</p>`:"";
  switch(action){
@@ -2719,21 +2703,10 @@ async function sixClick(action,id,v,p){
  }
  case "vStop":
    modal("stopTask",t.period?"Остановить серию?":"Снять задание?",about+'<p class="privacy">Новые задания не появятся. Уже отправленные работы и доработки можно будет проверить.</p>',"Подтвердить",true,t.series);break;
- case "vWish":
-   modal("newWish","Новое желание",textField("title","Название",80,"О чём ты мечтаешь?",p?.title||"")+paragraph("note","Комментарий",500,"Добавь подробности"),"Отправить");break;
- case "vReply":{
-   const gift=v==="gift";
-   modal("replyWish",gift?"Подарить Пёсику":"Отклонить желание",'<p class="muted">'+esc(itemWith(state.wishes,id).title)+'</p>'+paragraph("note","Сообщение",500,gift?"Несколько слов к подарку":"Причина")+(gift?'<p class="privacy">Пёсик получит уведомление о подарке. Баллы не спишутся.</p>':""),gift?"Подарить":"Отклонить",!gift,id);
-   dialog.querySelector("form").dataset.result=v;break;
- }
- case "vGoal":
-   modal("goal","Новая цель",textField("title","Название",80,"На что копим?",p?.title||"")+amountField("target","Сколько баллов нужно",p?.price||""),"Сохранить");break;
- case "vDrop":
-   modal("dropGoal","Убрать цель?",'<p class="muted">'+esc(itemWith(state.goals,id).title)+'. Баланс не изменится.</p>',"Убрать",true,id);break;
  case "vBirthday":{
    const [m,d]=state.birthday.split("-");
    const opts=(n,value,months)=>Array.from({length:n},(_,i)=>`<option value="${String(i+1).padStart(2,"0")}" ${+value===i+1?"selected":""}>${months?months[i]:i+1}</option>`).join("");
-   modal("birthday","Мой день рождения",'<p class="muted">В этот день зайчик наденет праздничный колпачок. Для каждого профиля можно выбрать свою дату.</p>'+
+   modal("birthday","Мой день рождения",'<p class="muted">За день до дня рождения, в сам праздник и на следующий день появятся салюты, а зайчик наденет колпачок. У каждого профиля своя дата.</p>'+
     '<div class="two6"><label class="field">День<select name="day"><option value="">—</option>'+opts(31,d)+'</select></label><label class="field">Месяц<select name="month"><option value="">—</option>'+opts(12,m,"января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split(" "))+'</select></label></div><p class="privacy">Чтобы убрать дату, оставь оба поля пустыми.</p>',"Сохранить");break;
  }
  case "vBell":await loadInbox();break;
@@ -2753,14 +2726,13 @@ async function sixClick(action,id,v,p){
 async function saveSix(action,form,values,id){
  const data={...values,id,nonce:form.dataset.nonce||=crypto.randomUUID()};
  if(action==="newTask"){data.reward=Number(values.reward);data.due=toStamp(values.due);taskFilter="open"}
- if(action==="goal")data.target=Number(values.target);
  if(form.dataset.result)data.result=form.dataset.result;
  if(form.dataset.rev)data.rev=Number(form.dataset.rev);
  if(action==="birthday"){
    if(!!values.day!==!!values.month)throw Error("Выбери день и месяц.");
    data.value=values.day?values.month+"-"+values.day:""
  }
- const messages={newTask:"Задание создано",turnIn:"Отправлено на проверку",review:data.result==="done"?"Задание выполнено. Награда начислена":data.result==="revise"?"Отправлено на доработку":"Задание отклонено",stopTask:"Задание снято",newWish:"Желание отправлено",replyWish:data.result==="gift"?"Подарок отправлен":"Ответ отправлен",goal:"Цель добавлена",dropGoal:"Цель удалена",birthday:"Дата сохранена",comment:"Комментарий отправлен",ready:"Пёсик получит уведомление"};
+ const messages={newTask:"Задание создано",turnIn:"Отправлено на проверку",review:data.result==="done"?"Задание выполнено. Награда начислена":data.result==="revise"?"Отправлено на доработку":"Задание отклонено",stopTask:"Задание снято",birthday:"Дата сохранена",comment:"Комментарий отправлен",ready:"Пёсик получит уведомление"};
  await api(action,data);dialog.close();extraPast=[];pastMore=true;notify(messages[action]);
  try{await refresh()}catch{notify("Изменение сохранено. Обнови страницу.")}
 }
@@ -2775,32 +2747,331 @@ function profile6(){
   ${button("exit","LogOut","Выйти")}</div>`:`<div class="profile">${names[role]}${button("exit","LogOut","Выйти")}</div>`
 }
 // Реакции зайчика используют исходный рисунок и отдельные детали поверх него.
+// Праздники отсчитываются по дням в том же часовом поясе, что задания и акции.
+// День рождения берём только из вошедшего профиля.
+function holidayAt(stamp,birthday=""){
+ const time=stamp+zone,local=new Date(time);
+ const m=local.getUTCMonth()+1,d=local.getUTCDate();
+ const theme=m===1&&d>=25&&d<=30?"snow":m===2&&d>=13&&d<=15?"love":m===3&&d>=7&&d<=9?"bloom":"";
+ const party=!!birthday&&[-1,0,1].some(shift=>{
+   const near=new Date(time+shift*86400000);
+   const md=near.toISOString().slice(5,10);
+   if(birthday===md)return true;
+   // В невисокосный год отмечаем 29 февраля в последний день месяца.
+   return birthday==="02-29"&&md==="02-28"&&new Date(near.getTime()+86400000).getUTCDate()===1;
+ });
+ return {theme,party}
+}
+const santa7=`<g transform="rotate(10 353 160)" stroke-width="10">
+ <path fill="#e83150" d="M239 187Q240 113 290 73Q347 21 421 63Q482 91 506 155Q454 138 405 120L429 178Z"/>
+ <path d="M406 120Q389 103 357 100Q394 123 388 177L421 175Z" fill="#ab2545" stroke="none"/>
+ <path d="M272 138Q298 74 359 72" stroke="#ff7888" stroke-width="13" fill="none"/>
+ <path d="M409 121Q397 111 378 105" fill="none" stroke-width="8"/>
+ <path d="M226 179Q222 158 247 152Q266 143 295 152Q316 140 344 151Q375 133 392 142Q433 133 442 155Q456 172 438 190Q432 210 402 205L365 214Q348 219 326 213Q307 223 283 216Q265 223 245 211Q217 208 226 179Z" fill="#fffaf6"/>
+ <path d="M240 191Q330 212 432 177" stroke-width="10" stroke="#ffe0e3" fill="none"/>
+ <path fill="#fffaf6" d="M472 140Q472 119 497 122Q518 115 527 134Q550 144 539 166Q542 187 518 189Q496 206 480 185Q453 183 460 160Q448 146 472 140Z"/>
+ </g>`;
+function tulips7(){
+ // Бутоны, зелёные листья, бумажная обёртка и лента под лапками.
+ const flower=(x,y,a,s)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})" stroke-width="6" stroke="#522435">
+  <path d="M-30-18Q-31-65-4-73Q28-68 32-20Z" fill="#fffbed"/>
+  <path d="M-1 4C-34 1-39-37-34-70Q-17-65-3-44Q11-64 32-69C38-38 31 3-1 4Z" fill="#fffefa"/>
+  <path d="M-23-43Q-20-7 3-6Q20-12 23-34Q11-21 1-22Q-16-22-23-43Z" fill="#f5e6df" stroke="none"/>
+  <path d="M-3-44Q10-28 5-13" stroke="#e4c8c0" stroke-width="4" fill="none"/>
+ </g>`;
+ return `<g stroke-width="7">
+   <path d="M209 571 127 463Q182 414 240 418Q289 413 348 458L270 566Q239 583 209 571Z" fill="#f0a9b2"/>
+   <path d="M232 522 154 412M237 522 227 421M249 522 326 410" stroke="#3d7856" stroke-width="14"/>
+   <path d="M236 531Q152 486 107 436Q178 441 204 491Q152 429 182 370Q224 418 220 486Q230 420 283 378Q296 415 260 486Q329 421 391 434Q320 480 236 531Z" fill="#64ae80" stroke="#284b44"/>
+   ${flower(145,452,-26,1.05)}${flower(324,458,24,1.02)}${flower(228,464,-4,.97)}
+   <path d="M235 524Q205 512 181 439Q221 457 235 512Q249 446 299 440Q271 505 235 524Z" fill="#93c88c" stroke="#375d4d" stroke-width="5"/>
+   <path d="M158 474Q234 494 264 532L241 553Z" fill="#fff0d9"/>
+   <path d="M319 478Q251 485 210 550L265 563Z" fill="#ffe3cf"/>
+   <path d="M197 507Q239 527 276 507L271 536Q239 549 206 532Z" fill="#e75982"/>
+   <path d="M235 526C168 477 178 579 236 537C293 581 310 490 235 526Z" fill="#ff99b2"/>
+   <circle cx="237" cy="532" r="11" fill="#ffd8c9" stroke-width="6"/>
+ </g>`
+}
+function extraArt7(theme){
+ if(theme==="snow"){
+   const crystal=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke-width="6" stroke="#fffaf3">${Array.from({length:6},(_,i)=>'<path transform="rotate('+i*60+')" d="M0 0V-32M-10-23 0-15 10-23" fill="none"/>').join("")}</g>`;
+   return crystal(92,117,1)+crystal(552,515,.86)+crystal(570,60,.66)
+ }
+ if(theme==="love")return `<g class="love7" fill="#fd6687" stroke-width="7"><path d="M387 122c-96-53-19-104 2-64 31-48 84 24-2 64Z"/><path fill="#ffd1db" d="M485 84c-63-33-17-74 0-41 23-35 58 7 0 41Z"/></g>`;
+ if(theme==="bloom"){
+   const flower=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" stroke-width="4">${Array.from({length:5},(_,i)=>'<ellipse transform="rotate('+i*72+')" cx="0" cy="-16" rx="13" ry="18" fill="#ffe7ed"/>').join("")}<circle r="10" fill="#ffcb6b"/></g>`;
+   return flower(506,86,1.04)+flower(556,125,.67)+flower(69,124,.75)
+ }
+ return ""
+}
+
 function mood(){
  const now=serverNow(),local=new Date(now+zone),hour=local.getUTCHours();
- const party=state?.birthday===local.toISOString().slice(5,10);
+ const party=holidayAt(now,state?.birthday).party;
  const recent=state?.emotion&&now-state.emotion.created<120000?state.emotion.kind:"";
  return [recent||(hour>=23||hour<7)&&!party&&"sleep"||"idle",party]
 }
 function mascot(cls="mascot",force=""){
  let [act,party]=mood();if(force)act=force;
+ const {theme}=holidayAt(serverNow(),state?.birthday);
+ const winter=theme==="snow",spring=theme==="bloom",love=theme==="love";
+ const bouquet=spring&&(!force||!["gift","credit","buy"].includes(act));
+ const themeName=party?" в праздничном колпачке":winter?" в новогодней шапочке":bouquet?" с букетом белых тюльпанов":love?" с сердечками":"";
  const lazy=act==="sleep",happy=act==="reward"||act==="gift";
- const alt=({idle:"Зайчик",credit:"Зайчик с монеткой",buy:"Зайчик с пакетом",reward:"Зайчик радуется выполненному заданию",gift:"Зайчик открывает подарок",sleep:"Зайчик спит"})[act]+(party?" в праздничном колпачке":"");
+ const alt=({idle:"Зайчик",credit:"Зайчик с монеткой",buy:"Зайчик с пакетом",reward:"Зайчик радуется выполненному заданию",gift:"Зайчик открывает подарок",sleep:"Зайчик спит"})[act]+themeName;
  const eyes=lazy||happy?`<g fill="#fcf9fa" stroke="none"><ellipse cx="191" cy="314" rx="27" ry="29"/><ellipse cx="328" cy="341" rx="28" ry="32"/><ellipse cx="253" cy="359" rx="38" ry="33"/></g>
  <g fill="none" stroke-width="11">${lazy?'<path d="M174 316q11 21 35 7m99 19q15 24 36 7M242 360q8 12 21 4"/>':'<path d="M173 320q23-34 37 6m98 20q21-35 38 5"/><path fill="#ff86ab" d="M227 349q26 13 55 10-13 50-40 25-12-10-15-35Z"/>'}</g>`:"";
- const object=act==="buy"?`<path fill="#fcc6d9" d="m161 438 157 5 20 128q0 12-15 12H151q-13 0-11-15Z"/><path d="M201 452q-1-55 39-54 39 0 39 56" fill="none"/><path fill="#f75f96" stroke="none" d="M239 548c-90-54-18-92 0-55 23-34 83 5 0 55"/>`:
+ const object=bouquet?tulips7():act==="buy"?`<path fill="#fcc6d9" d="m161 438 157 5 20 128q0 12-15 12H151q-13 0-11-15Z"/><path d="M201 452q-1-55 39-54 39 0 39 56" fill="none"/><path fill="#f75f96" stroke="none" d="M239 548c-90-54-18-92 0-55 23-34 83 5 0 55"/>`:
  act==="gift"?`<rect fill="#ff94b5" x="146" y="446" rx="12" width="187" height="131"/><path stroke="none" fill="#ffe9aa" d="M216 450h43v121h-43z"/><path d="m237 437-25-20q-9-14 3-20 13-4 22 9 14-18 25-5 9 11-25 36" stroke-width="6" fill="#fc5b96"/><g class="lid6">
  <path fill="#ffdc96" d="M238 435c-85 2-54-76 0-7 46-82 93-5 0 7Z"/><rect fill="#ff6da0" x="133" y="423" rx="11" width="209" height="44"/><rect fill="#fff0ba" x="215" y="430" width="45" height="30" stroke="none"/></g>`:
  act==="credit"?`<circle fill="#f7ab48" cx="240" cy="492" r="80"/><circle cx="240" cy="492" r="62" fill="#ffe598" stroke="#e4933a" stroke-width="7"/><path fill="#ff9f3f" stroke="none" d="m240 441 14 33 35 6-27 25 8 34-30-18-31 18 7-35-26-23 35-6z"/>`:"";
  const paws=object?'<g fill="#fffafa"><path d="M141 514q-30-42 17-64c36-15 53 45 17 56q-9 7-17 6"/><path d="M364 472q-46-44-70 4-17 47 58 52"/></g>':"";
- const cap=party?'<g transform="rotate(17,332,145)"><path d="M266 201 332 31l73 170q-70 35-139 0Z" fill="#ff76a0"/><path d="m304 114 41-25m-62 82 78-46" stroke-width="22" stroke="#ffdf82"/><ellipse cx="335" cy="199" rx="82" ry="21" fill="#fff4cf"/><circle cx="332" cy="36" r="24" fill="#ffdf82"/></g>':"";
+ const cap=winter&&!party?santa7:party?'<g transform="rotate(17,332,145)"><path d="M266 201 332 31l73 170q-70 35-139 0Z" fill="#ff76a0"/><path d="m304 114 41-25m-62 82 78-46" stroke-width="22" stroke="#ffdf82"/><ellipse cx="335" cy="199" rx="82" ry="21" fill="#fff4cf"/><circle cx="332" cy="36" r="24" fill="#ffdf82"/></g>':"";
  const sparks=lazy?'<g class="z6" stroke="#ffe8ff" fill="none" stroke-width="15"><path d="M508 99h55l-55 60h55m9-130h64l-64 64h64"/></g>':happy||party?'<g class="spark6" stroke-width="13"><path d="m82 124 11 27m462 341-14 34M510 90l21-31" stroke="#ffd987"/><path d="M430 89l-9-26m184 365 24 4M27 357l29 8" stroke="#fc87b3"/></g>':"";
- return `<span class="${cls} art6 mood-${act}" data-mood="${act+party}" role="img" aria-label="${alt}"><img src="${bunnyArt}" alt=""><svg viewBox="0 0 660 660" aria-hidden="true" stroke="#421721" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">${eyes+object+paws+cap+sparks}</svg></span>`
+ return `<span class="${cls} art6 mood-${act}" data-mood="${act+party}" data-season="${theme}" role="img" aria-label="${alt}"><img src="${bunnyArt}" alt=""><svg viewBox="0 0 660 660" aria-hidden="true" stroke="#421721" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">${eyes+object+paws+cap+sparks+extraArt7(theme)}</svg></span>`
 }
-function updateMascot(){
- const el=$(".summary .art6");if(!el||!state)return;
- const [a,b]=mood();if(el.dataset.mood!==a+b)el.outerHTML=mascot();
+// Компактный календарь без внешних запросов. В обычные дни холст не создаётся.
+let scene7=null,seasonKey7="",rollover7=0;
+function syncSeason(){
+ const now=serverNow(),day=holidayAt(now,state?.birthday),key=day.theme+(day.party?" party":"");
+ if(key!==seasonKey7){
+   scene7?.destroy();scene7=null;seasonKey7=key;
+   if(key){
+     document.body.dataset.party7=key.trim();
+     scene7=holidayScene(day);
+   }else delete document.body.dataset.party7
+ }
+ const [act,party]=mood();
+ for(const el of document.querySelectorAll(".summary .art6,.illustration .art6")){
+    if(el.dataset.mood!==act+party||el.dataset.season!==day.theme)
+      el.outerHTML=mascot(el.classList.contains("bunny")?"bunny":"mascot")
+ }
+ clearTimeout(rollover7);
+ const untilMidnight=86400000-((now+zone)%86400000);
+ rollover7=setTimeout(syncSeason,Math.min(15000,untilMidnight+30));
 }
-setInterval(updateMascot,15000);
+function startSeasons(){
+ syncSeason();
+ window.addEventListener("focus",syncSeason);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncSeason()})
+}
+function holidayScene(day){
+ const layer=document.createElement("canvas");
+ layer.id="season7";layer.setAttribute("aria-hidden","true");
+ const g=layer.getContext("2d");
+ if(!g)return null;
+ document.body.append(layer);
+ const twoPi=Math.PI*2,random=Math.random,range=(a,b)=>a+(b-a)*random(),clamp=(x)=>Math.max(0,Math.min(1,x));
+ const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
+ const preview=!!document.querySelector(".frame.demo-ui");
+ let hero=null,navEdge=0;
+ let w,h,ratio,flakes=[],bursts=[],flowerSprays=[],frame=0,last=0,time=0,dirty=true,cover=[];
+ const group=new AbortController(),listen=(node,event,fn)=>node.addEventListener(event,fn,{passive:true,signal:group.signal});
+ const petal=new Path2D("M0 1 C-10 -4 -9 -14 -3 -14 Q-1 -14 0 -11 Q2 -14 4 -14 C10 -13 9 -3 0 1Z");
+ const heart=new Path2D("M0 9 C-3 6 -12 1 -10 -5 C-9 -10 -3 -10 0 -6 C4 -11 11 -8 10 -3 C10 2 4 7 0 9Z");
+ const kiss=new Path2D("M-15 -2 C-9 -3 -7 -10 -1 -6 Q0 -5 1 -6 C6 -10 9 -4 15 -3 C9 -1 6 1 1 -1 Q-3 -2 -6 -1 Z M-14 -1 Q-5 1 -3 1 Q0 0 3 1 Q8 2 14 -2 Q10 7 2 7 Q-6 8 -14 -1Z");
+ const snow=Array.from({length:4},(_,k)=>{
+    const p=new Path2D();
+    for(let i=0;i<6;i++){
+      const a=twoPi*i/6;
+      const point=(x,y,move=false)=>p[move?"moveTo":"lineTo"](x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a));
+      point(0,0,true);point(0,-12);
+      point(-2.6,-10,true);point(0,-7);point(2.6,-10);
+      if(k!==1){point(-2.8,-6.5,true);point(0,-4);point(2.8,-6.5)}
+      if(k===2||k===3){point(0,-6,true);point(5.2,-3)}
+      if(k===0||k===3){point(0,-3,true);point(2.6,-1.5)}
+    }
+    return p;
+ });
+ function newBurst(i,age=0){
+   const edge=preview?w*range(.16,.26):Math.max(w<600?46:76,Math.min(w*.24,(w-1096)/4+9));
+   const x=i%2?w-edge:edge;
+   const radius=Math.min(w*.23,h*.22,preview?range(125,170):Math.max(74,Math.min(range(112,158),edge*1.24)));
+   const palette=[["#ff8db9","#ffd7da","#fff2bb"],["#ffcd75","#ffefcc","#f8969c"],["#d3acff","#ffade2","#ffe7fd"],["#85d2ec","#e5faff","#f0bcfc"]][Math.floor(random()*4)];
+   const count=w<520?33:57;
+   return {x:x+range(-12,12),y:range(h*.18,h*.78),radius,life:range(2.45,3.15),age,
+     sparks:Array.from({length:count},(_,j)=>{
+       const a=twoPi*(j+random()*.5)/count,r=range(.76,1)*(j%3===0?.58:1);
+       return {dx:r*Math.cos(a),dy:r*Math.sin(a),color:palette[j%3],shine:range(.62,1),size:range(.95,1.83)}
+     })
+   }
+ }
+ function resize(){
+   w=Math.max(1,innerWidth);h=Math.max(1,innerHeight);ratio=Math.min(2,window.devicePixelRatio||1,Math.sqrt(5000000/(w*h)));
+   layer.width=Math.round(w*ratio);layer.height=Math.round(h*ratio);
+   g.setTransform(ratio,0,0,ratio,0,0);g.lineCap="round";g.lineJoin="round";
+   let count=day.theme?Math.min(100,Math.max(22,Math.round(w*h/(day.theme==="snow"?47000:63000)))):0;
+   const edge=preview?w*.29:Math.max(14,(w-1096)/2);
+   flakes=Array.from({length:count},(_,i)=>{
+     const side=i%4===0||i%4===1;
+     const x=side?(i%2?w-range(8,edge):range(8,edge)):range(0,w);
+     return {x,y:(i+random())/count*(h+70)-35,angle:range(0,twoPi),turn:range(-.48,.48),
+       fall:range(23,58),drift:side?Math.min(18,edge*.42):range(10,32),f:range(.5,1.35),
+       alpha:range(.40,.89),size:range(.58,1.21)*(w<580?.78:1),shape:i%4,length:range(6,11),
+       phase:random(),isKiss:i%5===0||i%9===0};
+   });
+   bursts=day.party?Array.from({length:w>1400?4:3},(_,i)=>newBurst(i,[.38,.83,-.68,-1.51][i])):[];
+   flowerSprays=day.theme==="bloom"?[0,1,2,3].map((n)=>({
+     x:n%2?w:0,y:n<2?0:h,mx:n%2?-1:1,my:n<2?1:-1,
+     scale:Math.min(1.2,w/1180+.12,h/545),phase:n*1.32
+   })):[];
+   invalidate();
+ }
+ function drawFlake(f){
+   const x=f.x+Math.sin(f.angle+time*.66)*f.drift;
+   const y=((f.y+35+time*f.fall)%(h+70))-35;
+   g.save();g.translate(x,y);g.rotate(f.angle+time*f.turn);g.scale(f.size,f.size);
+   g.globalAlpha=f.alpha;g.strokeStyle="#f9fcff";g.lineWidth=1.47;g.stroke(snow[f.shape]);g.restore()
+ }
+ function drawLove(f){
+   const p=(time/f.length+f.phase)%1;
+   const x=f.x+Math.sin(f.angle+time*.85)*f.drift;
+   const y=(f.y-p*Math.min(260,h*.32)+h+30)%(h+60)-30;
+   const scale=f.size*(.75+Math.sin(p*Math.PI)*.55);
+   g.save();g.translate(x,y);g.rotate((f.isKiss?-.35:.17)+.24*Math.sin(time*.7+f.angle));g.scale(scale,scale);
+   g.globalAlpha=f.alpha*Math.pow(Math.sin(Math.PI*p),1.3);
+   if(f.isKiss){g.globalAlpha=Math.min(1,g.globalAlpha*1.23);g.fillStyle="#ff6288";g.fill(kiss)}
+   else{
+     const c=["#ff759f","#ffc1d2","#f75b8e","#ee608c"][f.shape];
+     if(f.shape===2){g.strokeStyle=c;g.lineWidth=1.7;g.stroke(heart)}
+     else{g.fillStyle=c;g.fill(heart);g.fillStyle="#ffcedb";g.beginPath();g.ellipse(-5.3,-4.8,1.9,1,.1,0,twoPi);g.fill()}
+   }
+   g.restore()
+ }
+ function blossom(x,y,size,phase){
+   const open=.5+.5*Math.sin(time*.78+phase),s=size*(.66+.4*open);
+   g.save();g.translate(x,y);g.rotate(.26*Math.sin(time*.43+phase));g.scale(s,s);
+   for(let j=0;j<5;j++){
+     g.rotate(twoPi/5);g.fillStyle=j%2?"#ffcfde":"#fff6ee";g.fill(petal);
+     g.fillStyle="#f395b3";g.beginPath();g.ellipse(0,-3,1.3,3,0,0,twoPi);g.fill()
+   }
+   g.fillStyle="#ffcf6a";g.beginPath();g.arc(0,0,2.7,0,twoPi);g.fill();g.restore()
+ }
+ function spring(s){
+   g.save();g.translate(s.x,s.y+(s.my>0?navEdge:0));g.scale(s.mx*s.scale,s.my*s.scale);g.rotate(.009*Math.cos(time*.84+s.phase));
+   g.globalAlpha=.83;g.strokeStyle="#90606d";g.lineWidth=3.4;
+   g.stroke(new Path2D("M-10 306Q22 205 22 165Q25 110 55 69Q76 33 170 19Q232 6 285 -6 M23 154Q46 130 65 105M36 101Q9 54 13 23M85 43Q136 40 156 57M117 28Q96 13 91 -3M9 241Q36 213 53 175 M195 14Q215 27 250 32"));
+   for(const [x,y,a] of [[21,166,-.5],[22,160,.88],[53,72,.99],[85,42,-1.3],[119,24,1.91],[34,212,.92],[17,93,-.7],[196,12,2.4],[24,126,.62],[248,6,1.9],[47,131,-.3]]){
+     g.save();g.translate(x,y);g.rotate(a);g.fillStyle="#80b89e";
+     g.fill(new Path2D("M0 1Q-13 -12 0 -29Q13 -12 0 1Z"));g.restore()
+   }
+   let i=0;
+   for(const [x,y,q] of [[14,227,1],[55,174,.83],[26,156,1.35],[11,186,.87],[46,128,1.19],[67,101,.77],[37,96,.9],[16,37,.84],[54,69,1.52],[85,42,.8],[125,31,1.32],[156,56,1.04],[169,17,.9],[220,22,1.32],[249,32,.72],[18,64,1.4]]){
+     blossom(x,y,q,s.phase+i++*.84)
+   }
+   g.restore()
+ }
+ function floatPetal(f){
+   const x=f.x+Math.sin(f.angle+time*.94)*f.drift;
+   const y=((f.y+35+time*f.fall*.62)%(h+70))-35;
+   g.save();g.translate(x,y);g.rotate(f.angle+time*(f.turn+.8));g.scale(f.size*(.75+.25*Math.sin(f.f*time*2)),f.size);
+   g.globalAlpha=f.alpha;g.fillStyle=f.shape%2?"#ffe1eb":"#ffabc8";g.fill(petal);g.restore()
+ }
+ function fireworks(b){
+   const t=b.age;
+   if(t<0||t>2.25)return;
+   const r=b.radius;
+   if(t<.4){
+      const y=b.y+r*1.62*(1-t/.4);
+      g.save();g.globalAlpha=.73;g.strokeStyle="#ffdab6";g.lineWidth=1.9;
+      g.beginPath();g.moveTo(b.x,y);g.lineTo(b.x,y+19);g.stroke();g.restore();return
+   }
+   const elapsed=t-.4,u=elapsed/1.85;
+   const fall=elapsed*elapsed*r*.18;
+   const spread=r*(1-Math.exp(-elapsed*2.35)),old=r*(1-Math.exp(-Math.max(0,elapsed-.21)*2.35));
+   g.save();g.translate(b.x,b.y);
+   for(const s of b.sparks){
+      const x=spread*s.dx,y=spread*s.dy+fall;
+      g.globalAlpha=s.shine*clamp(1-u*u)*(u<.6?1:.64+.36*Math.cos(t*14+s.dx*38));
+      g.lineWidth=s.size*1.13;g.strokeStyle=s.color;g.fillStyle=s.color;
+      const opacity=g.globalAlpha;
+      for(let i=1;i<=3;i++){
+         const age=Math.max(0,elapsed-.085*i-.18),tail=r*(1-Math.exp(-age*2.35));
+         if(age<=0)continue;
+         g.globalAlpha=opacity*(.44-.09*i);
+         g.beginPath();g.arc(tail*s.dx,tail*s.dy+fall*.84-i*2,.9,0,twoPi);g.fill()
+      }
+      g.globalAlpha=opacity;
+      g.beginPath();g.moveTo(old*s.dx,old*s.dy+fall*.87);g.lineTo(x,y);g.stroke();
+      g.beginPath();g.arc(x,y,s.size*(1.29-u*.48),0,twoPi);g.fill()
+   }
+   g.restore()
+ }
+ // В промежутках узор виден полностью. Под текстом он почти прозрачен.
+ function geometry(){
+   if(dirty){
+     dirty=false;
+     cover=[...document.querySelectorAll("#root header,#root .summary,#root .panel,#root .wallet-mini,#root .login-card,#root .notice,#root .refine,#root .feature,#root .segments,#root .heading,#root .plastic,#root .shop-wallet,#root .line,#root .task-guide,#root .wallet-intro,#root .shop-tools,.demo-ui")].map(el=>el.getBoundingClientRect())
+       .filter(box=>box.bottom>=0&&box.top<h&&box.width&&box.height)
+     navEdge=Math.max(0,(document.querySelector("#root header")?.getBoundingClientRect().bottom||0)-6);
+     const info=document.querySelector(".summary .balance-info")?.getBoundingClientRect();
+     const bun=document.querySelector(".summary .art6")?.getBoundingClientRect();
+     const area=document.querySelector(".summary")?.getBoundingClientRect();
+     hero=null;
+     if(info&&bun&&area&&area.bottom>0&&area.top<h){
+       const left=info.bottom<bun.top+20?area.left+8:info.right+5;
+       const right=bun.left-5;
+       const top=info.bottom<bun.top+20?info.bottom+16:area.top+12;
+       const radius=Math.min((right-left)*.44,(area.bottom-15-top)*.42,98);
+       if(radius>27)hero={x:(left+right)/2,y:top+(area.bottom-15-top)*.44,radius}
+     }
+   }
+ }
+ function shadePanels(){
+   g.save();g.globalCompositeOperation="destination-out";g.globalAlpha=day.party?.835:w<600?.86:.925;
+   for(const b of cover){
+     g.beginPath();
+     if(g.roundRect)g.roundRect(b.left,b.top,b.width,b.height,Math.min(18,b.height*.26));else g.rect(b.left,b.top,b.width,b.height);
+     g.fill()
+   }
+   g.restore()
+ }
+ function paint(){
+   g.clearRect(0,0,w,h);geometry();
+   if(day.theme==="snow")flakes.forEach(drawFlake);
+   if(day.theme==="love")flakes.forEach(drawLove);
+   if(day.theme==="bloom"){flowerSprays.forEach(spring);flakes.forEach(floatPetal)}
+   bursts.forEach(fireworks);
+   shadePanels();
+   if(hero&&day.party){
+     const burst=bursts[0];
+     if(burst){
+       g.save();g.beginPath();g.rect(hero.x-hero.radius*1.18,hero.y-hero.radius*1.2,hero.radius*2.36,hero.radius*2.56);g.clip();
+       fireworks({...burst,...hero});g.restore()
+     }
+   }
+ }
+ function tick(ms){
+   frame=0;
+   if(document.hidden||reduce.matches)return;
+   if(!last||ms-last>=31){
+     const dt=last?Math.min(.08,(ms-last)*.001):0;last=ms;time+=dt;
+     for(let i=0;i<bursts.length;i++){
+       const b=bursts[i];b.age+=dt;
+       if(b.age>b.life)bursts[i]=newBurst(i,-range(.24,1.5))
+     }
+     paint()
+   }
+   frame=requestAnimationFrame(tick)
+ }
+ function invalidate(){
+   dirty=true;
+   if(reduce.matches&&!document.hidden&&!frame)frame=requestAnimationFrame(()=>{frame=0;paint()})
+ }
+ function resume(){
+   cancelAnimationFrame(frame);frame=0;last=0;dirty=true;
+   if(document.hidden)return;
+   paint();if(!reduce.matches)frame=requestAnimationFrame(tick)
+ }
+ const observer=new MutationObserver(invalidate);
+ const root7=document.querySelector("#root");
+ if(root7)observer.observe(root7,{subtree:true,childList:true,attributes:true,attributeFilter:["open","hidden"]});
+ listen(window,"resize",resize);listen(window,"scroll",invalidate);
+ listen(document,"visibilitychange",resume);listen(reduce,"change",resume);
+ resize();resume();
+ return {destroy(){cancelAnimationFrame(frame);group.abort();observer.disconnect();layer.remove()}}
+}
+
 async function sync6(){
  if(!token||!state||working||document.hidden)return;
  if(dialog.open&&$("#inbox6"))return loadInbox(false,true);
@@ -2837,6 +3108,7 @@ window.addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
 window.addEventListener("focus",sync);
 document.addEventListener("visibilitychange",sync);
 setInterval(sync,12000);
+startSeasons();
 start();
 </script>
 </body></html>
