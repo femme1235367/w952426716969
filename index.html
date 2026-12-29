@@ -2750,7 +2750,7 @@ function profile6(){
 function holidayAt(stamp,birthday=""){
  const time=stamp+zone,local=new Date(time);
  const m=local.getUTCMonth()+1,d=local.getUTCDate();
- const theme=m===1&&d>=25&&d<=30?"snow":m===2&&d>=13&&d<=15?"love":m===3&&d>=7&&d<=9?"bloom":"";
+ const theme=(m===12&&d>=16||m===1&&d<=30)?"snow":m===2&&d>=13&&d<=15?"love":m===3&&d>=7&&d<=9?"bloom":"";
  const party=!!birthday&&[-1,0,1].some(shift=>{
    const near=new Date(time+shift*86400000);
    const md=near.toISOString().slice(5,10);
